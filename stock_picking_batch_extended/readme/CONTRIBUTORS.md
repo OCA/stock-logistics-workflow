@@ -29,3 +29,7 @@
 - [Trobz](https://trobz.com):
 
   > - Son Ho \<sonhd@trobz.com\>
+
+- [Binhex](https://www.binhex.cloud):
+
+  - Edilio Escalona Almira \<e.escalona@binhex.cloud\>
