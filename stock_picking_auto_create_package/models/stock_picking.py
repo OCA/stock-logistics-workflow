@@ -4,6 +4,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, models
+from odoo.tools import float_compare, float_round
 
 
 class StockPicking(models.Model):
@@ -37,32 +38,67 @@ class StockPicking(models.Model):
         Put each done smallest product packaging in a package
         """
         for picking in self:
-            picking_move_lines = picking.move_line_ids
-            for move_line in picking_move_lines:
-                move_line = self._auto_create_delivery_package_filter(move_line)
-                if not move_line:
-                    continue
-                qty_to_pack = move_line.quantity
-                max_pack_qty = 1
-                packagings = move_line.product_id.packaging_ids.filtered(
-                    lambda pack: pack.qty > 0
+            for move in picking.move_ids:
+                move_lines = self._auto_create_delivery_package_filter(
+                    move.move_line_ids
                 )
-                package_type = False
-                if packagings:
-                    smallest_packaging = packagings.sorted("qty")[0]
-                    max_pack_qty = smallest_packaging.qty
-                    package_type = smallest_packaging.package_type_id
-                current_line = move_line
-                new_line = None
-                while qty_to_pack and current_line:
-                    pack_qty = min(qty_to_pack, max_pack_qty)
-                    new_line = current_line._split_move_line_package_qty(pack_qty)
-                    qty_to_pack -= pack_qty
-                    current_line.quantity = pack_qty
-                    package = current_line.picking_id._put_in_pack(current_line)
+                # A package can only hold move lines going to the same location
+                for dest_move_lines in move_lines.grouped("location_dest_id").values():
+                    picking._auto_create_delivery_package_fill_packages(dest_move_lines)
+
+    def _auto_create_delivery_package_fill_packages(self, move_lines) -> None:
+        """
+        Fill packages of the smallest product packaging with the move lines
+        of a move, splitting a line when it does not fit in the space left
+        """
+        self.ensure_one()
+        max_pack_qty = 1
+        package_type = False
+        packagings = move_lines[0].product_id.packaging_ids.filtered(
+            lambda pack: pack.qty > 0
+        )
+        if packagings:
+            smallest_packaging = packagings.sorted("qty")[0]
+            max_pack_qty = smallest_packaging.qty
+            package_type = smallest_packaging.package_type_id
+        rounding = move_lines[0].product_uom_id.rounding
+        current_pack_lines = self.env["stock.move.line"]
+        current_pack_qty = 0
+        remaining_lines = list(move_lines)
+        while remaining_lines:
+            current_line = remaining_lines.pop(0)
+            line_qty = current_line.quantity
+            space_in_pack = float_round(
+                max_pack_qty - current_pack_qty, precision_rounding=rounding
+            )
+            if float_compare(line_qty, space_in_pack, precision_rounding=rounding) <= 0:
+                current_pack_lines |= current_line
+                current_pack_qty += line_qty
+                if (
+                    float_compare(
+                        current_pack_qty, max_pack_qty, precision_rounding=rounding
+                    )
+                    >= 0
+                ):
+                    package = self._put_in_pack(current_pack_lines)
                     if package_type:
                         package.package_type_id = package_type
-                    current_line = new_line
+                    current_pack_lines = self.env["stock.move.line"]
+                    current_pack_qty = 0
+            else:
+                new_line = current_line._split_move_line_package_qty(space_in_pack)
+                current_line.quantity = space_in_pack
+                remaining_lines.insert(0, new_line)
+                current_pack_lines |= current_line
+                package = self._put_in_pack(current_pack_lines)
+                if package_type:
+                    package.package_type_id = package_type
+                current_pack_lines = self.env["stock.move.line"]
+                current_pack_qty = 0
+        if current_pack_lines:
+            package = self._put_in_pack(current_pack_lines)
+            if package_type:
+                package.package_type_id = package_type
 
     def _auto_create_delivery_package_single(self) -> None:
         """
