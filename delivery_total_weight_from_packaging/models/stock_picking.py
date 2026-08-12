@@ -14,10 +14,24 @@ class StockPicking(models.Model):
             weight = 0.0
             for move_line in picking.move_line_ids:
                 if move_line.product_id and not move_line.result_package_id:
-                    weight += move_line.product_id.get_total_weight_from_packaging(
-                        move_line.quantity
-                    )
+                    weight += move_line._get_weight_from_packaging()
             picking.weight_bulk = weight
+
+    def _compute_shipping_weight(self):
+        # Override method from `stock` module to compute the weight of packages
+        # without shipping weight from the product packaging
+        for picking in self:
+            shipping_weight = picking.weight_bulk
+            relevant_packages = (
+                picking.move_line_ids.result_package_id.outermost_package_id
+            )
+            packages_weight = relevant_packages.sudo()._get_weight(picking.id)
+            for package in relevant_packages:
+                if package.shipping_weight:
+                    shipping_weight += package.shipping_weight
+                else:
+                    shipping_weight += packages_weight.get(package, 0)
+            picking.shipping_weight = shipping_weight
 
     def _get_estimated_weight(self):
         """Override to calculate the estimated total weight of all
