@@ -465,58 +465,116 @@ class StockMove(models.Model):
         might trigger a new routing on the destination move.
         """
         next_move_in_chain_ids = []
-        origmoves_by_location = OrderedDict()
-        for orig_move in self.move_orig_ids:
-            origmoves_by_location.setdefault(orig_move.location_dest_id, self.browse())
-            origmoves_by_location[orig_move.location_dest_id] |= orig_move
-        for location_id, orig_moves in reversed(origmoves_by_location.items()):
-            for product in orig_moves.mapped("product_id"):
-                product_orig_moves = orig_moves.filtered(
-                    lambda move, product=product: move.product_id == product
+        for moves in self._group_by_common_orig_moves():
+            origmoves_by_location = OrderedDict()
+            for orig_move in moves.move_orig_ids:
+                origmoves_by_location.setdefault(
+                    orig_move.location_dest_id, self.browse()
                 )
-                remaining_qty = sum(product_orig_moves.mapped("product_qty"))
-                dest_moves = product_orig_moves.move_dest_ids.filtered(
-                    lambda move: move.state == "waiting"
-                )
-                for move in dest_moves:
-                    if float_is_zero(
-                        remaining_qty,
-                        precision_rounding=move.product_id.uom_id.rounding,
-                    ):
-                        # The need is covered, remove the link to orig_moves
-                        move.move_orig_ids -= product_orig_moves
-                        continue
-                    if (
-                        float_compare(
-                            move.product_qty,
-                            remaining_qty,
-                            precision_rounding=move.product_id.uom_id.rounding,
-                        )
-                        == 1
-                    ):
-                        # When the move qty is bigger than the dest, split it
-                        split_move_vals = move._split(remaining_qty)
-                        split_move = self.create(split_move_vals)
-                        split_move._action_confirm(merge=False)
-                        move.move_orig_ids -= product_orig_moves
-                        if split_move.location_id != location_id:
-                            split_move.with_context(
-                                __applying_routing_rule=True
-                            ).location_id = location_id
-                        next_move_in_chain_ids.append(split_move.id)
-                        remaining_qty = 0  # set need to 0
-                    else:
-                        # otherwise decrease the need
-                        remaining_qty -= move.product_qty
-                        if move.location_id != location_id:
-                            move.with_context(
-                                __applying_routing_rule=True
-                            ).location_id = location_id
-                        next_move_in_chain_ids.append(move.id)
+                origmoves_by_location[orig_move.location_dest_id] |= orig_move
+            # Remaining quantity of each move, remembered across the location group
+            move_qty = {move.id: move.product_qty for move in moves}
+            for location_id, orig_moves in reversed(origmoves_by_location.items()):
+                for product in orig_moves.mapped("product_id"):
+                    product_orig_moves = orig_moves.filtered(
+                        lambda move, product=product: move.product_id == product
+                    )
+                    all_dest_moves = product_orig_moves.move_dest_ids
+                    rounding = product.uom_id.rounding
+                    # Part of the need already covered by destination moves
+                    # that are past the waiting state
+                    covered_qty = sum(
+                        all_dest_moves.filtered(
+                            lambda move: move.state
+                            not in ("waiting", "cancel", "draft")
+                        ).mapped("product_qty")
+                    )
+                    remaining_qty = (
+                        sum(product_orig_moves.mapped("product_qty")) - covered_qty
+                    )
+                    waiting_moves = moves & all_dest_moves.filtered(
+                        lambda move: move.state == "waiting"
+                    )
+                    for move in waiting_moves:
+                        qty = move_qty[move.id]
+                        if (
+                            float_compare(remaining_qty, 0, precision_rounding=rounding)
+                            <= 0
+                        ):
+                            # The need is covered, remove the link to orig_moves
+                            move.move_orig_ids -= product_orig_moves
+                            continue
+                        if float_is_zero(qty, precision_rounding=rounding):
+                            # Fully consumed in a previous location group
+                            move.move_orig_ids -= product_orig_moves
+                            continue
+                        if (
+                            float_compare(
+                                qty, remaining_qty, precision_rounding=rounding
+                            )
+                            == 1
+                        ):
+                            # When the move qty is bigger than the need, split it
+                            split_move_vals = move._split(remaining_qty)
+                            split_move = self.create(split_move_vals)
+                            split_move._action_confirm(merge=False)
+                            move.move_orig_ids -= product_orig_moves
+                            # _split copies all the orig links on the new move,
+                            # restrict them to the orig moves of this group
+                            split_move.move_orig_ids = product_orig_moves
+                            if split_move.location_id != location_id:
+                                split_move.with_context(
+                                    __applying_routing_rule=True
+                                ).location_id = location_id
+                            next_move_in_chain_ids.append(split_move.id)
+                            move_qty[move.id] = qty - remaining_qty
+                            remaining_qty = 0  # set need to 0
+                        else:
+                            # otherwise decrease the need
+                            remaining_qty -= qty
+                            move_qty[move.id] = 0
+                            if move.location_id != location_id:
+                                move.with_context(
+                                    __applying_routing_rule=True
+                                ).location_id = location_id
+                            next_move_in_chain_ids.append(move.id)
         # Apply dynamic routing on next waiting moves in the chain
         self.browse(next_move_in_chain_ids).filtered(
             lambda r: r.state == "waiting"
         )._chain_apply_routing()
+
+    def _group_by_common_orig_moves(self):
+        """Group the moves that share origin moves.
+
+        Destination moves chained to the same origin moves must have their
+        need pooled together (e.g. several deliveries re-supplied by the same
+        re-routed pick), while unrelated moves must not influence each other.
+        """
+        parent = {move.id: move.id for move in self}
+
+        def find(move_id):
+            """Return the representative of the group the move belongs to.
+
+            Follows the chain of parents up to the root of the group.
+            """
+            while parent[move_id] != move_id:
+                parent[move_id] = parent[parent[move_id]]
+                move_id = parent[move_id]
+            return move_id
+
+        group_by_orig = {}
+        for move in self:
+            for orig_move in move.move_orig_ids:
+                if orig_move.id in group_by_orig:
+                    root_a, root_b = find(move.id), find(group_by_orig[orig_move.id])
+                    if root_a != root_b:
+                        parent[root_a] = root_b
+                else:
+                    group_by_orig[orig_move.id] = move.id
+        groups = defaultdict(self.browse)
+        for move in self:
+            groups[find(move.id)] |= move
+        return groups.values()
 
     @api.model
     def _apply_routing_rule_push(self, routing_details):
