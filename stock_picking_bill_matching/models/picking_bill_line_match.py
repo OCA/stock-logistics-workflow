@@ -162,7 +162,12 @@ class PickingBillLineMatch(models.Model):
         if not domain:
             return []
         negate = (operator == "=" and not value) or (operator == "!=" and value)
-        return ["!"] + domain if negate else domain
+        if not negate:
+            return domain
+        # NOT is prefix too: a leading "!" would bind the first leaf of the
+        # domain above and leave the rest AND-ed outside the negation. The
+        # complement is therefore expressed on the ids of the proposed set.
+        return [("id", "not in", self.search(domain).ids)]
 
     @api.depends("picking_id.name", "account_move_id.name")
     def _compute_reference(self):

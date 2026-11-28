@@ -1634,6 +1634,12 @@ class TestStockBillMatching(common.TransactionCase):
             1,
             "the bill line itself is always proposed",
         )
+        self.assertEqual(
+            len(wide),
+            len(proposed)
+            + len(match_lines.search(action["domain"] + [("is_proposed", "=", False)])),
+            "the inverted filter must be the exact complement of the filter",
+        )
 
     def test_47_a_product_without_reference_keeps_its_candidates(self):
         """A bill mixing a referenced line and a blind one must stay usable:
