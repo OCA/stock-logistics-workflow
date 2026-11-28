@@ -6,6 +6,13 @@
         <field name="arch" type="xml">
             <search string="Search Matching Lines">
                 <filter
+                    string="Proposed"
+                    name="proposed"
+                    domain="[('is_proposed', '=', True)]"
+                    help="The receipt lines carrying the match reference of this bill: the pairing the document import already identified. Remove this filter to see every open receipt of the vendor."
+                />
+                <separator />
+                <filter
                     string="Unmatched"
                     name="unmatched"
                     domain="[('unmatched_qty', '&gt;', 0.001)]"
@@ -87,20 +94,6 @@
                         string="Create / Add to Picking"
                         class="btn btn-info"
                         invisible="context.get('hide_match')"
-                    />
-                    <button
-                        name="action_show_all_receipts"
-                        type="object"
-                        string="All Receipts of this Vendor"
-                        class="btn btn-secondary"
-                        invisible="context.get('hide_all_receipts')"
-                    />
-                    <button
-                        name="action_show_proposed_receipts"
-                        type="object"
-                        string="Proposed Only"
-                        class="btn btn-secondary"
-                        invisible="context.get('hide_proposed_only')"
                     />
                 </header>
 

@@ -590,12 +590,25 @@ class AccountMove(models.Model):
 
     def action_picking_matching(self):
         self.ensure_one()
-        context = dict(self.env.context, default_account_move_id=self.id)
-        # the operator widened or narrowed the screen from its own header:
-        # only the screen is reopened, the automatic phases must not run again
+        matched_only = self.env.context.get("search_default_matched")
+        # the screen owns its own search defaults: the ones carried by the
+        # smart button (or by a screen left open before) must not stack on top
+        # of them, otherwise the list comes up grouped twice for no visible
+        # reason, and ungrouping it takes two clicks
+        context = {
+            key: value
+            for key, value in self.env.context.items()
+            if not key.startswith("search_default_")
+        }
+        context.update(
+            default_account_move_id=self.id,
+            picking_matching_move_id=self.id,
+        )
+        # a programmatic caller (a test, a button) may want the screen only,
+        # without the automatic matching phases running again
         reopening = self.env.context.get("picking_matching_no_auto_match")
 
-        if not (reopening or self.env.context.get("search_default_matched")):
+        if not (reopening or matched_only):
             # 1. reference-driven automatic matching: only the lines whose
             # reference identifies their receipt are consumed (deterministic)
             matched = self._auto_match_referenced_lines()
@@ -625,61 +638,47 @@ class AccountMove(models.Model):
                 # matching screen (or returning a stale form)
                 return self._notify_all_matched()
 
-        if self.env.context.get("search_default_matched"):
+        if matched_only:
             linked_sm_ids = self.invoice_line_ids.mapped("move_line_ids").ids
             domain = [
                 "|",
                 ("account_move_id", "=", self.id),
                 ("sm_id", "in", linked_sm_ids),
             ]
-            context.update(
-                {
-                    "hide_match": True,
-                    "hide_all_receipts": True,
-                    "hide_proposed_only": True,
-                }
-            )
+            context.update({"hide_match": True})
         else:
-            all_receipts = self.env.context.get("picking_matching_all_receipts")
-            proposed = None if all_receipts else self._get_proposed_receipt_domain()
-            if proposed:
-                # the wizard already identified the receipt of each bill line:
-                # propose those instead of the whole history of the vendor for
-                # the product (see _get_proposed_receipt_domain). ``proposed``
-                # is already AND-ed with the bill's own lines.
-                domain = proposed
-            else:
-                domain = [
-                    (
-                        "partner_id",
-                        "in",
-                        (self.partner_id | self.partner_id.commercial_partner_id).ids,
-                    ),
-                    ("company_id", "=", self.company_id.id),
-                    ("account_move_id", "in", (self.id, False)),
-                    (
-                        "product_id",
-                        "in",
-                        self.invoice_line_ids.mapped("product_id").ids,
-                    ),
-                ]
+            # the screen opens wide, on purpose: the narrowing is a filter in
+            # the search bar ("Proposed", on by default), so it stays visible
+            # and the operator removes it in one click when the reference is
+            # missing or wrong. A domain hidden in the action could not be
+            # undone from the screen at all.
+            domain = [
+                (
+                    "partner_id",
+                    "in",
+                    (self.partner_id | self.partner_id.commercial_partner_id).ids,
+                ),
+                ("company_id", "=", self.company_id.id),
+                ("account_move_id", "in", (self.id, False)),
+                (
+                    "product_id",
+                    "in",
+                    self.invoice_line_ids.mapped("product_id").ids,
+                ),
+            ]
             context.update(
                 {
                     "hide_unmatch": True,
-                    # one fold per order line: a bill line is immediately
-                    # followed by the receipts carrying the same reference
-                    "search_default_group_matching_reference": 1,
-                    "picking_matching_move_id": self.id,
-                    "hide_all_receipts": bool(proposed),
-                    "hide_proposed_only": not proposed,
+                    # no grouping by default: the list is already ordered so
+                    # that a bill line is followed by its own receipts, and
+                    # grouping stays one click away in the Group By menu
+                    "search_default_proposed": 1,
                 }
             )
 
         return {
             "type": "ir.actions.act_window",
-            "name": _("Picking Matching (all receipts)")
-            if self.env.context.get("picking_matching_all_receipts")
-            else _("Picking Matching"),
+            "name": _("Picking Matching"),
             "res_model": "picking.bill.line.match",
             "domain": domain,
             "view_mode": "tree",

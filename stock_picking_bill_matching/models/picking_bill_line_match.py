@@ -105,6 +105,65 @@ class PickingBillLineMatch(models.Model):
         "(the line could not be paired) sorts last.",
     )
 
+    is_proposed = fields.Boolean(
+        compute="_compute_is_proposed",
+        search="_search_is_proposed",
+        help="The line is one of the pairings the document import already "
+        "identified: the bill line itself, or a receipt carrying the same "
+        "match reference. The matching screen opens on this filter.",
+    )
+
+    def _compute_is_proposed(self):
+        references = self._get_bill_references()
+        for line in self:
+            line.is_proposed = bool(
+                line.line_type == "vendor_bill"
+                or (line.matching_reference and line.matching_reference in references)
+            )
+
+    def _get_bill_references(self):
+        """References carried by the bill the screen was opened from.
+
+        Read from the screen itself (not from the stored field of the bill
+        lines): a localization computes that column in SQL and may leave the
+        stored field empty, while the operator — and the filter — must see the
+        same value.
+        """
+        move = self.env["account.move"].browse(
+            self.env.context.get("picking_matching_move_id") or 0
+        )
+        if not move:
+            return set()
+        bill_rows = self.search(
+            [("account_move_id", "=", move.id), ("line_type", "=", "vendor_bill")]
+        )
+        return {
+            reference
+            for reference in bill_rows.mapped("matching_reference")
+            if reference
+        }
+
+    def _search_is_proposed(self, operator, value):
+        """Domain behind the "Proposed" filter of the matching screen.
+
+        It returns the narrowing computed for the bill the screen was opened
+        from (``account.move._get_proposed_receipt_domain``): the bill's own
+        lines plus the receipts carrying their references. When that narrowing
+        is empty — no bill in the context, or no reference of the bill matches
+        any receipt — the filter is made inert instead of hiding everything:
+        a filter must never turn an unusual bill into a dead end.
+        """
+        if operator not in ("=", "!="):
+            raise UserError(_("The Proposed filter only supports equal/not equal."))
+        move = self.env["account.move"].browse(
+            self.env.context.get("picking_matching_move_id") or 0
+        )
+        domain = move._get_proposed_receipt_domain() if move else None
+        if not domain:
+            return []
+        negate = (operator == "=" and not value) or (operator == "!=" and value)
+        return ["!"] + domain if negate else domain
+
     @api.depends("picking_id.name", "account_move_id.name")
     def _compute_reference(self):
         for line in self:
@@ -317,35 +376,6 @@ class PickingBillLineMatch(models.Model):
             if self.account_move_id
             else self.picking_id.id,
         }
-
-    def action_show_all_receipts(self):
-        """Widen the screen to every open receipt of the vendor."""
-        return self._reopen_matching_screen(all_receipts=True)
-
-    def action_show_proposed_receipts(self):
-        """Come back to the receipts the bill itself references."""
-        return self._reopen_matching_screen(all_receipts=False)
-
-    def _reopen_matching_screen(self, all_receipts):
-        """Reopen the matching screen of the bill it was opened from.
-
-        The screen opens narrowed to the receipts the bill references (see
-        ``account.move._get_proposed_receipt_domain``). The widening stays one
-        click away, in the screen's own header, so a bill whose reference is
-        missing or wrong is never a dead end — and the automatic phases are
-        skipped on the way back, since the operator only asked to see more.
-        """
-        move = self.env["account.move"].browse(
-            self.env.context.get("picking_matching_move_id") or 0
-        )
-        if not move:
-            raise UserError(
-                _("Open the matching screen from a vendor bill to change its scope.")
-            )
-        return move.with_context(
-            picking_matching_all_receipts=all_receipts,
-            picking_matching_no_auto_match=True,
-        ).action_picking_matching()
 
     def action_unmatch_lines(self):
         """DEBUG/UNDO: Easily sever the M2M links of selected lines."""

@@ -1584,15 +1584,16 @@ class TestStockBillMatching(common.TransactionCase):
         self.assertEqual(picking.move_ids.quantity_done, 2)
 
     # ------------------------------------------------------------------
-    # The screen proposes what the wizard already identified: the receipts
-    # carrying the bill line's reference, not the whole vendor history
+    # The screen opens wide with a removable "Proposed" filter, on by
+    # default: only the receipts the bill references are proposed, and
+    # removing the filter brings the whole vendor history back
     # ------------------------------------------------------------------
 
     def test_46_screen_proposes_only_the_referenced_receipts(self):
         """A vendor with years of history for the same product must not flood
-        the matching screen: only the receipts carrying the bill line's own
-        reference are proposed, and the wide set stays one context flag away.
-        """
+        the matching screen: the "Proposed" filter keeps the receipts carrying
+        the bill line's own reference, and it is a filter — removing it brings
+        the wide candidate set back."""
         old_picking = self.create_picking([(self.product_a, 3)])
         self._set_reference(old_picking.move_ids, "P00007-1")
         self._validate_picking(old_picking)
@@ -1602,40 +1603,42 @@ class TestStockBillMatching(common.TransactionCase):
         self._set_reference(bill.invoice_line_ids, "P00008-1")
         self.env.flush_all()
 
-        narrowed = bill.with_context(
+        action = bill.with_context(
             picking_matching_no_auto_match=True
         ).action_picking_matching()
-        rows = self.env["picking.bill.line.match"].search(narrowed["domain"])
-        self.assertEqual(
-            rows.filtered(lambda row: row.line_type == "stock_move").picking_id,
-            targeted,
-            "Only the receipt carrying the bill line reference is proposed.",
+        self.assertEqual(action["context"]["search_default_proposed"], 1)
+        self.assertNotIn(
+            "search_default_group_product",
+            action["context"],
+            "the smart button grouping must not stack on the screen defaults",
         )
-        self.assertEqual(
-            narrowed["context"]["search_default_group_matching_reference"],
-            1,
-            "The screen folds by match reference: one fold per order line.",
-        )
-        self.assertTrue(narrowed["context"]["hide_all_receipts"])
-        self.assertFalse(narrowed["context"]["hide_proposed_only"])
 
-        widened = bill.with_context(
-            picking_matching_all_receipts=True,
-            picking_matching_no_auto_match=True,
-        ).action_picking_matching()
-        wide_rows = self.env["picking.bill.line.match"].search(widened["domain"])
+        match_lines = self.env["picking.bill.line.match"].with_context(
+            picking_matching_move_id=bill.id
+        )
+        wide = match_lines.search(action["domain"])
         self.assertEqual(
-            wide_rows.filtered(lambda row: row.line_type == "stock_move").picking_id,
+            wide.filtered(lambda line: line.line_type == "stock_move").picking_id,
             old_picking | targeted,
-            "The wide screen still shows every open receipt of the vendor.",
+            "without the filter, every open receipt of the vendor is there",
         )
-        self.assertTrue(widened["context"]["hide_proposed_only"])
-        self.assertFalse(widened["context"]["hide_all_receipts"])
 
-    def test_47_a_bill_without_reference_keeps_the_wide_screen(self):
-        """When nothing identifies the receipt (no reference at all), narrowing
-        would hide the only receipts able to absorb the line, so that product
-        keeps the wide candidate set while the referenced one stays narrow."""
+        proposed = match_lines.search(action["domain"] + [("is_proposed", "=", True)])
+        self.assertEqual(
+            proposed.filtered(lambda line: line.line_type == "stock_move").picking_id,
+            targeted,
+            "with the filter, only the receipt carrying the bill line reference",
+        )
+        self.assertEqual(
+            len(proposed.filtered(lambda line: line.line_type == "vendor_bill")),
+            1,
+            "the bill line itself is always proposed",
+        )
+
+    def test_47_a_product_without_reference_keeps_its_candidates(self):
+        """A bill mixing a referenced line and a blind one must stay usable:
+        the product without a reference keeps every candidate under the
+        filter, while the referenced one is narrowed to its own receipt."""
         blind_picking = self.create_picking([(self.product_b, 4)])
         targeted = self.create_picking([(self.product_a, 2)])
         self._set_reference(targeted.move_ids, "P00009-1")
@@ -1651,11 +1654,37 @@ class TestStockBillMatching(common.TransactionCase):
         action = bill.with_context(
             picking_matching_no_auto_match=True
         ).action_picking_matching()
-        rows = self.env["picking.bill.line.match"].search(action["domain"])
-        receipts = rows.filtered(lambda row: row.line_type == "stock_move")
+        match_lines = self.env["picking.bill.line.match"].with_context(
+            picking_matching_move_id=bill.id
+        )
+        proposed = match_lines.search(action["domain"] + [("is_proposed", "=", True)])
         self.assertEqual(
-            receipts.picking_id,
+            proposed.filtered(lambda line: line.line_type == "stock_move").picking_id,
             blind_picking | targeted,
-            "The product without a reference keeps its candidates, the "
-            "referenced one is narrowed to its own receipt.",
+        )
+
+    def test_48_a_reference_matching_no_receipt_hides_nothing(self):
+        """The worst case: the bill carries a reference no receipt matches (the
+        goods are not ordered yet, or the reference is wrong). The filter must
+        go inert instead of emptying the screen."""
+        receipt = self.create_picking([(self.product_a, 2)])
+        self._set_reference(receipt.move_ids, "P00011-1")
+        bill = self.create_bill([(self.product_a, 2, 50.0)])
+        self._set_reference(bill.invoice_line_ids, "P00099-1")
+        self.env.flush_all()
+
+        match_lines = self.env["picking.bill.line.match"].with_context(
+            picking_matching_move_id=bill.id
+        )
+        self.assertEqual(
+            match_lines._search_is_proposed("=", True),
+            [],
+            "nothing identified: the filter must not hide anything",
+        )
+        action = bill.with_context(
+            picking_matching_no_auto_match=True
+        ).action_picking_matching()
+        self.assertEqual(
+            match_lines.search(action["domain"] + [("is_proposed", "=", True)]),
+            match_lines.search(action["domain"]),
         )

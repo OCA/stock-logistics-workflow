@@ -4,7 +4,7 @@
 
 {
     "name": "Stock Picking Bill Matching",
-    "version": "16.0.1.0.1",
+    "version": "16.0.1.1.0",
     "category": "Warehouse",
     "summary": "Match Vendor Bills with Incoming Pickings and their Stock Moves.",
     "author": "Odoo Community Association (OCA)",
