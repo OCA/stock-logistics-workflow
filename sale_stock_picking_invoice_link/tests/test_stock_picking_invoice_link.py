@@ -417,3 +417,41 @@ class TestStockPickingInvoiceLink(TestSaleCommon):
         self.assertEqual(len(invoice.picking_ids), 1)
         # Invoices are set in pickings
         self.assertEqual(picking.invoice_ids, invoice)
+
+    def test_skip_fully_invoiced_latest_picking(self):
+        older_picking = self.so.picking_ids.filtered(
+            lambda picking: picking.picking_type_code == "outgoing"
+        )
+        older_picking.move_line_ids.write({"quantity": 1})
+        action = older_picking.button_validate()
+        backorder_wizard = Form(
+            self.env["stock.backorder.confirmation"].with_context(**action["context"])
+        ).save()
+        backorder_wizard.process()
+        newer_picking = self.so.picking_ids - older_picking
+        newer_picking.move_line_ids.write({"quantity": 1})
+        newer_picking.button_validate()
+        first_invoice = self.so._create_invoices()
+        first_line = first_invoice.invoice_line_ids.filtered(
+            lambda line: line.product_id == self.prod_del
+        )
+        newer_move = newer_picking.move_ids.filtered(
+            lambda move: move.product_id == self.prod_del
+        )
+        first_line.write(
+            {
+                "quantity": 1,
+                "move_line_ids": [(6, 0, newer_move.ids)],
+            }
+        )
+        first_invoice.action_post()
+        second_invoice = self.so._create_invoices()
+        second_line = second_invoice.invoice_line_ids.filtered(
+            lambda line: line.product_id == self.prod_del
+        )
+        older_move = older_picking.move_ids.filtered(
+            lambda move: move.product_id == self.prod_del
+        )
+        self.assertEqual(second_line.quantity, 1)
+        self.assertEqual(second_line.move_line_ids, older_move)
+        self.assertEqual(first_line.move_line_ids, newer_move)

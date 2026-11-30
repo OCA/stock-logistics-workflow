@@ -29,6 +29,30 @@ class SaleOrderLine(models.Model):
                 )
             ):
                 continue
+            # Keep partially invoiced moves available for the next invoice.
+            if (
+                self.qty_to_invoice > 0
+                and stock_move.location_dest_id.usage == "customer"
+                and stock_move.invoice_line_ids.filtered(
+                    lambda line: line.move_id.move_type == "out_invoice"
+                    and line.move_id.state != "cancel"
+                    and not line.move_id.reversal_move_ids.filtered(
+                        lambda reversal: reversal.state != "cancel"
+                    )
+                    and line.sale_line_ids == self
+                    and line.move_line_ids == stock_move
+                    and line.product_uom_id
+                    and float_compare(
+                        line.product_uom_id._compute_quantity(
+                            line.quantity, stock_move.product_uom, round=False
+                        ),
+                        stock_move.quantity,
+                        precision_rounding=stock_move.product_uom.rounding,
+                    )
+                    == 0
+                )
+            ):
+                continue
             if not stock_move.invoice_line_ids:
                 to_invoice -= (
                     stock_move.quantity
