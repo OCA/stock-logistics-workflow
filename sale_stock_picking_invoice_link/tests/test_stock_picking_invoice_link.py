@@ -76,7 +76,7 @@ class TestStockPickingInvoiceLink(TestSaleCommon):
     def setUpClass(cls, chart_template_ref=None):
         super().setUpClass()
         cls.setup_chart_template(chart_template_ref)
-        for _, i in cls.company_data.items():
+        for i in cls.company_data.values():
             if "type" in i and i.type == "product":
                 cls._update_product_qty(i)
         cls.prod_order = cls.company_data["product_order_no"]
@@ -230,22 +230,13 @@ class TestStockPickingInvoiceLink(TestSaleCommon):
             pick_1.move_ids.filtered(lambda m: m.product_id == self.prod_del),
         )
         # Create return picking
-        return_form = Form(
-            self.env["stock.return.picking"].with_context(
-                active_id=pick_1.ids[0],
-                active_model="stock.picking",
-            )
-        )
-        return_wiz = return_form.save()
-
+        return_pick = pick_1._create_return()
         # Remove product ordered line
-        return_wiz.product_return_moves.filtered(
-            lambda line: line.product_id == self.prod_order
+        return_pick.move_ids.filtered(
+            lambda m: m.product_id == self.prod_order
         ).unlink()
-        return_wiz.product_return_moves.quantity = 1.0
-        return_wiz.product_return_moves.to_refund = True
-        res = return_wiz.action_create_returns()
-        return_pick = self.env["stock.picking"].browse(res["res_id"])
+        return_pick.move_ids.product_uom_qty = 1.0
+        return_pick.move_ids.to_refund = True
         # Validate picking
         return_pick.move_ids.quantity = 1.0
         return_pick.button_validate()
@@ -368,21 +359,13 @@ class TestStockPickingInvoiceLink(TestSaleCommon):
             pick_1.move_ids.filtered(lambda m: m.product_id == self.prod_del),
         )
         # Create return picking
-        return_form = Form(
-            self.env["stock.return.picking"].with_context(
-                active_id=pick_1.ids[0],
-                active_model="stock.picking",
-            )
-        )
-        return_wiz = return_form.save()
+        return_pick = pick_1._create_return()
         # Remove product ordered line
-        return_wiz.product_return_moves.filtered(
-            lambda line: line.product_id == self.prod_order
+        return_pick.move_ids.filtered(
+            lambda m: m.product_id == self.prod_order
         ).unlink()
-        return_wiz.product_return_moves.quantity = 1.0
-        return_wiz.product_return_moves.to_refund = True
-        res = return_wiz.action_create_returns()
-        return_pick = self.env["stock.picking"].browse(res["res_id"])
+        return_pick.move_ids.product_uom_qty = 1.0
+        return_pick.move_ids.to_refund = True
         # Validate picking
         return_pick.move_ids.quantity = 1.0
         return_pick.button_validate()
