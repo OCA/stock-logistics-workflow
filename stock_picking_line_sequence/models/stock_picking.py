@@ -10,7 +10,7 @@ from odoo import api, fields, models
 class StockPicking(models.Model):
     _inherit = "stock.picking"
 
-    @api.depends("move_ids")
+    @api.depends("move_ids.sequence")
     def _compute_max_line_sequence(self):
         """Allow to know the highest sequence entered in move lines.
         Then we add 1 to this value for the next sequence, this value is
