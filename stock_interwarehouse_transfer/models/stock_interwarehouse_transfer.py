@@ -10,6 +10,7 @@ class StockInterwarehouseTransfer(models.Model):
     _name = "stock.interwarehouse.transfer"
     _description = "Inter-Warehouse Transfer"
     _inherit = ["mail.thread", "mail.activity.mixin"]
+    _check_company_auto = True
     _order = "name desc"
 
     name = fields.Char(
@@ -31,6 +32,8 @@ class StockInterwarehouseTransfer(models.Model):
     )
     company_id = fields.Many2one(
         "res.company",
+        required=True,
+        index=True,
         default=lambda self: self.env.company,
     )
     location_id = fields.Many2one(
@@ -40,6 +43,7 @@ class StockInterwarehouseTransfer(models.Model):
         store=True,
         precompute=True,
         readonly=False,
+        check_company=True,
     )
     location_dest_id = fields.Many2one(
         "stock.location",
@@ -48,6 +52,7 @@ class StockInterwarehouseTransfer(models.Model):
         store=True,
         precompute=True,
         readonly=False,
+        check_company=True,
     )
     scheduled_date = fields.Datetime()
     line_ids = fields.One2many(

@@ -9,14 +9,24 @@ EDITABLE_STATES = ("confirmed", "in_transit")
 class StockInterwarehouseTransferLine(models.Model):
     _name = "stock.interwarehouse.transfer.line"
     _description = "Inter-Warehouse Transfer Line"
+    _check_company_auto = True
 
     transfer_id = fields.Many2one(
         "stock.interwarehouse.transfer",
         required=True,
         ondelete="cascade",
     )
+    company_id = fields.Many2one(
+        related="transfer_id.company_id",
+        store=True,
+        precompute=True,
+        index=True,
+    )
     product_id = fields.Many2one(
-        "product.product", required=True, domain=[("type", "!=", "service")]
+        "product.product",
+        required=True,
+        check_company=True,
+        domain=[("type", "!=", "service")],
     )
     product_uom_qty = fields.Float(
         string="Quantity",
