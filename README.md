@@ -22,6 +22,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[sale_stock_picking_invoice_link](sale_stock_picking_invoice_link/) | 20.0.1.0.0 |  | Adds link between pickings and invoices
 [stock_account_product_run_fifo_hook](stock_account_product_run_fifo_hook/) | 20.0.1.0.0 |  | Add hooks in the FIFO valuation of stock moves.
 [stock_picking_invoice_link](stock_picking_invoice_link/) | 20.0.1.0.0 |  | Adds link between pickings and invoices
 [stock_picking_sale_order_link](stock_picking_sale_order_link/) | 20.0.1.0.0 |  | Link between picking and sale order
