@@ -1,7 +1,7 @@
 # Copyright 2022 Tecnativa - Carlos Roca
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 from odoo import Command, models
-from odoo.tools import float_compare, float_is_zero
+from odoo.tools import float_compare
 
 
 class PurchaseOrderLine(models.Model):
@@ -18,7 +18,7 @@ class PurchaseOrderLine(models.Model):
         ):
             if (
                 stock_move.state != "done"
-                or stock_move.scrap_id
+                or stock_move.is_scrap
                 or (
                     stock_move.location_id.usage != "supplier"
                     and (
@@ -36,9 +36,7 @@ class PurchaseOrderLine(models.Model):
                 )
                 moves_linked += stock_move
                 continue
-            elif float_is_zero(
-                to_invoice, precision_rounding=self.product_uom_id.rounding
-            ):
+            elif self.uom_id.is_zero(to_invoice):
                 break
             to_invoice -= (
                 stock_move.quantity

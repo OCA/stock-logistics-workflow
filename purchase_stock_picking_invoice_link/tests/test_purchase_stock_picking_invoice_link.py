@@ -181,6 +181,24 @@ class TestPurchaseSTockPickingInvoiceLink(common.TransactionCase):
         backorder_picking.button_validate()
         self.assertEqual(invoice.picking_ids, picking + backorder_picking)
 
+    def test_fully_invoiced_moves_not_linked_again(self):
+        """Once the whole quantity is invoiced, nothing is left to invoice, so no
+        stock move must be proposed for a new invoice line.
+        """
+        self.product.purchase_method = "purchase"
+        self.po.button_confirm()
+        picking = self.po.picking_ids[0]
+        picking.move_line_ids.quantity = 1.0
+        picking.button_validate()
+        inv_action = self.po.action_create_invoice()
+        invoice = self.env["account.move"].browse([(inv_action["res_id"])])
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        self.assertEqual(invoice.picking_ids, picking)
+        po_line = self.po.order_line
+        self.assertEqual(po_line.qty_invoiced, po_line.product_qty)
+        self.assertFalse(po_line.get_stock_moves_link_invoice())
+
     def test_partial_invoice_full_link(self):
         """Check that the partial invoices are linked to the stock
         picking.
