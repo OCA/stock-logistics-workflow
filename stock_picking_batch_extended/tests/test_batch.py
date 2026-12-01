@@ -170,6 +170,46 @@ class TestBatchPicking(BaseCommon):
         self.assertEqual("cancel", batch.state)
         self.assertEqual(2, self.batch.picking_count)
 
+    def _add_lines_to_new_wave(self, lines):
+        """Operations list: select lines > Add to Wave > a new wave transfer."""
+        action = lines.action_open_add_to_wave()
+        wizard_form = Form(
+            self.env[action["res_model"]].with_context(
+                active_model="stock.move.line", active_ids=lines.ids
+            )
+        )
+        wizard_form.mode = "new"
+        wizard_form.save().attach_pickings()
+        return lines.batch_id
+
+    def test_cancel_wave_keeps_pickings(self):
+        picking = self.create_simple_picking((self.product6 + self.product7).ids)
+        picking.action_confirm()
+        picking2 = self.create_simple_picking(self.product9.ids)
+        picking2.action_confirm()
+        # Only one operation of the first transfer goes to the wave, so it is
+        # split into a new transfer.
+        lines = (
+            picking.move_line_ids.filtered(lambda ml: ml.product_id == self.product6)
+            | picking2.move_line_ids
+        )
+        wave = self._add_lines_to_new_wave(lines)
+        self.assertTrue(wave.is_wave)
+        wave_pickings = wave.picking_ids
+        self.assertEqual(2, len(wave_pickings))
+        self.assertNotIn(picking, wave_pickings)
+        # Cancelled together with a batch, which still cancels its pickings
+        (wave | self.batch).action_cancel()
+        self.assertEqual("cancel", wave.state)
+        self.assertFalse(wave_pickings.batch_id)
+        self.assertEqual({"assigned"}, set(wave_pickings.mapped("state")))
+        self.assertEqual("assigned", picking.state)
+        self.assertEqual("cancel", self.batch.state)
+        self.assertEqual({"cancel"}, set(self.batch.picking_ids.mapped("state")))
+        # The transfers can be added to another wave
+        new_wave = self._add_lines_to_new_wave(wave_pickings.move_line_ids)
+        self.assertEqual(wave_pickings, new_wave.picking_ids)
+
     def test_stock_picking_copy(self):
         picking = self.batch.picking_ids[0]
         self.assertEqual(self.batch, picking.batch_id)
