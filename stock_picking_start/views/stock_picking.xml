@@ -60,7 +60,46 @@
             </list>
             <list position="inside">
                 <field name="started" column_invisible="1" />
+                <button
+                    name="action_start"
+                    string="Start"
+                    type="object"
+                    invisible="not action_start_allowed"
+                    class="btn btn-primary"
+                />
+                <button
+                    name="action_cancel_start"
+                    string="Cancel Start"
+                    type="object"
+                    invisible="not action_cancel_start_allowed"
+                    class="btn btn-warning"
+                />
             </list>
+        </field>
+    </record>
+    <record id="stock_picking_kanban" model="ir.ui.view">
+        <field name="name">stock.picking.kanban (in stock_picking_start)</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.stock_picking_kanban" />
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/footer" position="before">
+                <div>
+                    <button
+                        name="action_start"
+                        string="Start"
+                        type="object"
+                        invisible="not action_start_allowed"
+                        class="btn btn-primary"
+                    />
+                    <button
+                        name="action_cancel_start"
+                        string="Cancel Start"
+                        type="object"
+                        invisible="not action_cancel_start_allowed"
+                        class="btn btn-warning"
+                    />
+                </div>
+            </xpath>
         </field>
     </record>
 </odoo>
