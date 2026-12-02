@@ -196,3 +196,28 @@ class TestStockException(TransactionCase):
         self.assertEqual(
             json.loads(error.exception.args[0])["target_model"], "stock.picking"
         )
+
+    def test08_confirm_picking_not_committed_yet(self):
+        """A picking the second cursor cannot see is checked in the current
+        transaction, instead of failing on it."""
+        self.exception_rule.create(
+            {
+                "name": "No Partner",
+                "model": "stock.picking",
+                "exception_type": "by_py_code",
+                "code": "if not self.partner_id: failed=True",
+            }
+        )
+        StockPicking = type(self.env["stock.picking"])
+        with (
+            patch.object(
+                StockPicking,
+                "_not_committed",
+                autospec=True,
+                side_effect=lambda pickings: pickings,
+            ),
+            self.assertRaises(BaseExceptionError),
+        ):
+            self.picking.action_confirm()
+        self._store_exceptions()
+        self.assertTrue(self.picking.exception_ids)
