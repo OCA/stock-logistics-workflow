@@ -3,7 +3,7 @@
 {
     "name": "Stock Inter-Warehouse Transfer",
     "summary": "Push-style transfers between warehouses of the same company.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Inventory",
     "website": "https://github.com/OCA/stock-logistics-workflow",
     "author": "ForgeFlow S.L., Odoo Community Association (OCA)",
@@ -12,6 +12,7 @@
     "depends": ["stock"],
     "data": [
         "security/ir.model.access.csv",
+        "security/stock_interwarehouse_transfer_security.xml",
         "data/ir_sequence_data.xml",
         "views/stock_interwarehouse_transfer_views.xml",
     ],

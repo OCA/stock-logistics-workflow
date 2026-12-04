@@ -1,7 +1,7 @@
 # Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import fields
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, tagged
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -456,3 +456,108 @@ class TestStockInterwarehouseTransfer(BaseCommon):
         in_move = self._stage_moves(line, "incoming")
         self.assertEqual(in_move.product_uom_qty, 12.0)
         self.assertIn(new_out_picking.move_ids, in_move.move_orig_ids)
+
+    def _warehouses_for(self, company, codes):
+        return (
+            self.env["stock.warehouse"]
+            .with_company(company)
+            .create(
+                [
+                    {
+                        "name": f"{company.name} {code}",
+                        "code": code,
+                        "company_id": company.id,
+                    }
+                    for code in codes
+                ]
+            )
+        )
+
+    def test_27_check_company_rejects_other_company_warehouses(self):
+        company_b = self.env["res.company"].create({"name": "IWT Company B"})
+        wh_c, wh_d = self._warehouses_for(company_b, ("C27A", "C27B"))
+        with self.assertRaises(UserError):
+            self.env["stock.interwarehouse.transfer"].create(
+                {
+                    "company_id": self.company.id,
+                    "warehouse_from_id": wh_c.id,
+                    "warehouse_to_id": wh_d.id,
+                }
+            )
+
+    def test_28_check_company_rejects_other_company_location(self):
+        company_b = self.env["res.company"].create({"name": "IWT Company B loc"})
+        location = self.env["stock.location"].create(
+            {
+                "name": "Foreign shelf",
+                "usage": "internal",
+                "company_id": company_b.id,
+            }
+        )
+        with self.assertRaises(UserError):
+            self.env["stock.interwarehouse.transfer"].create(
+                {
+                    "warehouse_from_id": self.wh_a.id,
+                    "warehouse_to_id": self.wh_b.id,
+                    "location_id": location.id,
+                }
+            )
+
+    def test_29_check_company_rejects_other_company_product(self):
+        company_b = self.env["res.company"].create({"name": "IWT Company B prod"})
+        product = self.env["product.product"].create(
+            {
+                "name": "Foreign product",
+                "type": "consu",
+                "is_storable": True,
+                "company_id": company_b.id,
+            }
+        )
+        transfer = self.env["stock.interwarehouse.transfer"].create(
+            {
+                "warehouse_from_id": self.wh_a.id,
+                "warehouse_to_id": self.wh_b.id,
+            }
+        )
+        with self.assertRaises(UserError):
+            self.env["stock.interwarehouse.transfer.line"].create(
+                {
+                    "transfer_id": transfer.id,
+                    "product_id": product.id,
+                    "product_uom_qty": 1.0,
+                }
+            )
+
+    def test_30_record_rule_hides_other_company(self):
+        company_b = self.env["res.company"].create({"name": "IWT Company B rule"})
+        wh_c, wh_d = self._warehouses_for(company_b, ("C30A", "C30B"))
+        transfer_b = (
+            self.env["stock.interwarehouse.transfer"]
+            .with_company(company_b)
+            .create(
+                {
+                    "warehouse_from_id": wh_c.id,
+                    "warehouse_to_id": wh_d.id,
+                }
+            )
+        )
+        user = self.env["res.users"].create(
+            {
+                "name": "IWT Company A User",
+                "login": "iwt_company_a_user",
+                "company_id": self.company.id,
+                "company_ids": [fields.Command.set(self.company.ids)],
+                "group_ids": [
+                    fields.Command.set([self.env.ref("stock.group_stock_user").id])
+                ],
+            }
+        )
+        own = self._create_transfer()
+        visible = (
+            self.env["stock.interwarehouse.transfer"]
+            .with_user(user)
+            .search([("id", "in", (own | transfer_b).ids)])
+        )
+        self.assertEqual(visible, own)
+        with self.assertRaises(AccessError):
+            transfer_b.with_user(user).read(["name"])
