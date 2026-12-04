@@ -87,11 +87,12 @@ class StockPicking(models.Model):
 
     def _create_backorder(self):
         backorders = self.browse()
-        for picking in self:
-            if not picking._is_grouping_disabled():
-                picking = picking.with_context(picking_no_copy_if_can_group=1)
+        if picking_no_grouping := self.filtered(lambda p: p._is_grouping_disabled()):
+            backorders |= super(StockPicking, picking_no_grouping)._create_backorder()
+        for picking in self - picking_no_grouping:
+            picking = picking.with_context(picking_no_copy_if_can_group=1)
             backorder = super(StockPicking, picking)._create_backorder()
-            if backorder and not picking._is_grouping_disabled():
+            if backorder:
                 backorder._merge_procurement_groups()
                 backorder._update_merged_origin()
             backorders |= backorder
