@@ -4,7 +4,7 @@
     "name": "Stock Warehouse Flow",
     "summary": "Configure routing flow for stock moves",
     "author": "Camptocamp, BCIM, Odoo Community Association (OCA)",
-    "website": "https://github.com/OCA/wms",
+    "website": "https://github.com/OCA/stock-logistics-workflow",
     "category": "Warehouse Management",
     "version": "17.0.1.0.0",
     "license": "AGPL-3",
