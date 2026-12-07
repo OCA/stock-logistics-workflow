@@ -1,0 +1,3 @@
+odoo-addon-product_total_weight_from_packaging @ git+https://github.com/OCA/product-attribute@refs/pull/2368/head#subdirectory=product_total_weight_from_packaging
+odoo-addon-product_packaging_calculator @ git+https://github.com/OCA/product-attribute@refs/pull/2363/head#subdirectory=product_packaging_calculator
+odoo-addon-product_packaging @ git+https://github.com/OCA/product-attribute@refs/pull/2320/head#subdirectory=product_packaging
