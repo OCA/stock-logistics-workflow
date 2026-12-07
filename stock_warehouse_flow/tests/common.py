@@ -7,12 +7,15 @@ from odoo.tests.common import TransactionCase
 
 
 class CommonFlow(TransactionCase):
+    delivery_pull = True
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         ref = cls.env.ref
         cls.wh = ref("stock.warehouse0")
+        cls.wh.delivery_pull = cls.delivery_pull
         cls.company = cls.wh.company_id
         cls.loc_stock = cls.wh.lot_stock_id
         cls.loc_customer = cls.env.ref("stock.stock_location_customers")

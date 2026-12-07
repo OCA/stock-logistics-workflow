@@ -67,7 +67,9 @@ Got to "Inventory > Settings > Routing Flows".
 A routing flow can be seen as a helper to generate a delivery route
 (like the warehouse is doing automatically). The new route will get its
 own rules and operation types that doesn't overlap with the default ones
-of the warehouse.
+of the warehouse. Like the delivery route of the warehouse, its steps
+are pulled from the delivery when the warehouse has "Outgoing Pull
+Rules", and pushed from the pick otherwise.
 
 A routing flow is responsible to change the warehouse delivery route of
 a move by another one depending on some criterias:
@@ -124,6 +126,10 @@ Contributors
 - `APSL-Nagarro <https://apsl.tech>`__:
 
   - Antoni Marroig <amarroig@apsl.net>
+
+- `Atrium res Informatica <https://atrium-res-informatica.eu>`__:
+
+  - Stéphane Mangin <stephane.mangin@webmel.com>
 
 Maintainers
 -----------

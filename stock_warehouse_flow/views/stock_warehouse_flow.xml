@@ -116,20 +116,20 @@
                     <notebook>
                         <page string="Rules" name="rules">
                             <field name="rule_ids" nolabel="1">
-                                <tree>
+                                <list>
                                     <field name="action" />
                                     <field name="picking_type_id" />
                                     <field name="location_src_id" />
                                     <field name="location_dest_id" />
                                     <field name="group_id" />
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Impacted routes" name="impacted_routes">
                             <field name="impacted_route_ids" nolabel="1">
-                                <tree>
+                                <list>
                                     <field name="name" />
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page
@@ -174,7 +174,7 @@
         <field name="name">stock.warehouse.flow.tree</field>
         <field name="model">stock.warehouse.flow</field>
         <field name="arch" type="xml">
-            <tree decoration-warning="warning">
+            <list decoration-warning="warning">
                 <field name="warehouse_id" />
                 <field name="name" />
                 <field name="from_picking_type_id" />
@@ -182,7 +182,7 @@
                 <field name="carrier_ids" widget="many2many_tags" />
                 <field name="to_picking_type_id" />
                 <field name="warning" column_invisible="1" />
-            </tree>
+            </list>
         </field>
     </record>
 

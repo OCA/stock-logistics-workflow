@@ -6,7 +6,7 @@
     "author": "Camptocamp, BCIM, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-workflow",
     "category": "Warehouse Management",
-    "version": "17.0.1.0.0",
+    "version": "18.0.1.0.0",
     "license": "AGPL-3",
     "depends": [
         # core
@@ -14,6 +14,8 @@
         "delivery",
         # OCA/stock-logistics-workflow
         "delivery_procurement_group_carrier",
+        # OCA/stock-logistics-warehouse
+        "stock_warehouse_out_pull",
     ],
     "demo": [
         "demo/stock_warehouse_flow.xml",

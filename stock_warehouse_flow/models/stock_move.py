@@ -28,4 +28,18 @@ class StockMove(models.Model):
         )
 
     def _apply_flow_on_action_confirm(self):
-        return self.picking_type_id.code == "outgoing"
+        return bool(self._get_flow_picking_type())
+
+    def _get_flow_picking_type(self):
+        """Return the delivery operation type a flow replaces from this move.
+
+        A delivery step pushed after the first one is never replaced.
+        """
+        if self.rule_id.action == "push":
+            return self.env["stock.picking.type"]
+        delivery_rules = self.rule_id.route_id.rule_ids.filtered(
+            lambda r: r.warehouse_id == self.rule_id.warehouse_id
+            and r.location_dest_id == self.rule_id.location_dest_id
+        )
+        picking_types = self.picking_type_id | delivery_rules.picking_type_id
+        return picking_types.filtered(lambda t: t.code == "outgoing")

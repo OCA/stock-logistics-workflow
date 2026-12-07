@@ -380,7 +380,7 @@ class StockWarehouseFlow(models.Model):
 
     def _search_for_move_domain(self, move):
         domain = [
-            ("from_picking_type_id", "=", move.picking_type_id.id),
+            ("from_picking_type_id", "=", move._get_flow_picking_type().id),
             ("delivery_route_id", "!=", False),
         ]
         if move.group_id.carrier_id:
@@ -456,8 +456,10 @@ class StockWarehouseFlow(models.Model):
         )
 
     def _get_rule_from_delivery_route(self, html_exc=False):
+        # First rule of the delivery, whether its next steps are pushed or pulled
         rule = self.delivery_route_id.rule_ids.filtered(
-            lambda r: r.picking_type_id == self.to_picking_type_id
+            lambda r: r.action != "push"
+            and r.location_dest_id == self.from_location_dest_id
         )
         if self.delivery_route_id and not rule:
             args = {
@@ -533,13 +535,11 @@ class StockWarehouseFlow(models.Model):
         logger.info("Applying flow '%s' on '%s'", self.name, move)
         rule = self._get_rule_from_delivery_route()
         move.picking_id = False
-        move.picking_type_id = self.to_picking_type_id
-        move.location_id = (
-            self.to_output_stock_loc_id
-            or self.to_picking_type_id.default_location_src_id
-        )
+        move.picking_type_id = rule.picking_type_id
+        move.location_id = rule.location_src_id
         move.procure_method = rule.procure_method
         move.rule_id = rule
+        move._compute_location_dest_id()
         if assign_picking:
             move._assign_picking()
 
