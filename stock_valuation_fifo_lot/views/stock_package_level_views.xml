@@ -7,7 +7,7 @@
             <xpath expr="//field[@name='lot_name']" position="after">
                 <field
                     name="force_fifo_lot_id"
-                    attrs="{'column_invisible': [('parent.show_lots_m2o', '=', False)]}"
+                    column_invisible="not parent.show_lots_m2o"
                     groups="stock.group_production_lot"
                     domain="[('is_force_fifo_candidate', '=', True)]"
                 />

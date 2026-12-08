@@ -72,6 +72,8 @@ Contributors
 
   - Aung Ko Ko Lin
 
+- Paulius Gaizauskas
+
 Maintainers
 -----------
 

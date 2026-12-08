@@ -425,7 +425,14 @@ to find a FIFO balance for the lot in an outgoing move line.</li>
 </ul>
 </li>
 </ul>
-<!--  -->
+<p>[*] Updated only for products with FIFO costing method, for valued
+incoming moves, and for outgoing moves where the quantity has been
+reduced in the completed state. For these outgoing moves, the system
+generates positive stock valuation layers with a remaining balance,
+which need to be reflected in the related move line. The values here
+represent the theoretical figures in terms of FIFO costing, meaning that
+they may differ from the actual stock situation especially for those
+updated at the installation of this module.</p>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
 <p class="last">This is an alpha version, the data model and design can change at any time without warning.
@@ -446,9 +453,9 @@ Only for development or testing purpose, do not use in production.
 <h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
 <p>Disable the ‘Use Last Lot/Serial Cost for New Stock’ setting under
 <em>Inventory &gt; Configuration &gt; Settings</em>, which is enabled by default, to
-use the standard _get_price() behavior instead of the lot cost, for
-receipts of specific lots/serials with no link to a purchase order (i.e.
-customer returns and positive inventory adjustments).</p>
+use the standard _get_price_unit() behavior instead of the lot cost,
+for receipts of specific lots/serials with no link to a purchase order
+(i.e. customer returns and positive inventory adjustments).</p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
@@ -471,13 +478,20 @@ quantity will appear in the dropdown list.</p>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h2><a class="toc-backref" href="#toc-entry-3">Known issues / Roadmap</a></h2>
-<p>Updating the “Done” quantity of completed stock move lines for valued
-and tracked FIFO products is not supported, in order to avoid
+<p>Updating the quantity of completed stock move lines for valued and
+tracked FIFO products is not supported, in order to avoid
 overcomplicating the logic. Attempting to perform such an operation will
 result in a user error.</p>
 <p>Creating a landed cost for a specific receipt after revaluing a specific
 lot may not work correctly. However, this scenario is highly unlikely to
 occur in real-world operations.</p>
+<p>At installation, the balances of existing incoming move lines are
+rebuilt from the remaining quantity of their valuation layers, which
+standard FIFO consumed product-wide, oldest receipt first; within a
+receipt, the consumption is allocated to its move lines in order. For
+lots/serials received before the installation, the remaining balances
+may therefore not match the lots/serials actually in stock; use the
+‘Force FIFO Lot/Serial’ field to deliver those.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h2><a class="toc-backref" href="#toc-entry-4">Bug Tracker</a></h2>
@@ -512,6 +526,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <li>Yoshi Tashiro</li>
 </ul>
 </li>
+<li>Paulius Gaizauskas</li>
 </ul>
 </div>
 <div class="section" id="maintainers">

@@ -17,9 +17,7 @@ class StockMove(models.Model):
             if not move._is_in():
                 continue
             for ml in move._get_in_move_lines():
-                ml.qty_base = ml.product_uom_id._compute_quantity(
-                    ml.qty_done, ml.product_id.uom_id
-                )
+                ml.qty_base = ml.quantity_product_uom
         return res
 
     def _prepare_common_svl_vals(self):
@@ -66,7 +64,7 @@ class StockMove(models.Model):
             if product.cost_method != "fifo" or product.tracking == "none":
                 continue
             for ml in layer.stock_move_id.move_line_ids:
-                ml.qty_base = ml.qty_done
+                ml.qty_base = ml.quantity_product_uom
         return layers
 
     def _get_price_unit(self):

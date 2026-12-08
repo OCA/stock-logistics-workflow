@@ -35,4 +35,11 @@ Identification costing method.
     - 'Force FIFO Lot/Serial': Used when you are stuck by not being able
       to find a FIFO balance for the lot in an outgoing move line.
 
-> 
+\[\*\] Updated only for products with FIFO costing method, for valued
+incoming moves, and for outgoing moves where the quantity has been
+reduced in the completed state. For these outgoing moves, the system
+generates positive stock valuation layers with a remaining balance,
+which need to be reflected in the related move line. The values here
+represent the theoretical figures in terms of FIFO costing, meaning that
+they may differ from the actual stock situation especially for those
+updated at the installation of this module.

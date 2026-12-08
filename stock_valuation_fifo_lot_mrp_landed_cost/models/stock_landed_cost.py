@@ -10,8 +10,8 @@ class StockLandedCost(models.Model):
     def button_validate(self):
         "Update Lots/SN on stock.valuation.layer line"
         res = super().button_validate()
-        for rec in self.stock_valuation_layer_ids:
-            lot_ids = self.mrp_production_ids.mapped("lot_producing_id")
-            if lot_ids:
-                rec.write({"lot_ids": lot_ids})
+        for svl in self.stock_valuation_layer_ids:
+            lots = svl.stock_move_id.production_id.lot_producing_id
+            if lots:
+                svl.lot_ids = lots
         return res

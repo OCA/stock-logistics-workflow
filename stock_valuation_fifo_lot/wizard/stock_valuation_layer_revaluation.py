@@ -10,12 +10,15 @@ class StockValuationLayerRevaluation(models.TransientModel):
     _inherit = "stock.valuation.layer.revaluation"
 
     current_value_lot = fields.Float(
-        "Current Value ", compute="_compute_current_value_lot"
+        "Current Value for Lot", compute="_compute_current_value_lot"
     )
     current_quantity_lot = fields.Float(
-        "Current Quantity", compute="_compute_current_value_lot"
+        "Current Quantity for Lot", compute="_compute_current_value_lot"
     )
-    lot_id = fields.Many2one("stock.lot", "Lot/Serial Number")
+    lot_id = fields.Many2one(
+        "stock.lot", "Lot/Serial Number", domain="[('id', 'in', allowed_lot_ids)]"
+    )
+    allowed_lot_ids = fields.Many2many("stock.lot", compute="_compute_allowed_lot_ids")
     display_lot_id = fields.Boolean(compute="_compute_display_lot_id")
 
     def _get_remaining_stock_move_lines(self, lot_id=None):
@@ -57,7 +60,7 @@ class StockValuationLayerRevaluation(models.TransientModel):
         "current_quantity_lot",
     )
     def _compute_new_value(self):
-        revaluations = self.filtered(lambda l: l.lot_id)
+        revaluations = self.filtered(lambda x: x.lot_id)
         for reval in revaluations:
             reval.new_value = reval.current_value_lot + reval.added_value
             if (
@@ -78,12 +81,14 @@ class StockValuationLayerRevaluation(models.TransientModel):
             StockValuationLayerRevaluation, self - revaluations
         )._compute_new_value()
 
-    @api.onchange("product_id")
-    def _onchange_product_id_set_lot_domain(self):
-        if not self.product_id:
-            return
-        remaining_lots = self._get_remaining_stock_move_lines().mapped("lot_id")
-        return {"domain": {"lot_id": [("id", "in", remaining_lots.ids)]}}
+    @api.depends("product_id", "company_id")
+    def _compute_allowed_lot_ids(self):
+        for rec in self:
+            rec.allowed_lot_ids = (
+                rec._get_remaining_stock_move_lines().lot_id
+                if rec.product_id
+                else False
+            )
 
     def action_validate_revaluation(self):
         self.ensure_one()

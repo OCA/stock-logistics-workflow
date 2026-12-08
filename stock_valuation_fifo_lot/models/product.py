@@ -78,11 +78,11 @@ class ProductProduct(models.Model):
         remaining_qty = quantity
         vals = defaultdict(float)
         out_move_lines = fifo_move._get_out_move_lines()
-        moved_qty = 0
         for ml in out_move_lines:
             fifo_lot = ml.force_fifo_lot_id or ml.lot_id
-            moved_qty = ml.product_uom_id._compute_quantity(ml.qty_done, self.uom_id)
-            fifo_qty = min(remaining_qty, moved_qty)
+            fifo_qty = min(remaining_qty, ml.quantity_product_uom)
+            if float_is_zero(fifo_qty, precision_rounding=self.uom_id.rounding):
+                continue
             self = self.with_context(fifo_lot=fifo_lot, fifo_qty=fifo_qty)
             ml_fifo_vals = super()._run_fifo(fifo_qty, company)
             for key, value in ml_fifo_vals.items():
@@ -93,4 +93,8 @@ class ProductProduct(models.Model):
             remaining_qty -= fifo_qty
             if float_is_zero(remaining_qty, precision_rounding=self.uom_id.rounding):
                 break
+        if vals and not vals.get("remaining_qty"):
+            # Lots taken at different costs: the unit cost of the last lot alone
+            # would not match the layer value.
+            vals["unit_cost"] = -vals["value"] / quantity
         return vals

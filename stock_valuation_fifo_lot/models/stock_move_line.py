@@ -58,7 +58,7 @@ class StockMoveLine(models.Model):
                 continue
             rec.qty_remaining = rec.qty_base - rec.qty_consumed
             layers = rec.move_id.stock_valuation_layer_ids.filtered(
-                lambda x: rec.lot_id in x.lot_ids
+                lambda x, lot=rec.lot_id: lot in x.lot_ids
             )
             remaining_qty = sum(layers.mapped("remaining_qty"))
             if not remaining_qty:

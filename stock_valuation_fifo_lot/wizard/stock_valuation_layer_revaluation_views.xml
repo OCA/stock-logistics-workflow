@@ -10,16 +10,14 @@
         <field name="arch" type="xml">
             <xpath expr="//label[@for='added_value']" position="before">
                 <field name="display_lot_id" invisible="1" />
-                <field
-                    name="lot_id"
-                    attrs="{'invisible': [('display_lot_id', '=', False)]}"
-                />
+                <field name="allowed_lot_ids" invisible="1" />
+                <field name="lot_id" invisible="not display_lot_id" />
                 <label
                     for="current_value_lot"
                     string="Current Value for Lot"
-                    attrs="{'invisible': [('lot_id', '=', False)]}"
+                    invisible="not lot_id"
                 />
-                <div class="o_row" attrs="{'invisible': [('lot_id', '=', False)]}">
+                <div class="o_row" invisible="not lot_id">
                     <span>
                         <field
                             name="current_value_lot"

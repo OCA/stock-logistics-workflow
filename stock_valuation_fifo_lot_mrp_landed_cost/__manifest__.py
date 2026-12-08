@@ -3,7 +3,7 @@
 
 {
     "name": "Stock Valuation Fifo Lot MRP Landed Cost",
-    "version": "16.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Warehouse Management",
     "development_status": "Alpha",
     "license": "AGPL-3",

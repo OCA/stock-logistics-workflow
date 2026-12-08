@@ -1,13 +1,14 @@
 # Copyright 2024 Quartile (https://www.quartile.co)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo.tests.common import Form, TransactionCase
+from odoo.tests import Form, TransactionCase
 
 
 class TestStockValuationFifoCommon(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         product_categ = cls.env["product.category"].create(
             {
                 "name": "Test Category",
@@ -30,8 +31,15 @@ class TestStockValuationFifoCommon(TransactionCase):
         cls.pick_type_out = cls.env.ref("stock.picking_type_out")
 
     def create_picking(
-        self, op_type, lot_numbers, ml_qty=5.0, price=0.0, force_lot_name=None
+        self,
+        op_type,
+        lot_numbers,
+        ml_qty=5.0,
+        price=0.0,
+        force_lot_name=None,
+        uom=None,
     ):
+        uom = uom or self.product.uom_id
         loc = self.vendor_loc
         loc_dest = self.stock_loc
         pick_type = self.pick_type_in
@@ -52,41 +60,38 @@ class TestStockValuationFifoCommon(TransactionCase):
                 "product_id": self.product.id,
                 "location_id": loc.id,
                 "location_dest_id": loc_dest.id,
-                "product_uom": self.product.uom_id.id,
+                "product_uom": uom.id,
                 "product_uom_qty": ml_qty * len(lot_numbers),
                 "picking_id": pick.id,
                 "price_unit": price,
             }
         )
         for lot in lot_numbers:
-            move_line = self.env["stock.move.line"].create(
-                {
-                    "move_id": move.id,
-                    "picking_id": pick.id,
-                    "product_id": self.product.id,
-                    "location_id": loc.id,
-                    "location_dest_id": loc_dest.id,
-                    "product_uom_id": move.product_uom.id,
-                    "qty_done": ml_qty,
-                }
-            )
+            vals = {
+                "move_id": move.id,
+                "picking_id": pick.id,
+                "product_id": self.product.id,
+                "location_id": loc.id,
+                "location_dest_id": loc_dest.id,
+                "product_uom_id": uom.id,
+                "quantity": ml_qty,
+                "picked": True,
+            }
             if op_type == "in":
-                move_line.lot_name = lot
-                continue
-            move_line.lot_id = self.env["stock.lot"].search(
-                [("product_id", "=", self.product.id), ("name", "=", lot)], limit=1
-            )
-            if not force_lot_name:
-                continue
-            force_lot = self.env["stock.lot"].search(
-                [("product_id", "=", self.product.id), ("name", "=", force_lot_name)],
-                limit=1,
-            )
-            move_line.force_fifo_lot_id = force_lot.id
+                vals["lot_name"] = lot
+            else:
+                vals["lot_id"] = self._get_lot(lot).id
+                if force_lot_name:
+                    vals["force_fifo_lot_id"] = self._get_lot(force_lot_name).id
+            self.env["stock.move.line"].create(vals)
         pick.action_confirm()
-        pick.action_assign()
         pick._action_done()
         return pick, move
+
+    def _get_lot(self, name):
+        return self.env["stock.lot"].search(
+            [("product_id", "=", self.product.id), ("name", "=", name)], limit=1
+        )
 
     def transfer_return(self, original_picking, return_qty):
         return_picking_wizard_form = Form(
@@ -103,6 +108,6 @@ class TestStockValuationFifoCommon(TransactionCase):
             return_picking_wizard_action["res_id"]
         )
         return_move = return_picking.move_ids
-        return_move.move_line_ids.qty_done = return_qty
+        return_move.move_line_ids.write({"quantity": return_qty, "picked": True})
         return_picking.button_validate()
         return return_move

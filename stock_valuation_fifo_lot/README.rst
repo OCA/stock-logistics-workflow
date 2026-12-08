@@ -79,7 +79,14 @@ Main UI Changes
     - 'Force FIFO Lot/Serial': Used when you are stuck by not being able
       to find a FIFO balance for the lot in an outgoing move line.
 
-..
+[\*] Updated only for products with FIFO costing method, for valued
+incoming moves, and for outgoing moves where the quantity has been
+reduced in the completed state. For these outgoing moves, the system
+generates positive stock valuation layers with a remaining balance,
+which need to be reflected in the related move line. The values here
+represent the theoretical figures in terms of FIFO costing, meaning that
+they may differ from the actual stock situation especially for those
+updated at the installation of this module.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -96,9 +103,9 @@ Configuration
 
 Disable the 'Use Last Lot/Serial Cost for New Stock' setting under
 *Inventory > Configuration > Settings*, which is enabled by default, to
-use the standard \_get_price() behavior instead of the lot cost, for
-receipts of specific lots/serials with no link to a purchase order (i.e.
-customer returns and positive inventory adjustments).
+use the standard \_get_price_unit() behavior instead of the lot cost,
+for receipts of specific lots/serials with no link to a purchase order
+(i.e. customer returns and positive inventory adjustments).
 
 Usage
 =====
@@ -125,14 +132,22 @@ quantity will appear in the dropdown list.
 Known issues / Roadmap
 ======================
 
-Updating the "Done" quantity of completed stock move lines for valued
-and tracked FIFO products is not supported, in order to avoid
+Updating the quantity of completed stock move lines for valued and
+tracked FIFO products is not supported, in order to avoid
 overcomplicating the logic. Attempting to perform such an operation will
 result in a user error.
 
 Creating a landed cost for a specific receipt after revaluing a specific
 lot may not work correctly. However, this scenario is highly unlikely to
 occur in real-world operations.
+
+At installation, the balances of existing incoming move lines are
+rebuilt from the remaining quantity of their valuation layers, which
+standard FIFO consumed product-wide, oldest receipt first; within a
+receipt, the consumption is allocated to its move lines in order. For
+lots/serials received before the installation, the remaining balances
+may therefore not match the lots/serials actually in stock; use the
+'Force FIFO Lot/Serial' field to deliver those.
 
 Bug Tracker
 ===========
@@ -166,6 +181,8 @@ Contributors
 
   - Aung Ko Ko Lin
   - Yoshi Tashiro
+
+- Paulius Gaizauskas
 
 Maintainers
 -----------

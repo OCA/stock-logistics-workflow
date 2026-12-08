@@ -1,13 +1,10 @@
 # Copyright 2024-2025 Quartile (https://www.quartile.co)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html)
 
-from odoo import SUPERUSER_ID, api
 from odoo.tools import float_is_zero
 
 
-def post_init_hook(cr, registry):
-    env = api.Environment(cr, SUPERUSER_ID, {})
-
+def post_init_hook(env):
     moves = env["stock.move"].search([("stock_valuation_layer_ids", "!=", False)])
     for move in moves:
         if (
@@ -31,7 +28,7 @@ def post_init_hook(cr, registry):
         consumed_value = sum(svls.mapped("value")) - sum(svls.mapped("remaining_value"))
         product_uom = move.product_id.uom_id
         for ml in move.move_line_ids.sorted("id"):
-            ml.qty_base = ml.product_uom_id._compute_quantity(ml.qty_done, product_uom)
+            ml.qty_base = ml.quantity_product_uom
             if float_is_zero(consumed_qty_bal, precision_rounding=product_uom.rounding):
                 continue
             qty_to_allocate = min(consumed_qty_bal, ml.qty_base)

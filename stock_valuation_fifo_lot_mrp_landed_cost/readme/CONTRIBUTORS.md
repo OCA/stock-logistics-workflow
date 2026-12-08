@@ -4,3 +4,4 @@
   - Pimolnat Suntian \<<pimolnats@ecosoft.co.th>\>
 - [Quartile](https://www.quartile.co):
   - Aung Ko Ko Lin
+- Paulius Gaizauskas
