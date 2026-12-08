@@ -37,10 +37,10 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
             cls.product, cls.stock_location, 2.0
         )
         # Create a procurement for 3 Units of the product on the Customers location
-        pg = cls.env["procurement.group"].create({"name": "Procurement"})
-        cls.env["procurement.group"].run(
+        reference = cls.env["stock.reference"].create({"name": "Procurement"})
+        cls.env["stock.rule"].run(
             [
-                pg.Procurement(
+                cls.env["stock.rule"].Procurement(
                     cls.product,  # product_id
                     3.0,  # product_qty
                     cls.product.uom_id,  # product_uom
@@ -49,7 +49,7 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
                     "procurement",  # origin
                     cls.warehouse.company_id,  # company_id
                     # values
-                    {"warehouse_id": cls.warehouse, "group_id": pg},
+                    {"warehouse_id": cls.warehouse, "reference_ids": reference},
                 )
             ]
         )
@@ -58,14 +58,14 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
             [
                 ("location_id", "=", cls.stock_location.id),
                 ("location_dest_id", "=", cls.output_location.id),
-                ("group_id", "=", pg.id),
+                ("reference_ids", "in", reference.ids),
             ]
         )
         cls.ship = cls.env["stock.picking"].search(
             [
                 ("location_id", "=", cls.output_location.id),
                 ("location_dest_id", "=", cls.customer_location.id),
-                ("group_id", "=", pg.id),
+                ("reference_ids", "in", reference.ids),
             ]
         )
 
