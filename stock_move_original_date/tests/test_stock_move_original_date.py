@@ -81,3 +81,28 @@ class TestStockMoveOriginalDate(common.TransactionCase):
         )
         self.assertAlmostEqual(move.date, self.today, delta=self.comparison_delta)
 
+    def test_02_original_scheduled_date_move_type(self):
+        picking = self.create_picking_in(self.product_1, self.tomorrow)
+        product_2 = self.env["product.product"].create(
+            {"name": "test 2", "is_storable": True}
+        )
+        self.env["stock.move"].create(
+            {
+                "picking_id": picking.id,
+                "product_id": product_2.id,
+                "date": self.day_2,
+                "product_uom": product_2.uom_id.id,
+                "product_uom_qty": 5.0,
+                "location_id": self.supplier_location.id,
+                "location_dest_id": self.stock_location.id,
+            }
+        )
+        picking.action_confirm()
+        # "As soon as possible": the first part of the shipment
+        self.assertEqual(picking.original_scheduled_date, self.tomorrow)
+        # "When all products are ready": the last part of the shipment
+        picking.move_type = "one"
+        self.assertEqual(picking.original_scheduled_date, self.day_2)
+        # Cancelled moves are ignored
+        picking.move_ids.filtered(lambda m: m.product_id == product_2)._action_cancel()
+        self.assertEqual(picking.original_scheduled_date, self.tomorrow)
