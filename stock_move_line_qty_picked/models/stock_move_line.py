@@ -50,15 +50,13 @@ class StockMoveLine(models.Model):
         move = self.move_id
         total_demand = move.product_uom_qty
         total_reserved = move.quantity
-        qty_in_move_uom = self.product_uom_id._compute_quantity(
-            qty, move.product_uom, round=False
-        )
-        line_qty_in_move_uom = self.product_uom_id._compute_quantity(
-            self.quantity, move.product_uom, round=False
+        qty_in_move_uom = self.uom_id._compute_quantity(qty, move.uom_id, round=False)
+        line_qty_in_move_uom = self.uom_id._compute_quantity(
+            self.quantity, move.uom_id, round=False
         )
         if (
-            self.product_uom_id.compare(qty, self.quantity) > 0
-            and move.product_uom.compare(
+            self.uom_id.compare(qty, self.quantity) > 0
+            and move.uom_id.compare(
                 total_reserved - line_qty_in_move_uom + qty_in_move_uom,
                 total_demand,
             )

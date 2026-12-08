@@ -262,7 +262,7 @@ class TestStockMoveLineQtyPicked(TransactionCase):
             self.product, 20.0, self.stock_location, self.stock_location_2
         )
         move_line = move.move_line_ids
-        move_line.product_uom_id = box_uom
+        move_line.uom_id = box_uom
         move_line.quantity = 1.0
 
         move_line.qty_picked = 1.5

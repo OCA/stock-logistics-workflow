@@ -11,10 +11,10 @@ class StockMove(models.Model):
 
     @api.depends(
         "move_line_ids.picked",
-        "move_line_ids.product_uom_id",
+        "move_line_ids.uom_id",
         "move_line_ids.qty_picked",
         "move_line_ids.quantity",
-        "product_uom",
+        "uom_id",
     )
     def _compute_qty_picked(self):
         for move in self:
@@ -32,16 +32,14 @@ class StockMove(models.Model):
         self.ensure_one()
         quantity = 0
         for move_line in self.move_line_ids.filtered("picked"):
-            quantity += move_line.product_uom_id._compute_quantity(
-                move_line.qty_picked, self.product_uom, round=False
+            quantity += move_line.uom_id._compute_quantity(
+                move_line.qty_picked, self.uom_id, round=False
             )
         return quantity
 
     def _action_done(self, cancel_backorder=False):
         for move in self:
             for line in move.move_line_ids:
-                if line.picked and line.product_uom_id.compare(
-                    line.qty_picked, line.quantity
-                ):
+                if line.picked and line.uom_id.compare(line.qty_picked, line.quantity):
                     line.quantity = line.qty_picked
         return super()._action_done(cancel_backorder=cancel_backorder)
