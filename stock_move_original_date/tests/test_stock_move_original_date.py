@@ -40,7 +40,6 @@ class TestStockMoveOriginalDate(common.TransactionCase):
                         0,
                         0,
                         {
-                            "name": "Test move",
                             "product_id": product.id,
                             "date": date_move,
                             "product_uom": product.uom_id.id,
@@ -81,3 +80,4 @@ class TestStockMoveOriginalDate(common.TransactionCase):
             move.original_date, self.tomorrow, delta=self.comparison_delta
         )
         self.assertAlmostEqual(move.date, self.today, delta=self.comparison_delta)
+
