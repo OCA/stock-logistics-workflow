@@ -1,8 +1,12 @@
 from datetime import datetime, timedelta
 
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
+# The write() and _action_done() patches are installed by _register_hook(),
+# which runs once all the modules are loaded
+@tagged("post_install", "-at_install")
 class TestStockPickingPropagateScheduledDate(TransactionCase):
     @classmethod
     def setUpClass(cls):
