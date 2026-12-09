@@ -41,6 +41,8 @@ class TestScrapLocationKept(BaseCommon):
 
     def test_form_keeps_reason_code_location(self):
         """Same check going through the form view (onchange + first save)."""
+        # The scrap location is only shown with multi-locations enabled
+        self.env.user.group_ids += self.env.ref("stock.group_stock_multi_locations")
         scrap_form = Form(self.env["stock.scrap"])
         scrap_form.product_id = self.product
         scrap_form.reason_code_id = self.reason_code
