@@ -138,7 +138,12 @@ class TestStockValuationFifoLot(TestStockValuationFifoCommon):
             revaluation._compute_new_value()
         revaluation.added_value = -10.0
         self.assertEqual(revaluation.new_value, 490.0)
+        quant = self.env["stock.quant"].search(
+            [("lot_id", "=", lot_001.id), ("location_id.usage", "=", "internal")]
+        )
+        quant.in_date = "2020-01-01 00:00:00"
         revaluation.action_validate_revaluation()
+        self.assertEqual(str(quant.in_date), "2020-01-01 00:00:00")
         move_lines = self.env["stock.move.line"].search(
             [
                 ("product_id", "=", self.product.id),

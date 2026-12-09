@@ -117,6 +117,8 @@ class StockValuationLayerRevaluation(models.TransientModel):
         )
         # Keep the current quant quantities to restore them later
         quant_qty_dict = {quant: quant.quantity for quant in quants}
+        # Re-adding the stock resets in_date, which would change the removal order
+        quant_in_date_dict = {quant: quant.in_date for quant in quants}
         # Remove the exsiting on-hand quantities first
         quants.inventory_quantity = 0
         quants.accounting_date = self.date
@@ -129,4 +131,6 @@ class StockValuationLayerRevaluation(models.TransientModel):
         # Assign context so that the created stock is valued with product standard price
         quants = quants.with_context(lot_revaluation=True)
         quants.action_apply_inventory()
+        for quant in quants:
+            quant.in_date = quant_in_date_dict[quant]
         return True
