@@ -69,6 +69,7 @@
                             >
                                 <list editable="bottom">
                                     <field name="state" column_invisible="1" />
+                                    <field name="company_id" column_invisible="1" />
                                     <field name="product_id" />
                                     <field name="product_uom_qty" />
                                     <field name="product_uom" />
@@ -101,6 +102,11 @@
                 <field name="warehouse_from_id" />
                 <field name="warehouse_to_id" />
                 <field name="scheduled_date" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
                 <field
                     name="state"
                     widget="badge"
