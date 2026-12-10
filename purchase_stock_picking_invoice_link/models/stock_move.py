@@ -19,21 +19,26 @@ class StockMove(models.Model):
                 lambda sm: sm.purchase_line_id
                 and sm.product_id.purchase_method == "purchase"
             ):
-                inv_type = (
-                    "in_refund"
-                    if stock_move.location_dest_id.usage == "supplier"
-                    else "in_invoice"
-                )
-                inv_line = self.env["account.move.line"].search(
-                    [
-                        ("purchase_line_id", "=", stock_move.purchase_line_id.id),
-                        ("move_id.move_type", "=", inv_type),
-                        ("parent_state", "!=", "cancel"),
+                inv_lines = stock_move._get_invoice_lines_to_link()
+                if inv_lines:
+                    stock_move.invoice_line_ids = [
+                        Command.link(line.id) for line in inv_lines
                     ]
-                )
-                if inv_line:
-                    stock_move.invoice_line_ids = [Command.link(m.id) for m in inv_line]
         return res
+
+    def _get_invoice_lines_to_link(self):
+        """Return the vendor bill lines to link to this move, once it is done."""
+        self.ensure_one()
+        inv_type = (
+            "in_refund" if self.location_dest_id.usage == "supplier" else "in_invoice"
+        )
+        return self.env["account.move.line"].search(
+            [
+                ("purchase_line_id", "=", self.purchase_line_id.id),
+                ("move_id.move_type", "=", inv_type),
+                ("parent_state", "!=", "cancel"),
+            ]
+        )
 
     def get_moves_link_invoice(self):
         return self.filtered(
