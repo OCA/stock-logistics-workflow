@@ -335,3 +335,113 @@ class TestPurchaseSTockPickingInvoiceLink(common.TransactionCase):
         picking.move_line_ids.quantity = 10
         picking.button_validate()
         self.assertEqual(invoice.picking_ids, picking)
+
+    def test_partial_invoices_after_reception(self):
+        """A bill is not linked to a reception already billed by another bill.
+
+        Steps:
+            1. Order 10 units of a product billed on ordered quantities.
+            2. Receive 6 units, with a backorder for the 4 others.
+            3. Create a bill, change its quantity to 6, and post it.
+            4. Create a second bill: it gets the 4 other units.
+            5. Receive the backorder.
+        Expected:
+            - The first bill is linked to the first reception only.
+            - The second bill is not linked to the first reception, already
+              billed by the first bill, but to the backorder.
+        """
+        self.product.purchase_method = "purchase"
+        self.po.order_line.product_qty = 10
+        self.po.button_confirm()
+        picking = self.po.picking_ids
+        picking.move_line_ids.quantity = 6
+        action_data = picking.button_validate()
+        Form(
+            self.env["stock.backorder.confirmation"].with_context(
+                **action_data["context"]
+            )
+        ).save().process()
+        inv_action = self.po.action_create_invoice()
+        invoice_1 = self.env["account.move"].browse(inv_action["res_id"])
+        with Form(invoice_1) as inv_form:
+            inv_form.invoice_date = fields.Date.today()
+            with inv_form.invoice_line_ids.edit(0) as line_form:
+                line_form.quantity = 6
+        invoice_1.action_post()
+        inv_action = self.po.action_create_invoice()
+        invoice_2 = self.env["account.move"].browse(inv_action["res_id"])
+        self.assertEqual(invoice_2.invoice_line_ids.quantity, 4)
+        self.assertFalse(invoice_2.picking_ids)
+        backorder = picking.backorder_ids
+        backorder.move_line_ids.quantity = 4
+        backorder.button_validate()
+        self.assertEqual(invoice_1.picking_ids, picking)
+        self.assertEqual(invoice_2.picking_ids, backorder)
+
+    def test_over_reception_billed_in_two_bills(self):
+        """The last bill of an over-reception is linked to the reception.
+
+        Steps:
+            1. Order 10 units of a product billed on received quantities.
+            2. Receive 12 units.
+            3. Create a bill, change its quantity to 11, and post it.
+            4. Create a second bill: it gets the last unit.
+        Expected:
+            - Both bills are linked to the reception.
+        """
+        self.product.purchase_method = "receive"
+        self.po.order_line.product_qty = 10
+        self.po.button_confirm()
+        picking = self.po.picking_ids
+        picking.move_ids.quantity = 12
+        picking.button_validate()
+        inv_action = self.po.action_create_invoice()
+        invoice_1 = self.env["account.move"].browse(inv_action["res_id"])
+        with Form(invoice_1) as inv_form:
+            inv_form.invoice_date = fields.Date.today()
+            with inv_form.invoice_line_ids.edit(0) as line_form:
+                line_form.quantity = 11
+        invoice_1.action_post()
+        inv_action = self.po.action_create_invoice()
+        invoice_2 = self.env["account.move"].browse(inv_action["res_id"])
+        self.assertEqual(invoice_2.invoice_line_ids.quantity, 1)
+        self.assertEqual(invoice_1.picking_ids, picking)
+        self.assertEqual(invoice_2.picking_ids, picking)
+
+    def test_return_refund(self):
+        """A return to refund is linked to its credit note.
+
+        Steps:
+            1. Order 10 units of a product billed on received quantities.
+            2. Receive them, then bill them.
+            3. Return 3 units, to refund.
+            4. Create the bill of the order: it is a credit note of 3 units.
+        Expected:
+            - The bill is linked to the reception only.
+            - The credit note is linked to the return only.
+        """
+        self.product.purchase_method = "receive"
+        self.po.order_line.product_qty = 10
+        self.po.button_confirm()
+        picking = self.po.picking_ids
+        picking.move_line_ids.quantity = 10
+        picking.button_validate()
+        inv_action = self.po.action_create_invoice()
+        invoice = self.env["account.move"].browse(inv_action["res_id"])
+        invoice.invoice_date = fields.Date.today()
+        invoice.action_post()
+        return_wizard = Form(
+            self.env["stock.return.picking"].with_context(
+                active_id=picking.id, active_model="stock.picking"
+            )
+        ).save()
+        return_wizard.product_return_moves.write({"quantity": 3, "to_refund": True})
+        return_picking = return_wizard._create_return()
+        return_picking.move_ids.quantity = 3
+        return_picking.button_validate()
+        inv_action = self.po.action_create_invoice()
+        refund = self.env["account.move"].browse(inv_action["res_id"])
+        self.assertRecordValues(
+            refund, [{"move_type": "in_refund", "picking_ids": return_picking.ids}]
+        )
+        self.assertEqual(invoice.picking_ids, picking)
