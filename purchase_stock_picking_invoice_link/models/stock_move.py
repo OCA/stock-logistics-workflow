@@ -42,11 +42,37 @@ class StockMove(models.Model):
         )
 
     def _get_invoice_lines_to_link(self):
-        """Return the vendor bill lines to link to this move, once it is done."""
+        """Return the vendor bill lines to link to this move, once it is done.
+
+        The bill lines are taken in order until the quantity of the move is
+        covered. The quantity of each bill line already covered by the other
+        moves linked to it is left out, so that the partial bills of a purchase
+        line are each linked to their own transfers.
+        """
         self.ensure_one()
-        return self.env["account.move.line"].search(
-            self._get_invoice_lines_to_link_domain()
-        )
+        to_link = self.env["account.move.line"]
+        quantity = self.quantity
+        for line in self.env["account.move.line"].search(
+            self._get_invoice_lines_to_link_domain(), order="id"
+        ):
+            if self.product_uom.is_zero(quantity):
+                break
+            covered = sum(
+                move.product_uom._compute_quantity(
+                    # A move linked before it is done covers its demand.
+                    move.quantity if move.state == "done" else move.product_uom_qty,
+                    line.product_uom_id,
+                )
+                for move in line.move_line_ids - self
+            )
+            uncovered = line.quantity - covered
+            if line.product_uom_id.compare(uncovered, 0.0) <= 0:
+                continue
+            to_link |= line
+            quantity -= line.product_uom_id._compute_quantity(
+                uncovered, self.product_uom
+            )
+        return to_link
 
     def get_moves_link_invoice(self):
         return self.filtered(

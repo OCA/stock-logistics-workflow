@@ -220,3 +220,41 @@ class TestPurchaseSTockPickingInvoiceLink(common.TransactionCase):
         picking.button_validate()
         self.assertEqual(invoice.picking_ids, picking)
         self.assertFalse(cancelled_invoice.picking_ids)
+
+    def test_partial_invoices_before_receptions(self):
+        """Each reception is linked to the bill of its own quantity.
+
+        Steps:
+            1. Order 10 units of a product billed on ordered quantities.
+            2. Create a bill and change its quantity to 5.
+            3. Create a second bill: it gets the 5 other units.
+            4. Receive 5 units, with a backorder for the 5 others.
+            5. Receive the backorder.
+        Expected:
+            - The first bill is linked to the first reception only.
+            - The second bill is linked to the backorder only.
+        """
+        self.product.purchase_method = "purchase"
+        self.po.order_line.product_qty = 10
+        self.po.button_confirm()
+        inv_action = self.po.action_create_invoice()
+        invoice_1 = self.env["account.move"].browse(inv_action["res_id"])
+        with Form(invoice_1) as inv_form:
+            with inv_form.invoice_line_ids.edit(0) as line_form:
+                line_form.quantity = 5
+        inv_action = self.po.action_create_invoice()
+        invoice_2 = self.env["account.move"].browse(inv_action["res_id"])
+        self.assertEqual(invoice_2.invoice_line_ids.quantity, 5)
+        picking = self.po.picking_ids
+        picking.move_line_ids.quantity = 5
+        action_data = picking.button_validate()
+        Form(
+            self.env["stock.backorder.confirmation"].with_context(
+                **action_data["context"]
+            )
+        ).save().process()
+        backorder = picking.backorder_ids
+        backorder.move_line_ids.quantity = 5
+        backorder.button_validate()
+        self.assertEqual(invoice_1.picking_ids, picking)
+        self.assertEqual(invoice_2.picking_ids, backorder)
