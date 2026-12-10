@@ -28,6 +28,7 @@ class StockMove(models.Model):
                     [
                         ("purchase_line_id", "=", stock_move.purchase_line_id.id),
                         ("move_id.move_type", "=", inv_type),
+                        ("parent_state", "!=", "cancel"),
                     ]
                 )
                 if inv_line:

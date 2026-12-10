@@ -205,3 +205,18 @@ class TestPurchaseSTockPickingInvoiceLink(common.TransactionCase):
         inv_action = self.po.action_create_invoice()
         inv2 = self.env["account.move"].browse([(inv_action["res_id"])])
         self.assertEqual(inv2.picking_ids, picking)
+
+    def test_link_transfer_after_cancelled_invoice(self):
+        """A transfer is not linked to the cancelled bills of its order."""
+        self.product.purchase_method = "purchase"
+        self.po.button_confirm()
+        inv_action = self.po.action_create_invoice()
+        cancelled_invoice = self.env["account.move"].browse(inv_action["res_id"])
+        cancelled_invoice.button_cancel()
+        inv_action = self.po.action_create_invoice()
+        invoice = self.env["account.move"].browse(inv_action["res_id"])
+        picking = self.po.picking_ids
+        picking.move_line_ids.quantity = 1.0
+        picking.button_validate()
+        self.assertEqual(invoice.picking_ids, picking)
+        self.assertFalse(cancelled_invoice.picking_ids)
