@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import Command, models
+from odoo.fields import Domain
 
 
 class StockMove(models.Model):
@@ -26,18 +27,25 @@ class StockMove(models.Model):
                     ]
         return res
 
-    def _get_invoice_lines_to_link(self):
-        """Return the vendor bill lines to link to this move, once it is done."""
+    def _get_invoice_lines_to_link_domain(self):
+        """Return the domain of the vendor bill lines this move can be linked to."""
         self.ensure_one()
         inv_type = (
             "in_refund" if self.location_dest_id.usage == "supplier" else "in_invoice"
         )
-        return self.env["account.move.line"].search(
+        return Domain(
             [
                 ("purchase_line_id", "=", self.purchase_line_id.id),
                 ("move_id.move_type", "=", inv_type),
                 ("parent_state", "!=", "cancel"),
             ]
+        )
+
+    def _get_invoice_lines_to_link(self):
+        """Return the vendor bill lines to link to this move, once it is done."""
+        self.ensure_one()
+        return self.env["account.move.line"].search(
+            self._get_invoice_lines_to_link_domain()
         )
 
     def get_moves_link_invoice(self):
