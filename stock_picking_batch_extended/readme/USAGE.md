@@ -43,7 +43,9 @@ Adds to the form view of batch picking:
 
 Note: If a batch is cancelled, it cancels all batch picks and sets the
 batch statuses to cancel as well only if the user has set the OCA batch
-validation approach in the inventory settings.
+validation approach in the inventory settings. Cancelling a wave transfer
+never cancels its transfers: they are removed from the wave and stay
+pending, so they can be added to another wave.
 
 **In "Done" status:**
 
