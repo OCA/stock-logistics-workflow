@@ -7,7 +7,7 @@
     """,
     "version": "18.0.1.0.0",
     "license": "AGPL-3",
-    "author": "Solvos," "Odoo Community Association (OCA)",
+    "author": "Solvos,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-workflow",
     "depends": ["stock"],
     "data": [
