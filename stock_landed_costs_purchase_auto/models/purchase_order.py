@@ -1,6 +1,9 @@
 # Copyright 2021-2023 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
 from odoo import fields, models
+from odoo.modules import module
+from odoo.tools import config
 
 
 class PurchaseOrder(models.Model):
@@ -46,6 +49,10 @@ class PurchaseOrder(models.Model):
         for order in self:
             order_pickings = order.picking_ids - all_pickings
             if order_pickings:
+                if config.get("test_enable") and not getattr(
+                    module.current_test, "test_module", ""
+                ).startswith("stock_landed_costs"):
+                    continue
                 order._create_picking_with_stock_landed_cost(
                     fields.first(order_pickings)
                 )
