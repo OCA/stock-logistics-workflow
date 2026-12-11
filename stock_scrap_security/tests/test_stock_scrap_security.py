@@ -23,7 +23,7 @@ class TestStockScrapSecurity(BaseCommon):
             {
                 "name": "Scrap User",
                 "login": "scrap_user_test",
-                "groups_id": [
+                "group_ids": [
                     Command.set(
                         [cls.env.ref("stock_scrap_security.group_stock_scrap_user").id]
                     )
@@ -34,7 +34,7 @@ class TestStockScrapSecurity(BaseCommon):
             {
                 "name": "Scrap Manager",
                 "login": "scrap_manager_test",
-                "groups_id": [
+                "group_ids": [
                     Command.set(
                         [
                             cls.env.ref(
@@ -49,7 +49,7 @@ class TestStockScrapSecurity(BaseCommon):
             {
                 "name": "Standard Stock User",
                 "login": "standard_stock_user_test",
-                "groups_id": [Command.set([cls.env.ref("stock.group_stock_user").id])],
+                "group_ids": [Command.set([cls.env.ref("stock.group_stock_user").id])],
             }
         )
 
