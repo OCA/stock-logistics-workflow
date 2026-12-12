@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: it\n"
+"PO-Revision-Date: 2026-12-12 12:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_split_over_receipt
 #. odoo-python
@@ -21,18 +23,20 @@ msgid ""
 "%s: Nothing to split, all demand is done. For split you need at least one "
 "line not fully fulfilled"
 msgstr ""
+"%s: niente da dividere, tutta la domanda è stata soddisfatta. Per la "
+"divisione è necessaria almeno una riga non completamente soddisfatta"
 
 #. module: stock_picking_split_over_receipt
 #: model:ir.model.fields,field_description:stock_picking_split_over_receipt.field_stock_picking__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nome visualizzato"
 
 #. module: stock_picking_split_over_receipt
 #: model:ir.model.fields,field_description:stock_picking_split_over_receipt.field_stock_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_picking_split_over_receipt
 #: model:ir.model,name:stock_picking_split_over_receipt.model_stock_picking
 msgid "Transfer"
-msgstr ""
+msgstr "Trasferimento"
