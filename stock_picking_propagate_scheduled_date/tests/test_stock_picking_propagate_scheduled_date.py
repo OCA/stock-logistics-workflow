@@ -223,3 +223,28 @@ class TestStockPickingPropagateScheduledDate(TransactionCase):
             "should be moved to in 2 weeks",
             delta=delta,
         )
+
+    def test_05_action_done_keeps_propagation_context(self):
+        """moves already propagated by the caller are not moved again"""
+        scheduled_date = datetime.now().replace(microsecond=0) + timedelta(days=7)
+        self.pick.scheduled_date = scheduled_date
+        ship_date = self.ship.move_ids[0].date
+
+        # Process the Pick today, with the Ship move already propagated
+        self.pick.action_assign()
+        self.pick.move_ids[0].quantity = 2.0
+        self.pick.move_ids[0].picked = True
+        self.pick.with_context(
+            date_propagation_ids=set(self.ship.move_ids.ids)
+        )._action_done()
+
+        self.assertEqual(self.ship.move_ids[0].date, ship_date)
+
+    def test_06_propagate_date_move_without_date(self):
+        """a move without date has no delta to propagate"""
+        propagated_ids = set()
+        move = self.env["stock.move"].new({"date": False})
+        move.with_context(date_propagation_ids=propagated_ids)._propagate_date(
+            datetime.now()
+        )
+        self.assertEqual(propagated_ids, set(move.ids))
