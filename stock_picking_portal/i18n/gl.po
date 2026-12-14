@@ -6,398 +6,477 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid "&amp;nbsp;"
-msgstr ""
+msgstr "&amp;nbsp;"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "<i class=\"fa fa-download\"/> Download"
-msgstr ""
+msgstr "<i class=\"fa fa-download\"/> Descargar"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-fw fa-clock-o\"/>\n"
 "                                <b>Preparation</b>"
 msgstr ""
+"<i class=\"fa fa-fw fa-clock-o\"/>\n"
+"                                <b>Preparación</b>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-fw fa-times\"/>\n"
 "                                <b>Cancelled</b>"
 msgstr ""
+"<i class=\"fa fa-fw fa-times\"/>\n"
+"                                <b>Cancelado</b>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-fw fa-truck\"/>\n"
 "                                <b>Shipped</b>"
 msgstr ""
+"<i class=\"fa fa-fw fa-truck\"/>\n"
+"                                <b>Enviado</b>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "<i class=\"fa fa-print\"/> Print"
-msgstr ""
+msgstr "<i class=\"fa fa-print\"/> Imprimir"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid "<span class=\"d-none d-md-inline\">Document #</span>"
-msgstr ""
+msgstr "<span class=\"d-none d-md-inline\">Documento n.º</span>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid ""
 "<span>\n"
 "                            <strong>Customer Address:</strong>\n"
 "                        </span>"
 msgstr ""
+"<span>\n"
+"                            <strong>Enderezo do cliente:</strong>\n"
+"                        </span>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid ""
 "<span>\n"
 "                            <strong>Vendor Address:</strong>\n"
 "                        </span>"
 msgstr ""
+"<span>\n"
+"                            <strong>Enderezo do provedor:</strong>\n"
+"                        </span>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid ""
 "<span>\n"
 "                        <strong>Delivery Address:</strong>\n"
 "                    </span>"
 msgstr ""
+"<span>\n"
+"                        <strong>Enderezo de entrega:</strong>\n"
+"                    </span>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid ""
 "<span>\n"
 "                        <strong>Warehouse Address:</strong>\n"
 "                    </span>"
 msgstr ""
+"<span>\n"
+"                        <strong>Enderezo do almacén:</strong>\n"
+"                    </span>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<span>Remaining quantities not yet delivered:</span>"
-msgstr ""
+msgstr "<span>Cantidades restantes aínda non entregadas:</span>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Delivered</strong>"
-msgstr ""
+msgstr "<strong>Entregado</strong>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Order:</strong>"
-msgstr ""
+msgstr "<strong>Pedido:</strong>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Ordered</strong>"
-msgstr ""
+msgstr "<strong>Pedido</strong>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Product</strong>"
-msgstr ""
+msgstr "<strong>Produto</strong>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Quantity</strong>"
-msgstr ""
+msgstr "<strong>Cantidade</strong>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Shipping Date:</strong>"
-msgstr ""
+msgstr "<strong>Data de envío:</strong>"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "<strong>Signature</strong>"
-msgstr ""
+msgstr "<strong>Sinatura</strong>"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_stock_picking__access_warning
+#, fuzzy
 msgid "Access warning"
-msgstr ""
+msgstr "Advertencia de acceso"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.picking_link_wizard_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: stock_picking_portal
 #: model:ir.model,name:stock_picking_portal.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,help:stock_picking_portal.field_stock_picking__access_url
+#, fuzzy
 msgid "Customer Portal URL"
-msgstr ""
+msgstr "URL do portal de cliente"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Delivery"
-msgstr ""
+msgstr "Entrega"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid "Delivery address"
-msgstr ""
+msgstr "Enderezo de entrega"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid "Document date"
-msgstr ""
+msgstr "Data do documento"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "Download"
-msgstr ""
+msgstr "Descargar"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.picking_link_wizard_view_form
+#, fuzzy
 msgid "Generate picking Link"
-msgstr ""
+msgstr "Xerar ligazón do albará"
 
 #. module: stock_picking_portal
 #: model:ir.actions.act_window,name:stock_picking_portal.action_stock_picking_generate_link
 #: model:ir.model,name:stock_picking_portal.model_picking_link_wizard
+#, fuzzy
 msgid "Generate signature link"
-msgstr ""
+msgstr "Xerar ligazón de sinatura"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,help:stock_picking_portal.field_stock_picking_type__portal_visible
+#, fuzzy
 msgid ""
 "If checked, pickings of this type will be shown in the customer portal."
 msgstr ""
+"Se está marcado, os albarás deste tipo mostraranse no portal do cliente."
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Invalid Stock Operation."
-msgstr ""
+msgstr "Operación de existencias non válida."
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Invalid signature data."
-msgstr ""
+msgstr "Datos da sinatura non válidos."
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_document
+#, fuzzy
 msgid "Lot/Serial Number"
-msgstr ""
+msgstr "Número de lote/serie"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Order Date"
-msgstr ""
+msgstr "Data do pedido"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__picking_id
+#, fuzzy
 msgid "Picking"
-msgstr ""
+msgstr "Albará"
 
 #. module: stock_picking_portal
 #: model:ir.model,name:stock_picking_portal.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_stock_picking__access_url
+#, fuzzy
 msgid "Portal Access URL"
-msgstr ""
+msgstr "URL de acceso ao portal"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_res_config_settings__portal_visible_operation_ids
+#, fuzzy
 msgid "Portal Visible Operations"
-msgstr ""
+msgstr "Operacións visibles no portal"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "Print"
-msgstr ""
+msgstr "Imprimir"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Receipt"
-msgstr ""
+msgstr "Recepción"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_stock_picking__access_token
+#, fuzzy
 msgid "Security Token"
-msgstr ""
+msgstr "Token de seguridade"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.res_config_settings_view_inherit
+#, fuzzy
 msgid "Select operation types..."
-msgstr ""
+msgstr "Seleccione tipos de operación..."
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.res_config_settings_view_inherit
+#, fuzzy
 msgid "Select which stock operation types should be visible to portal users."
 msgstr ""
+"Seleccione que tipos de operación de existencias deben ser visibles para os "
+"usuarios do portal."
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "Sign now"
-msgstr ""
+msgstr "Asinar agora"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Signature is missing."
-msgstr ""
+msgstr "Falta a sinatura."
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_picking_link_wizard__link
+#, fuzzy
 msgid "Signature link"
-msgstr ""
+msgstr "Ligazón de sinatura"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "Signed"
-msgstr ""
+msgstr "Asinado"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_stock_picking__signed_by
+#, fuzzy
 msgid "Signed By"
-msgstr ""
+msgstr "Asinado por"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_stock_picking__signed_on
+#, fuzzy
 msgid "Signed On"
-msgstr ""
+msgstr "Asinado o"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
-#, python-format
+#, fuzzy, python-format
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Stock Operation signed by %s"
-msgstr ""
+msgstr "Operación de existencias asinada por %s"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Stock Operation viewed by customer %s"
-msgstr ""
+msgstr "Operación de existencias vista polo cliente %s"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_home_menu_stock_operations
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_home_stock_operations
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid "Stock Operations"
-msgstr ""
+msgstr "Operacións de existencias"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.portal_my_stock_operations
+#, fuzzy
 msgid "There are currently no stock operations for your account."
-msgstr ""
+msgstr "Actualmente non hai operacións de existencias para a súa conta."
 
 #. module: stock_picking_portal
 #: model:ir.model,name:stock_picking_portal.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_portal
 #: model_terms:ir.ui.view,arch_db:stock_picking_portal.stock_operation_portal_template
+#, fuzzy
 msgid "Validate Stock Operation"
-msgstr ""
+msgstr "Validar a operación de existencias"
 
 #. module: stock_picking_portal
 #: model:ir.model.fields,field_description:stock_picking_portal.field_stock_picking_type__portal_visible
+#, fuzzy
 msgid "Visible in Portal"
-msgstr ""
+msgstr "Visible no portal"
 
 #. module: stock_picking_portal
 #. odoo-python
 #: code:addons/stock_picking_portal/controllers/portal.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You don't have the access rights to Stock Operations."
-msgstr ""
+msgstr "Non ten dereitos de acceso ás operacións de existencias."
