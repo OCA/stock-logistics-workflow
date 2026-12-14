@@ -45,6 +45,8 @@ msgstr ""
 
 #. module: stock_picking_start
 #: model_terms:ir.ui.view,arch_db:stock_picking_start.stock_picking_form_view
+#: model_terms:ir.ui.view,arch_db:stock_picking_start.stock_picking_kanban
+#: model_terms:ir.ui.view,arch_db:stock_picking_start.stock_picking_tree_view
 msgid "Cancel Start"
 msgstr ""
 
@@ -65,6 +67,8 @@ msgstr ""
 
 #. module: stock_picking_start
 #: model_terms:ir.ui.view,arch_db:stock_picking_start.stock_picking_form_view
+#: model_terms:ir.ui.view,arch_db:stock_picking_start.stock_picking_kanban
+#: model_terms:ir.ui.view,arch_db:stock_picking_start.stock_picking_tree_view
 msgid "Start"
 msgstr ""
 
