@@ -6,176 +6,210 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/wizards/stock_lot_removal_wizard.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "<p>This wizard will plan moves to remove lots from locations "
 "<b>%(orig_locations)s</b> to <b>%(dest_location)s</b></p><p>Removed lots are"
 " those with <b>'%(field_descr)s' before %(removal_date)s</b>.</p>"
 msgstr ""
+"<p>Este asistente planificará movementos para retirar lotes das "
+"localizacións <b>%(orig_locations)s</b> ata <b>%(dest_location)s</b></p><p>"
+"Os lotes retirados son aqueles con <b>'%(field_descr)s' antes de %"
+"(removal_date)s</b>.</p>"
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/wizards/stock_lot_removal_wizard.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Auto Expired Lot Move"
-msgstr ""
+msgstr "Movemento automático de lote caducado"
 
 #. module: stock_lot_remove
 #: model_terms:ir.ui.view,arch_db:stock_lot_remove.stock_lot_removal_wizard_form_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_picking_type__disable_unassign_lots_to_remove
+#, fuzzy
 msgid "Disable Unassign Lots to Remove"
-msgstr ""
+msgstr "Desactivar a desasignación de lotes para retirar"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_warehouse__lot_remove_enabled
+#, fuzzy
 msgid "Enable Expired Lot Removal"
-msgstr ""
+msgstr "Activar a retirada de lotes caducados"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__removal_date
+#, fuzzy
 msgid "Expiration Date"
-msgstr ""
+msgstr "Data de caducidade"
 
 #. module: stock_lot_remove
 #: model:ir.model,name:stock_lot_remove.model_stock_lot_removal_wizard
+#, fuzzy
 msgid "Expired Lot Auto Move Wizard"
-msgstr ""
+msgstr "Asistente de movemento automático de lotes caducados"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_warehouse__lot_remove_picking_type_id
+#, fuzzy
 msgid "Expired Lot Move Picking Type"
-msgstr ""
+msgstr "Tipo de albará para o movemento de lotes caducados"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_warehouse__lot_remove_orig_location_ids
+#, fuzzy
 msgid "Expired Lot Origin Locations"
-msgstr ""
+msgstr "Localizacións de orixe dos lotes caducados"
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Expired Lot Removal"
-msgstr ""
+msgstr "Retirada de lotes caducados"
 
 #. module: stock_lot_remove
 #: model_terms:ir.ui.view,arch_db:stock_lot_remove.stock_warehouse_form_view
+#, fuzzy
 msgid "Expired Lots Auto Move"
-msgstr ""
+msgstr "Movemento automático de lotes caducados"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,help:stock_lot_remove.field_stock_warehouse__lot_remove_enabled
+#, fuzzy
 msgid "If checked, a move will be planned reserving the expired lot."
-msgstr ""
+msgstr "Se está marcado, planificarase un movemento reservando o lote caducado."
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,help:stock_lot_remove.field_stock_picking_type__disable_unassign_lots_to_remove
+#, fuzzy
 msgid ""
 "If checked, the unassignment of lots to remove will be disabled for this "
 "picking type. This is useful for picking types that should not allow "
 "unassigning lots, such as those used for expired lot removal."
 msgstr ""
+"Se está marcado, desactivarase a desasignación de lotes para retirar neste "
+"tipo de albará. Isto é útil para os tipos de albará que non deben permitir a "
+"desasignación de lotes, como os usados para a retirada de lotes caducados."
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,help:stock_lot_remove.field_stock_warehouse__lot_remove_orig_location_ids
+#, fuzzy
 msgid "Locations from which expired lots will be moved."
-msgstr ""
+msgstr "Localizacións desde as que se moverán os lotes caducados."
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,help:stock_lot_remove.field_stock_lot_removal_wizard__removal_date
+#, fuzzy
 msgid "Lots with removal date before this date will be moved."
-msgstr ""
+msgstr "Moveranse os lotes coa data de retirada anterior a esta data."
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/wizards/stock_lot_removal_wizard.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Move expired lot %(lot_name)s (%(product_name)s)"
-msgstr ""
+msgstr "Mover o lote caducado %(lot_name)s (%(product_name)s)"
 
 #. module: stock_lot_remove
 #: model_terms:ir.ui.view,arch_db:stock_lot_remove.stock_lot_removal_wizard_form_view
+#, fuzzy
 msgid "OK"
-msgstr ""
+msgstr "Aceptar"
 
 #. module: stock_lot_remove
 #: model:ir.model,name:stock_lot_remove.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,help:stock_lot_remove.field_stock_warehouse__lot_remove_picking_type_id
+#, fuzzy
 msgid "Picking type used for moving expired lots."
-msgstr ""
+msgstr "Tipo de albará usado para mover os lotes caducados."
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Please set at least one origin location for expired lot moves."
 msgstr ""
+"Estableza polo menos unha localización de orixe para os movementos de lotes "
+"caducados."
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Please set the picking type for expired lot moves."
-msgstr ""
+msgstr "Estableza o tipo de albará para os movementos de lotes caducados."
 
 #. module: stock_lot_remove
 #: model:ir.actions.act_window,name:stock_lot_remove.action_stock_lot_removal_act_window
@@ -183,48 +217,59 @@ msgstr ""
 #: model:ir.actions.server,name:stock_lot_remove.cron_stock_lot_remove_ir_actions_server
 #: model:ir.cron,cron_name:stock_lot_remove.cron_stock_lot_remove
 #: model:ir.ui.menu,name:stock_lot_remove.stock_lot_removal_wizard_menu
+#, fuzzy
 msgid "Remove Expired Lots"
-msgstr ""
+msgstr "Retirar lotes caducados"
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Sequence Expired Lot Removal"
-msgstr ""
+msgstr "Secuencia da retirada de lotes caducados"
 
 #. module: stock_lot_remove
 #: model_terms:ir.ui.view,arch_db:stock_lot_remove.stock_lot_removal_wizard_form_view
+#, fuzzy
 msgid "Stock Expired Lot Move Wizard"
-msgstr ""
+msgstr "Asistente de movemento de lotes caducados de existencias"
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The origin locations for expired lot moves must be from the current "
 "warehouse."
 msgstr ""
+"As localizacións de orixe para os movementos de lotes caducados deben ser do "
+"almacén actual."
 
 #. module: stock_lot_remove
 #: model:ir.model.fields,help:stock_lot_remove.field_stock_lot_removal_wizard__description
+#, fuzzy
 msgid ""
 "This wizard will generate removal moves for the quants of the lots to remove"
 " from the selected warehouse to the designated destination location"
 msgstr ""
+"Este asistente xerará movementos de retirada para os quants dos lotes que "
+"hai que retirar do almacén seleccionado ata a localización de destino "
+"indicada"
 
 #. module: stock_lot_remove
 #: model:ir.model,name:stock_lot_remove.model_stock_warehouse
 #: model:ir.model.fields,field_description:stock_lot_remove.field_stock_lot_removal_wizard__warehouse_id
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: stock_lot_remove
 #. odoo-python
 #: code:addons/stock_lot_remove/wizards/stock_lot_removal_wizard.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Warehouse '%(wh_name)s' is not properly configured for expired lot removal. "
 "Please set the origin locations and the picking type."
 msgstr ""
+"O almacén «%(wh_name)s» non está configurado correctamente para a retirada "
+"de lotes caducados. Estableza as localizacións de orixe e o tipo de albará."
