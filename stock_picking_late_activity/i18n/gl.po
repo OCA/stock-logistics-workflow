@@ -6,53 +6,66 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_late_activity
 #: model:ir.model.fields,field_description:stock_picking_late_activity.field_stock_picking_type__create_late_picking_activity
+#, fuzzy
 msgid "Create Late Picking Activity"
-msgstr ""
+msgstr "Crear actividade en albará tardío"
 
 #. module: stock_picking_late_activity
 #: model:ir.model.fields,help:stock_picking_late_activity.field_stock_picking_type__create_late_picking_activity
+#, fuzzy
 msgid ""
 "If checked, the pickings belonging to this 'operation type' will be checked "
 "periodically to request to update their planned date."
 msgstr ""
+"Se está marcado, os albarás pertencentes a este tipo de operación "
+"comprobaranse periodicamente para solicitar actualizar as súas datas "
+"previstas."
 
 #. module: stock_picking_late_activity
 #: model:mail.activity.type,name:stock_picking_late_activity.mail_activity_type_update_scheduled_date
+#, fuzzy
 msgid "Late picking"
-msgstr ""
+msgstr "Albará tardío"
 
 #. module: stock_picking_late_activity
 #: model:ir.model.fields,field_description:stock_picking_late_activity.field_stock_picking_type__late_picking_activity_user_id
+#, fuzzy
 msgid "Late picking activity responsible"
-msgstr ""
+msgstr "Responsable da actividade de albará tardío"
 
 #. module: stock_picking_late_activity
 #: model:ir.model,name:stock_picking_late_activity.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_picking_late_activity
 #: model:ir.actions.server,name:stock_picking_late_activity.ir_cron_notify_late_activity_ir_actions_server
 #: model:ir.cron,cron_name:stock_picking_late_activity.ir_cron_notify_late_activity
+#, fuzzy
 msgid "Picking: activities for late pickings"
-msgstr ""
+msgstr "Albará: actividades para albarás tardíos"
 
 #. module: stock_picking_late_activity
 #: model:ir.model,name:stock_picking_late_activity.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_late_activity
 #: model:mail.activity.type,summary:stock_picking_late_activity.mail_activity_type_update_scheduled_date
+#, fuzzy
 msgid "Update scheduled date"
-msgstr ""
+msgstr "Actualizar data prevista"
