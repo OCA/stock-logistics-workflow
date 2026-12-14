@@ -9,6 +9,7 @@
     "license": "AGPL-3",
     "author": "Solvos,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-workflow",
+    "maintainers": ["yurikamori33"],
     "depends": ["stock"],
     "data": [
         "security/stock_scrap_security.xml",
