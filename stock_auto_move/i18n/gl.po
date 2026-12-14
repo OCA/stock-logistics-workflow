@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:57+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,33 +14,42 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_auto_move
 #: model:stock.rule,name:stock_auto_move.stock_rule_a_to_b
+#, fuzzy
 msgid "1 => 2 with auto_move"
-msgstr ""
+msgstr "1 => 2 con auto_move"
 
 #. module: stock_auto_move
 #: model:ir.model.fields,field_description:stock_auto_move.field_stock_move__auto_move
 #: model:ir.model.fields,field_description:stock_auto_move.field_stock_rule__auto_move
+#, fuzzy
 msgid "Automatic move"
-msgstr ""
+msgstr "Movemento automático"
 
 #. module: stock_auto_move
 #: model:ir.model.fields,help:stock_auto_move.field_stock_rule__auto_move
+#, fuzzy
 msgid ""
 "If this option is selected, the generated move will be automatically "
 "processed as soon as the products are available. This can be useful for "
 "situations with chained moves where we do not want an operator action."
 msgstr ""
+"Se se selecciona esta opción, o movemento xerado procesarase automaticamente "
+"en canto os produtos estean dispoñibles. Isto pode ser útil en situacións "
+"con movementos encadeados nas que non queremos que interveña un operador."
 
 #. module: stock_auto_move
 #: model:ir.model.fields,help:stock_auto_move.field_stock_move__auto_move
+#, fuzzy
 msgid ""
 "If this option is selected, the move will be automatically processed as soon"
 " as the products are available."
 msgstr ""
+"Se se selecciona esta opción, o movemento procesarase automaticamente en "
+"canto os produtos estean dispoñibles."
 
 #. module: stock_auto_move
 #: model:ir.model,name:stock_auto_move.model_stock_move
@@ -49,13 +58,15 @@ msgstr "Movemento de existencias"
 
 #. module: stock_auto_move
 #: model:ir.model,name:stock_auto_move.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
 
 #. module: stock_auto_move
 #: model:stock.rule,name:stock_auto_move.auto_location_path
+#, fuzzy
 msgid "Test push route 3=>1"
-msgstr ""
+msgstr "Probar ruta push 3=>1"
 
 #. module: stock_auto_move
 #: model:stock.route,name:stock_auto_move.test_route
