@@ -6,32 +6,37 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_location_validate_inventory
 #: model:ir.model,name:stock_location_validate_inventory.model_stock_location
+#, fuzzy
 msgid "Inventory Locations"
-msgstr ""
+msgstr "Localizacións de inventario"
 
 #. module: stock_location_validate_inventory
 #: model:res.groups,name:stock_location_validate_inventory.group_stock_location_can_validate_inventory
+#, fuzzy
 msgid "Inventory: Location inventory validation"
-msgstr ""
+msgstr "Inventario: Validación do inventario da localización"
 
 #. module: stock_location_validate_inventory
 #: model:ir.actions.server,name:stock_location_validate_inventory.action_location_validate_inventory
+#, fuzzy
 msgid "Validate Inventory"
-msgstr ""
+msgstr "Validar inventario"
 
 #. module: stock_location_validate_inventory
 #. odoo-python
 #: code:addons/stock_location_validate_inventory/models/stock_location.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You are not allowed to validate the location inventory"
-msgstr ""
+msgstr "Non ten permiso para validar o inventario da localización"
