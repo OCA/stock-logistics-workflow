@@ -36,11 +36,10 @@
             t-foreach="range(int(doc.picking_type_id.number_copies_pickings))"
             t-as="copies_per_pickings"
         >
-            <t
-                t-call="stock.report_delivery_document"
-                t-lang="picking._get_report_lang()"
-            >
-                <t t-set="o" t-value="picking" />
+            <!-- Go through the delivery slip report template, so the slip is
+                 printed as any installed module or instance customizes it -->
+            <t t-call="stock.report_deliveryslip">
+                <t t-set="docs" t-value="picking" />
             </t>
         </t>
     </template>

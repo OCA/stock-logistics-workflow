@@ -176,6 +176,14 @@ class TestBatchPrintInvoices(AccountTestInvoicingCommon):
                 else:
                     self.check_print_document(self.batch, "no_both")
 
+    def slip_name_count(self, picking):
+        """Times the picking name is printed in its delivery slip, which an
+        instance or module may customize."""
+        content = self.env["ir.actions.report"]._render(
+            "stock.action_report_delivery", picking.ids
+        )[0]
+        return str(content).count(picking.name)
+
     def check_print_document(self, batch, type_document):
         result = batch.action_print_pickings()
         if (
@@ -192,14 +200,29 @@ class TestBatchPrintInvoices(AccountTestInvoicingCommon):
         report_pdf = self.env["ir.actions.report"]._render(report_name, self.batch.ids)
         self.assertGreaterEqual(len(report_pdf[0]), 1)
         if type_document == "pickings":
-            self.assertEqual(str(report_pdf[0]).count(self.picking_1.name), 2)
-            self.assertEqual(str(report_pdf[0]).count(self.picking_2.name), 2)
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_1.name),
+                2 * self.slip_name_count(self.picking_1),
+            )
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_2.name),
+                2 * self.slip_name_count(self.picking_2),
+            )
         elif type_document == "invoices":
             self.assertEqual(str(report_pdf[0]).count(self.invoice_1.name), 4)
         elif type_document == "both":
-            self.assertEqual(str(report_pdf[0]).count(self.picking_1.name), 2)
-            self.assertEqual(str(report_pdf[0]).count(self.picking_2.name), 2)
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_1.name),
+                2 * self.slip_name_count(self.picking_1),
+            )
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_2.name),
+                2 * self.slip_name_count(self.picking_2),
+            )
             self.assertEqual(str(report_pdf[0]).count(self.invoice_1.name), 4)
         else:
-            self.assertEqual(str(report_pdf[0]).count(self.picking_2.name), 2)
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_2.name),
+                2 * self.slip_name_count(self.picking_2),
+            )
             self.assertEqual(str(report_pdf[0]).count(self.invoice_1.name), 4)

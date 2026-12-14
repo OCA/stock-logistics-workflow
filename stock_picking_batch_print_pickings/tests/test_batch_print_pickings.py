@@ -3,10 +3,14 @@
 
 
 from odoo.exceptions import UserError
+from odoo.tests import tagged
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
+# post_install: while modules load, views of modules not loaded yet (as the
+# one created in the customized slip test) are not applied
+@tagged("post_install", "-at_install")
 class TestBatchPrintPickings(BaseCommon):
     @classmethod
     def setUpClass(cls):
@@ -117,6 +121,38 @@ class TestBatchPrintPickings(BaseCommon):
         with self.assertRaises(UserError):
             self.batch.action_print_pickings()
 
+    def test_stock_picking_batch_print_pickings_customized_slip(self):
+        """The slips are printed through the delivery slip report, so a
+        customization of that report is kept when printing from the batch."""
+        self.env["ir.ui.view"].create(
+            {
+                "name": "Customized delivery slip",
+                "type": "qweb",
+                "inherit_id": self.env.ref("stock.report_deliveryslip").id,
+                "arch": """
+                    <xpath expr="//t[@t-foreach='docs']" position="inside">
+                        <span class="o_test_custom_slip" t-out="o.name"/>
+                    </xpath>
+                """,
+            }
+        )
+        self.picking_type.print_documents_from_batch = "pickings"
+        self.picking_type.number_copies_pickings = 2
+        self.batch.picking_ids = self.picking_client_1 | self.picking_client_2
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html(
+                "stock_picking_batch_print_pickings.action_report_picking_batch_print_pickings",
+                self.batch.ids,
+            )[0]
+            .decode()
+        )
+        for picking in self.batch.picking_ids:
+            self.assertEqual(
+                html.count(f'<span class="o_test_custom_slip">{picking.name}</span>'),
+                2,
+            )
+
     def test_stock_picking_batch_print_pickings_04(self):
         """Picking type with checked print pickings from batch, copies to print
         and batch with pickings."""
@@ -143,5 +179,13 @@ class TestBatchPrintPickings(BaseCommon):
         )
         report_pdf = self.env["ir.actions.report"]._render(report_name, self.batch.ids)
         self.assertGreaterEqual(len(report_pdf[0]), 1)
-        self.assertEqual(str(report_pdf[0]).count(self.picking_client_1.name), 2)
-        self.assertEqual(str(report_pdf[0]).count(self.picking_client_2.name), 2)
+        for picking in self.batch.picking_ids:
+            # As many times as in its delivery slip, which an instance or
+            # module may customize, for each of the 2 copies
+            slip = self.env["ir.actions.report"]._render(
+                "stock.action_report_delivery", picking.ids
+            )[0]
+            self.assertEqual(
+                str(report_pdf[0]).count(picking.name),
+                2 * str(slip).count(picking.name),
+            )
