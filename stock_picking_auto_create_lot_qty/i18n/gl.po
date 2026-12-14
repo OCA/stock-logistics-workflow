@@ -6,136 +6,165 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model_terms:ir.ui.view,arch_db:stock_picking_auto_create_lot_qty.res_config_settings_view_form
+#, fuzzy
 msgid "<b>Add your Sequence:</b>"
-msgstr ""
+msgstr "<b>Engada a súa secuencia:</b>"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_product__only_multiples_allowed
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_template__only_multiples_allowed
+#, fuzzy
 msgid ""
 "Blocks automatic creation of lots if quantity received is not a multiple of "
 "the selected value"
 msgstr ""
+"Bloquea a creación automática de lotes se a cantidade recibida non é un "
+"múltiplo do valor seleccionado"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model,name:stock_picking_auto_create_lot_qty.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model,name:stock_picking_auto_create_lot_qty.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_product__create_lot_every_n
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_template__create_lot_every_n
+#, fuzzy
 msgid "Create lot every"
-msgstr ""
+msgstr "Crear un lote cada"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_product__create_lot_every_n
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_template__create_lot_every_n
+#, fuzzy
 msgid ""
 "Create lot every n uom - here user can set a value and select one of the "
 "UoMs available for purchase (if value = 0, behavior stays the same as base "
 "module)"
 msgstr ""
+"Crear un lote cada n UoM: aquí o usuario pode establecer un valor e "
+"seleccionar unha das UoM dispoñibles para a compra (se o valor = 0, o "
+"comportamento mantense igual que no módulo base)"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model,name:stock_picking_auto_create_lot_qty.model_stock_lot
+#, fuzzy
 msgid "Lot/Serial"
-msgstr ""
+msgstr "Lote/serie"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_stock_lot__name
+#, fuzzy
 msgid "Lot/Serial Number"
-msgstr ""
+msgstr "Número de lote/serie"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_product__only_multiples_allowed
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_template__only_multiples_allowed
+#, fuzzy
 msgid "Only multiples allowed"
-msgstr ""
+msgstr "Só se permiten múltiplos"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model,name:stock_picking_auto_create_lot_qty.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model_terms:ir.ui.view,arch_db:stock_picking_auto_create_lot_qty.res_config_settings_view_form
+#, fuzzy
 msgid "Select stock lot sequence for current company."
-msgstr ""
+msgstr "Seleccione a secuencia de lotes de existencias para a empresa actual."
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_res_config_settings__stock_lot_serial_sequence_id
 #: model_terms:ir.ui.view,arch_db:stock_picking_auto_create_lot_qty.res_config_settings_view_form
+#, fuzzy
 msgid "Sequences"
-msgstr ""
+msgstr "Secuencias"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_res_company__stock_lot_serial_sequence_id
+#, fuzzy
 msgid "Stock Lot Serial Sequence"
-msgstr ""
+msgstr "Secuencia de lote/serie de existencias"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model_terms:ir.ui.view,arch_db:stock_picking_auto_create_lot_qty.res_config_settings_view_form
+#, fuzzy
 msgid "Stock Serial Lots"
-msgstr ""
+msgstr "Lotes de serie de existencias"
 
 #. module: stock_picking_auto_create_lot_qty
 #. odoo-python
 #: code:addons/stock_picking_auto_create_lot_qty/models/stock_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The qty create lot every n and product qty must be greater than 0"
 msgstr ""
+"A cantidade para crear lote cada n e a cantidade do produto debe ser maior "
+"que 0"
 
 #. module: stock_picking_auto_create_lot_qty
 #. odoo-python
 #: code:addons/stock_picking_auto_create_lot_qty/models/stock_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The quantity received for the product does not allow for automatic lot "
 "creation"
 msgstr ""
+"A cantidade recibida do produto non permite a creación automática de lotes"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_product__batch_uom_id
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_template__batch_uom_id
+#, fuzzy
 msgid "The unit of measure used when creating batches."
-msgstr ""
+msgstr "A unidade de medida utilizada ao crear lotes."
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model,name:stock_picking_auto_create_lot_qty.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_stock_lot__name
+#, fuzzy
 msgid "Unique Lot/Serial Number"
-msgstr ""
+msgstr "Número de lote/serie único"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_product__main_uom_category_id
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_template__main_uom_category_id
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_product__main_uom_category_id
 #: model:ir.model.fields,help:stock_picking_auto_create_lot_qty.field_product_template__main_uom_category_id
+#, fuzzy
 msgid "UoM category"
-msgstr ""
+msgstr "Categoría de UdM"
 
 #. module: stock_picking_auto_create_lot_qty
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_product__batch_uom_id
 #: model:ir.model.fields,field_description:stock_picking_auto_create_lot_qty.field_product_template__batch_uom_id
+#, fuzzy
 msgid "Uom"
-msgstr ""
+msgstr "UdM"
