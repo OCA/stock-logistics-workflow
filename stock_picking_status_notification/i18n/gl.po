@@ -6,223 +6,272 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__allow_notify_draft
+#, fuzzy
 msgid "Allow Notify DRAFT"
-msgstr ""
+msgstr "Permitir notificar BORRADOR"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__allow_notify_waiting
+#, fuzzy
 msgid "Allow Notify WAITING ANOTHER OPERATION"
-msgstr ""
+msgstr "Permitir notificar AGARDANDO OUTRA OPERACIÓN"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__allow_notify_cancel
+#, fuzzy
 msgid "Allow notify CANCEL"
-msgstr ""
+msgstr "Permitir notificar CANCELADO"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__allow_notify_done
+#, fuzzy
 msgid "Allow notify DONE"
-msgstr ""
+msgstr "Permitir notificar FEITO"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__allow_notify_assigned
+#, fuzzy
 msgid "Allow notify READY"
-msgstr ""
+msgstr "Permitir notificar LISTO"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__allow_notify_confirmed
+#, fuzzy
 msgid "Allow notify WAITING"
-msgstr ""
+msgstr "Permitir notificar AGARDANDO"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_tree
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__message
+#, fuzzy
 msgid "Custom Message"
-msgstr ""
+msgstr "Mensaxe personalizada"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,help:stock_picking_status_notification.field_stock_picking_notification_template__message
+#, fuzzy
 msgid ""
 "Custom message to be used instead of the default one. Leave blank to use the"
 " default message"
 msgstr ""
+"Mensaxe personalizada que se usará no canto da predeterminada. Déixeo en "
+"branco para usar a mensaxe predeterminada"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_tree
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_tree
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__filename
+#, fuzzy
 msgid "Filename"
-msgstr ""
+msgstr "Nome do ficheiro"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.actions.act_window,help:stock_picking_status_notification.action_stock_picking_notification_template
+#, fuzzy
 msgid "No template found. Let's create one!"
-msgstr ""
+msgstr "Non se atopou ningún modelo. Imos crear un!"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__notification_sound_file
+#, fuzzy
 msgid "Notification Sound"
-msgstr ""
+msgstr "Son de notificación"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
+#, fuzzy
 msgid "Notification States"
-msgstr ""
+msgstr "Estados de notificación"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,help:stock_picking_status_notification.field_stock_picking_notification_template__source_document_regex
+#, fuzzy
 msgid ""
 "Notification will be sent if source document name matches the specified "
 "regex pattern. Leave blank to match any source"
 msgstr ""
+"A notificación enviarase se o nome do documento de orixe coincide co patrón "
+"regex indicado. Déixeo en branco para coincidir con calquera orixe"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__user_ids
+#, fuzzy
 msgid "Notified Users"
-msgstr ""
+msgstr "Usuarios notificados"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__picking_type_id
+#, fuzzy
 msgid "Operation Type"
-msgstr ""
+msgstr "Tipo de operación"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,help:stock_picking_status_notification.field_stock_picking_notification_template__picking_type_id
+#, fuzzy
 msgid "Operation types for which the notification will be triggered"
-msgstr ""
+msgstr "Tipos de operación para os que se activará a notificación"
 
 #. module: stock_picking_status_notification
 #: model:ir.model,name:stock_picking_status_notification.model_stock_picking_notification_template
+#, fuzzy
 msgid "Picking Notification Template"
-msgstr ""
+msgstr "Modelo de notificación de albarás"
 
 #. module: stock_picking_status_notification
 #: model:ir.actions.act_window,name:stock_picking_status_notification.action_stock_picking_notification_template
 #: model:ir.ui.menu,name:stock_picking_status_notification.menu_picking_notification_templates
+#, fuzzy
 msgid "Picking Notifications"
-msgstr ""
+msgstr "Notificacións de albarás"
 
 #. module: stock_picking_status_notification
 #. odoo-python
 #: code:addons/stock_picking_status_notification/models/stock_picking_notification_template.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Picking changed status to '%(state)s'."
-msgstr ""
+msgstr "O albará cambiou o estado a '%(state)s'."
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__sequence
+#, fuzzy
 msgid "Priority"
-msgstr ""
+msgstr "Prioridade"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_tree
+#, fuzzy
 msgid "Ready"
-msgstr ""
+msgstr "Listo"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,help:stock_picking_status_notification.field_stock_picking_notification_template__notification_sound_file
+#, fuzzy
 msgid ""
 "Select the sound file that will be used for notifications. This setting "
 "allows you to customize the notification sound played when certain actions "
 "occur, such as when a stock picking status is updated."
 msgstr ""
+"Seleccione o ficheiro de son que se usará para as notificacións. Este axuste "
+"permítelle personalizar o son de notificación que se reproduce cando ocorren "
+"determinadas accións, como cando se actualiza o estado dun albará."
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking_notification_template__source_document_regex
+#, fuzzy
 msgid "Source Document Pattern"
-msgstr ""
+msgstr "Patrón do documento de orixe"
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,help:stock_picking_status_notification.field_stock_picking__to_web_notify
+#, fuzzy
 msgid ""
 "Technical field for storing the “to notify” attribute, which is used to "
 "retrieve all records for this attribute and to send a notification."
 msgstr ""
+"Campo técnico para almacenar o atributo «a notificar», que se usa para "
+"recuperar todos os rexistros deste atributo e enviar unha notificación."
 
 #. module: stock_picking_status_notification
 #: model:ir.model.fields,field_description:stock_picking_status_notification.field_stock_picking__to_web_notify
+#, fuzzy
 msgid "To Web Notify"
-msgstr ""
+msgstr "Notificar na web"
 
 #. module: stock_picking_status_notification
 #: model:ir.model,name:stock_picking_status_notification.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_tree
+#, fuzzy
 msgid "Waiting"
-msgstr ""
+msgstr "En espera"
 
 #. module: stock_picking_status_notification
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_form
 #: model_terms:ir.ui.view,arch_db:stock_picking_status_notification.stock_picking_notification_template_view_tree
+#, fuzzy
 msgid "Waiting Another Operation"
-msgstr ""
+msgstr "Esperando outra operación"
