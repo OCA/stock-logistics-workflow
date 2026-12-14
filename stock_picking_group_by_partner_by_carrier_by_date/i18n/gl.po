@@ -6,30 +6,36 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_group_by_partner_by_carrier_by_date
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier_by_date.field_stock_picking_type__group_pickings_by_date
+#, fuzzy
 msgid "Group pickings by date"
-msgstr ""
+msgstr "Agrupar os albarás por data"
 
 #. module: stock_picking_group_by_partner_by_carrier_by_date
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier_by_date.field_stock_picking_type__group_pickings_by_date
+#, fuzzy
 msgid "If `Group pickings` is enabled they will be grouped by date too."
-msgstr ""
+msgstr "Se `Group pickings` está activado, tamén se agruparán por data."
 
 #. module: stock_picking_group_by_partner_by_carrier_by_date
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier_by_date.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_picking_group_by_partner_by_carrier_by_date
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier_by_date.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
