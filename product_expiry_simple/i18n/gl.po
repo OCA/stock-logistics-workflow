@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:57+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,21 +14,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_expiry_simple
 #: model_terms:ir.ui.view,arch_db:product_expiry_simple.view_stock_quant_form_editable
+#, fuzzy
 msgid ""
 "<span class=\"badge badge-danger\" attrs=\"{'invisible': [('expired', '=', "
 "False)]}\">Expired</span>"
 msgstr ""
+"<span class=\"badge badge-danger\" attrs=\"{'invisible': [('expired', '=', "
+"False)]}\">Caducado</span>"
 
 #. module: product_expiry_simple
 #: model_terms:ir.ui.view,arch_db:product_expiry_simple.view_production_lot_form
+#, fuzzy
 msgid ""
 "<span class=\"badge text-bg-danger\" attrs=\"{'invisible': [('expired', '=',"
 " False)]}\">Expired</span>"
 msgstr ""
+"<span class=\"badge text-bg-danger\" attrs=\"{'invisible': [('expired', '=', "
+"False)]}\">Caducado</span>"
 
 #. module: product_expiry_simple
 #: model:ir.model.fields,field_description:product_expiry_simple.field_stock_lot__expired
@@ -62,36 +68,43 @@ msgstr "Non Expirado"
 
 #. module: product_expiry_simple
 #: model_terms:ir.ui.view,arch_db:product_expiry_simple.view_picking_form
+#, fuzzy
 msgid "One or several products have <b>expired</b> lots"
-msgstr ""
+msgstr "Un ou varios produtos teñen lotes <b>caducados</b>"
 
 #. module: product_expiry_simple
 #: model:ir.model,name:product_expiry_simple.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_expiry_simple
 #. odoo-python
 #: code:addons/product_expiry_simple/models/stock_lot.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Product %(product)s doesn't use expiry dates, but an expiry date is set on "
 "lot %(lot)s."
 msgstr ""
+"O produto %(product)s non usa datas de caducidade, pero o lote %(lot)s ten "
+"unha data de caducidade estabelecida."
 
 #. module: product_expiry_simple
 #. odoo-python
 #: code:addons/product_expiry_simple/models/stock_lot.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Product %(product)s uses expiry dates, but expiry date is missing on lot "
 "%(lot)s."
 msgstr ""
+"O produto %(product)s usa datas de caducidade, pero falta a data de "
+"caducidade no lote %(lot)s."
 
 #. module: product_expiry_simple
 #: model:ir.model,name:product_expiry_simple.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: product_expiry_simple
 #: model:ir.model,name:product_expiry_simple.model_stock_quant
@@ -100,23 +113,27 @@ msgstr "Quants"
 
 #. module: product_expiry_simple
 #: model:ir.model.fields,field_description:product_expiry_simple.field_stock_picking__show_expiry_warning
+#, fuzzy
 msgid "Show Expiry Warning"
-msgstr ""
+msgstr "Mostrar aviso de caducidade"
 
 #. module: product_expiry_simple
 #: model:ir.model,name:product_expiry_simple.model_stock_assign_serial
+#, fuzzy
 msgid "Stock Assign Serial Numbers"
-msgstr ""
+msgstr "Asignar números de serie ás existencias"
 
 #. module: product_expiry_simple
 #: model:ir.model,name:product_expiry_simple.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: product_expiry_simple
 #: model:ir.model,name:product_expiry_simple.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: product_expiry_simple
 #: model:ir.model.fields,field_description:product_expiry_simple.field_product_product__use_expiry_date
@@ -124,17 +141,20 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_expiry_simple.field_stock_assign_serial__product_use_expiry_date
 #: model:ir.model.fields,field_description:product_expiry_simple.field_stock_lot__use_expiry_date
 #: model:ir.model.fields,field_description:product_expiry_simple.field_stock_move__product_use_expiry_date
+#, fuzzy
 msgid "Use Expiry Date"
-msgstr ""
+msgstr "Usar data de vencemento"
 
 #. module: product_expiry_simple
 #. odoo-python
 #: code:addons/product_expiry_simple/models/product_template.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You cannot set 'Use Expiry Date' on product '%s' because it is not tracked "
 "by lot nor by serial number."
 msgstr ""
+"Non pode establecer «Usar data de vencemento» no produto «%s» porque non se "
+"segue nin por lote nin por número de serie."
 
 #. module: product_expiry_simple
 #. odoo-python
