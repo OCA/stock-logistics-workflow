@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:57+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,18 +14,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_grn_type__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: stock_grn
 #: model_terms:ir.ui.view,arch_db:stock_grn.view_grn_type_form
 #: model_terms:ir.ui.view,arch_db:stock_grn.view_grn_type_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_grn__carrier_id
@@ -35,8 +37,9 @@ msgstr "Transportista"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_grn__carrier_ref
+#, fuzzy
 msgid "Carrier Id"
-msgstr "Ide de transportista"
+msgstr "Id do transportista"
 
 #. module: stock_grn
 #: model_terms:ir.ui.view,arch_db:stock_grn.view_grn_search
@@ -83,13 +86,15 @@ msgstr "Mostrar Nome"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_grn__dock_ids
+#, fuzzy
 msgid "Dock"
-msgstr ""
+msgstr "Peirao"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_picking__dock_ids
+#, fuzzy
 msgid "Docks"
-msgstr ""
+msgstr "Peiraos"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_grn__from_info
@@ -112,13 +117,15 @@ msgstr "Data GRN"
 
 #. module: stock_grn
 #: model_terms:ir.ui.view,arch_db:stock_grn.view_grn_type_form
+#, fuzzy
 msgid "GRN Type"
-msgstr ""
+msgstr "Tipo de GRN"
 
 #. module: stock_grn
 #: model_terms:ir.ui.view,arch_db:stock_grn.view_grn_type_search
+#, fuzzy
 msgid "GRN Types"
-msgstr ""
+msgstr "Tipos de GRN"
 
 #. module: stock_grn
 #: model:ir.model,name:stock_grn.model_stock_grn
@@ -130,14 +137,16 @@ msgstr "Nota de Recepción de Mercadorías"
 #. module: stock_grn
 #: model:ir.actions.act_window,name:stock_grn.action_grn_type_view
 #: model:ir.ui.menu,name:stock_grn.menu_stock_grn_type
+#, fuzzy
 msgid "Goods Received Note Types"
-msgstr ""
+msgstr "Tipos de notas de recepción de mercadorías"
 
 #. module: stock_grn
 #: model:ir.actions.act_window,name:stock_grn.action_grn_view
 #: model:ir.ui.menu,name:stock_grn.menu_stock_grn
+#, fuzzy
 msgid "Goods Received Notes"
-msgstr ""
+msgstr "Notas de recepción de mercadorías"
 
 #. module: stock_grn
 #: model:ir.model.fields,field_description:stock_grn.field_stock_grn__type_id
