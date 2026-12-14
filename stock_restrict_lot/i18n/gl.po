@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:57+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_restrict_lot
 #. odoo-python
@@ -33,8 +33,9 @@ msgstr "Lote"
 
 #. module: stock_restrict_lot
 #: model:ir.model,name:stock_restrict_lot.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: stock_restrict_lot
 #: model:ir.model.fields,field_description:stock_restrict_lot.field_stock_move__restrict_lot_id
@@ -55,11 +56,13 @@ msgstr "Regra de Existencias"
 #. module: stock_restrict_lot
 #. odoo-python
 #: code:addons/stock_restrict_lot/models/stock_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The lot(s) %(move_line_lot)s being moved is inconsistent with the "
 "restriction on lot %(move_restrict_lot)s set on the move"
 msgstr ""
+"Os lotes %(move_line_lot)s que se moven son inconsistentes coa restrición do "
+"lote %(move_restrict_lot)s establecida no movemento"
 
 #. module: stock_restrict_lot
 #: model:ir.model,name:stock_restrict_lot.model_stock_picking
@@ -69,8 +72,10 @@ msgstr "Transferencia"
 #. module: stock_restrict_lot
 #. odoo-python
 #: code:addons/stock_restrict_lot/models/stock_move.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You can't modify the Lot/Serial number because at least one move in the "
 "chain has already been done with another Lot/Serial number."
 msgstr ""
+"Non pode modificar o número de lote/serie porque polo menos un movemento da "
+"cadea xa se realizou con outro número de lote/serie."
