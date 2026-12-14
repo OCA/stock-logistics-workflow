@@ -6,236 +6,276 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_route__allow_quant_lock
+#, fuzzy
 msgid "Allow quant lock"
-msgstr ""
+msgstr "Permitir o bloqueo dos quants"
 
 #. module: stock_quant_lock
 #: model_terms:ir.ui.view,arch_db:stock_quant_lock.view_stock_quant_lock_wizard_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,help:stock_quant_lock.field_stock_warehouse__quality_check_route_id
+#, fuzzy
 msgid ""
 "Default route used to lock the quants of the warehouse for a quality check."
 msgstr ""
+"Ruta predeterminada usada para bloquear os quants do almacén para unha "
+"comprobación de calidade."
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,help:stock_quant_lock.field_stock_route__allow_quant_lock
+#, fuzzy
 msgid ""
 "If checked, this route can be used to lock stock quants. The lock transfer "
 "is created by the push rule of this route whose source location contains the"
 " location of the quant to lock."
 msgstr ""
+"Se está marcado, esta ruta pódese usar para bloquear quants de existencias. "
+"O traslado de bloqueo créao a regra de impulso desta ruta cuxa localización "
+"de orixe contén a localización do quant que se vai bloquear."
 
 #. module: stock_quant_lock
 #: model:ir.model,name:stock_quant_lock.model_stock_route
+#, fuzzy
 msgid "Inventory Routes"
-msgstr ""
+msgstr "Rutas de inventario"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_quant_lock
 #: model_terms:ir.ui.view,arch_db:stock_quant_lock.view_stock_quant_lock_wizard_form
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "Bloquear"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant__lock_move_count
+#, fuzzy
 msgid "Lock Move Count"
-msgstr ""
+msgstr "Número de movementos de bloqueo"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant__lock_move_ids
 #: model_terms:ir.ui.view,arch_db:stock_quant_lock.view_stock_quant_form_editable_quant_lock
+#, fuzzy
 msgid "Lock Moves"
-msgstr ""
+msgstr "Movementos de bloqueo"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
 #: model:ir.actions.act_window,name:stock_quant_lock.action_stock_quant_lock_wizard
 #: model_terms:ir.ui.view,arch_db:stock_quant_lock.view_stock_quant_lock_wizard_form
-#, python-format
+#, fuzzy, python-format
 msgid "Lock Quants"
-msgstr ""
+msgstr "Bloquear quants"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant__is_locked_by_picking
 #: model_terms:ir.ui.view,arch_db:stock_quant_lock.quant_search_view_quant_lock
+#, fuzzy
 msgid "Locked by issue"
-msgstr ""
+msgstr "Bloqueado por incidencia"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_move__quant_lock_quant_id
+#, fuzzy
 msgid "Locked quant"
-msgstr ""
+msgstr "Quant bloqueado"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No available quantity to lock for quant '%s'."
-msgstr ""
+msgstr "Non hai cantidade dispoñible para bloquear para o quant '%s'."
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Operation type '%(op)s' used by route '%(route)s' must reserve products at "
 "confirmation to lock quants."
 msgstr ""
+"O tipo de operación '%(op)s' usado pola ruta '%(route)s' debe reservar "
+"produtos na confirmación para bloquear quants."
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_warehouse.py:0
 #: code:addons/stock_quant_lock/models/stock_warehouse.py:0
 #: code:addons/stock_quant_lock/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quality Check"
-msgstr ""
+msgstr "Control de calidade"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_warehouse__quality_check_route_id
+#, fuzzy
 msgid "Quality Check Route"
-msgstr ""
+msgstr "Ruta de control de calidade"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_warehouse.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quality Check Sequence"
-msgstr ""
+msgstr "Secuencia de control de calidade"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quant '%(quant)s' is already locked by '%(op)s'."
-msgstr ""
+msgstr "O quant '%(quant)s' xa está bloqueado por '%(op)s'."
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Quant '%(quant)s' is in a location that bypasses reservation. Only quants in"
 " reservable locations can be locked."
 msgstr ""
+"O quant '%(quant)s' está nunha localización que omite a reserva. Só se poden "
+"bloquear os quants en localizacións reservables."
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quant lock for %s"
-msgstr ""
+msgstr "Bloqueo de quant para %s"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quant lock: %s"
-msgstr ""
+msgstr "Bloqueo de quant: %s"
 
 #. module: stock_quant_lock
 #: model:ir.model,name:stock_quant_lock.model_stock_quant
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__quant_ids
+#, fuzzy
 msgid "Quants"
-msgstr ""
+msgstr "Cantos"
 
 #. module: stock_quant_lock
 #: model:ir.model.fields,field_description:stock_quant_lock.field_stock_quant_lock_wizard__route_id
+#, fuzzy
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Route '%(route)s' cannot be used for quant lock."
-msgstr ""
+msgstr "A ruta '%(route)s' non se pode usar para o bloqueo de quants."
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Route '%(route)s' has no push rule from a location containing '%(location)s'"
 " to lock quant '%(quant)s'."
 msgstr ""
+"A ruta '%(route)s' non ten ningunha regra de impulso desde unha localización "
+"que conteña '%(location)s' para bloquear o quant '%(quant)s'."
 
 #. module: stock_quant_lock
 #: model:ir.model,name:stock_quant_lock.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_quant_lock
 #: model:ir.model,name:stock_quant_lock.model_stock_quant_lock_wizard
+#, fuzzy
 msgid "Stock Quant Lock Wizard"
-msgstr ""
+msgstr "Asistente de bloqueo de quants de existencias"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Unable to reserve full available quantity for quant '%(quant)s'. Expected "
 "%(expected)s %(uom)s, reserved %(reserved)s %(uom)s."
 msgstr ""
+"Non se pode reservar toda a cantidade dispoñible para o quant '%(quant)s'. "
+"Esperábase %(expected)s %(uom)s, reserváronse %(reserved)s %(uom)s."
 
 #. module: stock_quant_lock
 #: model:ir.model,name:stock_quant_lock.model_stock_warehouse
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: stock_quant_lock
 #. odoo-python
 #: code:addons/stock_quant_lock/models/stock_quant.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You cannot unlock quant '%(quant)s' because lock move '%(move)s' is done."
 msgstr ""
+"Non se pode desbloquear o quant '%(quant)s' porque o movemento de bloqueo '%"
+"(move)s' está feito."
