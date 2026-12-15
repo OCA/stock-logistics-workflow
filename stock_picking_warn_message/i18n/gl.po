@@ -6,62 +6,80 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_warn_message
 #: model_terms:ir.ui.view,arch_db:stock_picking_warn_message.view_picking_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-info-circle\"/>\n"
 "                        &amp;nbsp;"
 msgstr ""
+"<i class=\"fa fa-info-circle\"/>\n"
+"&amp;nbsp;"
 
 #. module: stock_picking_warn_message
 #: model_terms:ir.ui.view,arch_db:stock_picking_warn_message.view_picking_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-warning\"/>\n"
 "                        &amp;nbsp;"
 msgstr ""
+"<i class=\"fa fa-warning\"/>\n"
+"                        &amp;nbsp;"
 
 #. module: stock_picking_warn_message
 #: model:ir.model.fields.selection,name:stock_picking_warn_message.selection__stock_picking__picking_warn__block
+#, fuzzy
 msgid "Blocking Message"
-msgstr ""
+msgstr "Mensaxe de bloqueo"
 
 #. module: stock_picking_warn_message
 #: model:ir.model.fields.selection,name:stock_picking_warn_message.selection__stock_picking__picking_warn__no-message
+#, fuzzy
 msgid "No Message"
-msgstr ""
+msgstr "Sen mensaxe"
 
 #. module: stock_picking_warn_message
 #: model:ir.model.fields,field_description:stock_picking_warn_message.field_stock_picking__picking_warn
+#, fuzzy
 msgid "Picking Warn"
-msgstr ""
+msgstr "Advertencia de recollida"
 
 #. module: stock_picking_warn_message
 #: model:ir.model.fields,field_description:stock_picking_warn_message.field_stock_picking__picking_warn_msg
+#, fuzzy
 msgid "Picking Warn Msg"
-msgstr ""
+msgstr "Mnsg Advertencia de recollida"
 
 #. module: stock_picking_warn_message
 #: model:ir.model.fields,help:stock_picking_warn_message.field_stock_picking__picking_warn
+#, fuzzy
 msgid ""
 "Selecting the \"Warning\" option will notify user with the message, "
 "Selecting \"Blocking Message\" will throw an exception with the message and "
 "block the flow. The Message has to be written in the next field."
 msgstr ""
+"Se selecciona a opción \"Advertencia\" notificarase aos usuarios coa "
+"mensaxe; se selecciona \"Mensaxe de bloqueo\" lanzarase unha excepción coa "
+"mensaxe e bloquearase o fluxo. A mensaxe debe escribirse no seguinte campo."
 
 #. module: stock_picking_warn_message
 #: model:ir.model,name:stock_picking_warn_message.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_warn_message
 #: model:ir.model.fields.selection,name:stock_picking_warn_message.selection__stock_picking__picking_warn__warning
+#, fuzzy
 msgid "Warning"
-msgstr ""
+msgstr "Advertencia"
