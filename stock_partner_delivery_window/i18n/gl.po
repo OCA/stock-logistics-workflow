@@ -6,37 +6,44 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields.selection,name:stock_partner_delivery_window.selection__res_partner__delivery_time_preference__anytime
+#, fuzzy
 msgid "Any time"
-msgstr ""
+msgstr "En calquera momento"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model,name:stock_partner_delivery_window.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,help:stock_partner_delivery_window.field_res_partner__delivery_time_preference
 #: model:ir.model.fields,help:stock_partner_delivery_window.field_res_users__delivery_time_preference
+#, fuzzy
 msgid ""
 "Define the scheduling preference for delivery orders:\n"
 "\n"
@@ -44,137 +51,180 @@ msgid ""
 "* Fixed time windows: Postpone deliveries to the next preferred time window\n"
 "* Weekdays: Postpone deliveries to the next weekday"
 msgstr ""
+"Defina a preferencia de programación para as ordes de entrega:\n"
+"\n"
+"* A calquera hora: Non pospoñer entregas\n"
+"* Xanelas de tempo fixas: Aprazar as entregas á seguinte xanela horaria "
+"preferida.\n"
+"* Días laborables: Aprazar as entregas ao seguinte día laborable"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_res_partner__delivery_time_preference
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_res_users__delivery_time_preference
+#, fuzzy
 msgid "Delivery time schedule preference"
-msgstr ""
+msgstr "Preferencia de programación de entrega"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_res_partner__delivery_time_window_ids
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_res_users__delivery_time_window_ids
+#, fuzzy
 msgid "Delivery time windows"
-msgstr ""
+msgstr "Prazos de entrega"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields.selection,name:stock_partner_delivery_window.selection__res_partner__delivery_time_preference__time_windows
+#, fuzzy
 msgid "Fixed time windows"
-msgstr ""
+msgstr "Xanelas temporais fixas"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__time_window_start
+#, fuzzy
 msgid "From"
-msgstr ""
+msgstr "Desde"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_partner_delivery_window
 #. odoo-python
 #: code:addons/stock_partner_delivery_window/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "No %(date_name)s is set on the picking, cannot check if it is in partner's "
 "delivery window."
 msgstr ""
+"Non hai %(date_name)s establecido no albará, non se pode verificar se está "
+"dentro da xanela de entrega do contacto."
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_stock_picking__partner_delivery_window_warning
+#, fuzzy
 msgid "Partner Delivery Window Warning"
-msgstr ""
+msgstr "Advertencia da xanela de entrega do contacto"
 
 #. module: stock_partner_delivery_window
 #. odoo-python
 #: code:addons/stock_partner_delivery_window/models/res_partner.py:0
+#, fuzzy
 msgid ""
 "Please define at least one delivery time window or change preference to Any "
 "time"
 msgstr ""
+"Defina polo menos unha franxa horaria de entrega ou cambie a preferencia a "
+"Calquera hora"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model,name:stock_partner_delivery_window.model_partner_delivery_time_window
+#, fuzzy
 msgid "Preferred delivery time windows"
-msgstr ""
+msgstr "Prazos de entrega preferidos"
 
 #. module: stock_partner_delivery_window
 #. odoo-python
 #: code:addons/stock_partner_delivery_window/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "The %(date_name)s is %(date)s (%(tz)s), but the partner is set to prefer deliveries on following time windows:\n"
 "%(window)s"
 msgstr ""
+"O %(date_name)s é %(date)s (%(tz)s), pero o contacto está configurado para "
+"preferir entregas nas seguintes xanelas de tempo:\n"
+"%(window)s"
 
 #. module: stock_partner_delivery_window
 #. odoo-python
 #: code:addons/stock_partner_delivery_window/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "The %(date_name)s is %(date)s (%(tz)s), but the partner is set to prefer "
 "deliveries on working days."
 msgstr ""
+"O %(date_name)s é %(date)s (%(tz)s), pero o contacto está configurado para "
+"preferir entregas en días laborables."
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__time_window_weekday_ids
+#, fuzzy
 msgid "Time Window Weekday"
-msgstr ""
+msgstr "Día da semana da xanela temporal"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__tz
+#, fuzzy
 msgid "Timezone"
-msgstr ""
+msgstr "Zona horaria"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,field_description:stock_partner_delivery_window.field_partner_delivery_time_window__time_window_end
+#, fuzzy
 msgid "To"
-msgstr ""
+msgstr "A"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model,name:stock_partner_delivery_window.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields.selection,name:stock_partner_delivery_window.selection__res_partner__delivery_time_preference__workdays
+#, fuzzy
 msgid "Weekdays (Monday to Friday)"
-msgstr ""
+msgstr "Días laborables (de luns a venres)"
 
 #. module: stock_partner_delivery_window
 #: model:ir.model.fields,help:stock_partner_delivery_window.field_partner_delivery_time_window__tz
+#, fuzzy
 msgid ""
 "When printing documents and exporting/importing data, time values are computed according to this timezone.\n"
 "If the timezone is not set, UTC (Coordinated Universal Time) is used.\n"
 "Anywhere else, time values are computed according to the time offset of your web client."
 msgstr ""
+"Ao imprimir documentos e exportar e importar datos, os valores de datas e "
+"horas calcúlanse con base nesta zona horaria.\n"
+"Se non se fixou unha zona horaria, úsase UTC (Tempo Universal Coordinado).\n"
+"En calquera outro sitio, os valores calcúlanse de acordo co desfase do seu "
+"navegador."
 
 #. module: stock_partner_delivery_window
 #. odoo-python
 #: code:addons/stock_partner_delivery_window/models/stock_picking.py:0
+#, fuzzy
 msgid "delivery date"
-msgstr ""
+msgstr "data de entrega"
 
 #. module: stock_partner_delivery_window
 #. odoo-python
 #: code:addons/stock_partner_delivery_window/models/stock_picking.py:0
+#, fuzzy
 msgid "scheduled date"
-msgstr ""
+msgstr "data programada"
