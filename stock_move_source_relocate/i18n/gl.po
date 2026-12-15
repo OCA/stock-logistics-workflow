@@ -6,150 +6,182 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_move_source_relocate
 #. odoo-python
 #: code:addons/stock_move_source_relocate/models/stock_source_relocate.py:0
+#, fuzzy
 msgid ""
 "<br/>This rule is applied only if the <strong>domain</strong> matches with "
 "the move."
 msgstr ""
+"<br/>Esta regra aplícase só se o <strong>dominio</strong> coincide co "
+"movemento."
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: stock_move_source_relocate
 #: model_terms:ir.actions.act_window,help:stock_move_source_relocate.action_stock_source_relocate
+#, fuzzy
 msgid "Add a Source Relocation"
-msgstr ""
+msgstr "Engadir unha reubicación de orixe"
 
 #. module: stock_move_source_relocate
 #: model_terms:ir.ui.view,arch_db:stock_move_source_relocate.view_stock_source_relocate_form
+#, fuzzy
 msgid "Applicability"
-msgstr ""
+msgstr "Aplicabilidade"
 
 #. module: stock_move_source_relocate
 #: model_terms:ir.ui.view,arch_db:stock_move_source_relocate.view_stock_source_relocate_form
 #: model_terms:ir.ui.view,arch_db:stock_move_source_relocate.view_stock_source_relocate_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,help:stock_move_source_relocate.field_stock_source_relocate__rule_domain
+#, fuzzy
 msgid ""
 "Domain based on Stock Moves, to define if the rule is applicable or not."
 msgstr ""
+"Dominio baseado en movementos de existencias, para definir se a regra é "
+"aplicable ou non."
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__location_id
+#, fuzzy
 msgid "Location"
-msgstr ""
+msgstr "Localización"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__picking_type_id
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__relocate_location_id
+#, fuzzy
 msgid "Relocate Location"
-msgstr ""
+msgstr "Localización de reubicación"
 
 #. module: stock_move_source_relocate
 #. odoo-python
 #: code:addons/stock_move_source_relocate/models/stock_source_relocate.py:0
+#, fuzzy
 msgid "Relocate location has to be a sub-location of '{}'."
-msgstr ""
+msgstr "A localización de reubicación debe ser unha sublocalización de '{}'."
 
 #. module: stock_move_source_relocate
 #: model_terms:ir.ui.view,arch_db:stock_move_source_relocate.view_stock_source_relocate_form
+#, fuzzy
 msgid "Relocation"
-msgstr ""
+msgstr "Reubicación"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__rule_domain
+#, fuzzy
 msgid "Rule Domain"
-msgstr ""
+msgstr "Dominio da regra"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__rule_message
+#, fuzzy
 msgid "Rule Message"
-msgstr ""
+msgstr "Mensaxe da regra"
 
 #. module: stock_move_source_relocate
 #: model:ir.model.fields,field_description:stock_move_source_relocate.field_stock_source_relocate__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: stock_move_source_relocate
 #: model:ir.actions.act_window,name:stock_move_source_relocate.action_stock_source_relocate
 #: model:ir.ui.menu,name:stock_move_source_relocate.menu_stock_source_relocate
 #: model_terms:ir.ui.view,arch_db:stock_move_source_relocate.view_stock_source_relocate_form
+#, fuzzy
 msgid "Source Relocation"
-msgstr ""
+msgstr "Reubicación da orixe"
 
 #. module: stock_move_source_relocate
 #: model:ir.model,name:stock_move_source_relocate.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_move_source_relocate
 #: model:ir.model,name:stock_move_source_relocate.model_stock_source_relocate
+#, fuzzy
 msgid "Stock Move Source Relocate"
-msgstr ""
+msgstr "Reubicación da orixe do movemento de existencias"
 
 #. module: stock_move_source_relocate
 #: model_terms:ir.ui.view,arch_db:stock_move_source_relocate.view_stock_source_relocate_search
+#, fuzzy
 msgid "Stock Reservation Rule"
-msgstr ""
+msgstr "Regras de reserva"
 
 #. module: stock_move_source_relocate
 #. odoo-python
 #: code:addons/stock_move_source_relocate/models/stock_source_relocate.py:0
+#, fuzzy
 msgid ""
 "When a move with operation type "
 "<strong>{rule.picking_type_id.display_name}</strong> is inside the location "
@@ -161,3 +193,13 @@ msgid ""
 "its source location stays the same </li><li>the unavailable part is split in"
 " a new move in the relocation location</li></ul>"
 msgstr ""
+"Cando un movemento co tipo de operación <strong>"
+"{rule.picking_type_id.display_name}</strong> está dentro da localización "
+"<strong>{rule.location_id.display_name}</strong> e unha comprobación de "
+"dispoñibilidade non devolve ningunha reserva, o movemento reubícase á "
+"localización <strong>{rule.relocate_location_id.display_name}</strong> "
+"(localización de orixe cambiada).<br/>Se un movemento está parcialmente non "
+"dispoñible, o movemento divídese en dúas partes:<ul><li>a parte dispoñible "
+"axústase á cantidade reservada e a súa localización de orixe mantense igual "
+"</li><li>a parte non dispoñible divídese nun novo movemento na localización "
+"de reubicación</li></ul>"
