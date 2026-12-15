@@ -6,67 +6,80 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_customer_deposit
 #. odoo-python
 #: code:addons/stock_customer_deposit/models/stock_warehouse.py:0
+#, fuzzy
 msgid "%(name)s (copy)(%(id)s)"
-msgstr ""
+msgstr "%(name)s (copia)(%(id)s)"
 
 #. module: stock_customer_deposit
 #. odoo-python
 #: code:addons/stock_customer_deposit/models/stock_warehouse.py:0
+#, fuzzy
 msgid "%s Sequence Customer Deposit"
-msgstr ""
+msgstr "%s Secuencia de depósito de cliente"
 
 #. module: stock_customer_deposit
 #. odoo-python
 #: code:addons/stock_customer_deposit/models/sale_order.py:0
+#, fuzzy
 msgid ""
 "All lines coming from orders marked as 'Customer depot' must have Customer "
 "deposit route."
 msgstr ""
+"Todas as liñas dos pedidos marcados como 'Depósito de cliente' deben ter a "
+"ruta 'Depósito de cliente'."
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_stock_picking_type__assign_owner
+#, fuzzy
 msgid "Assign owner automatically"
-msgstr ""
+msgstr "Asignar propietario automaticamente"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_customer_deposit
 #. odoo-python
 #: code:addons/stock_customer_deposit/models/stock_warehouse.py:0
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_sale_order__customer_deposit
+#, fuzzy
 msgid "Customer Deposit"
-msgstr ""
+msgstr "Depósito de cliente"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_res_partner__customer_deposit_count
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_res_users__customer_deposit_count
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_sale_order__customer_deposit_count
+#, fuzzy
 msgid "Customer Deposit Count"
-msgstr ""
+msgstr "Cantidade de depósito de cliente"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_stock_warehouse__customer_deposit_route_id
+#, fuzzy
 msgid "Customer Deposit Route"
-msgstr ""
+msgstr "Ruta de depósito de cliente"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_stock_warehouse__customer_deposit_type_id
+#, fuzzy
 msgid "Customer Deposit Type"
-msgstr ""
+msgstr "Tipo de operación depósito de cliente"
 
 #. module: stock_customer_deposit
 #. odoo-python
@@ -76,115 +89,142 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stock_customer_deposit.view_order_form_inherit_customer_deposit
 #: model_terms:ir.ui.view,arch_db:stock_customer_deposit.view_sales_order_filter_inherit_stock_customer_deposit
 #: model_terms:ir.ui.view,arch_db:stock_customer_deposit.view_warehouse_inherit
+#, fuzzy
 msgid "Customer Deposits"
-msgstr ""
+msgstr "Depósitos de cliente"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_sale_order_line__deposit_allowed_qty
+#, fuzzy
 msgid "Deposit Allowed Qty"
-msgstr ""
+msgstr "Cantidade de depósito permitida"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_sale_order_line__deposit_available_qty
 #: model_terms:ir.ui.view,arch_db:stock_customer_deposit.view_order_form_inherit_customer_deposit
+#, fuzzy
 msgid "Deposit Available Qty"
-msgstr ""
+msgstr "Cantidade de depósito dispoñible"
 
 #. module: stock_customer_deposit
 #: model_terms:ir.ui.view,arch_db:stock_customer_deposit.view_order_form_inherit_customer_deposit
 #: model_terms:ir.ui.view,arch_db:stock_customer_deposit.view_partner_form_inherit_customer_deposit
+#, fuzzy
 msgid "Deposits"
-msgstr ""
+msgstr "Depósitos"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,help:stock_customer_deposit.field_stock_picking_type__assign_owner
+#, fuzzy
 msgid ""
 "If checked, the owner of the picking will be the partner of the picking."
-msgstr ""
+msgstr "Se está marcado, o propietario do albará será o contacto do albará."
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,help:stock_customer_deposit.field_sale_order_line__deposit_allowed_qty
+#, fuzzy
 msgid "Quantity of the product allowed to used in customer deposit."
-msgstr ""
+msgstr "Cantidade do produto permitida para usar no depósito de cliente."
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,help:stock_customer_deposit.field_sale_order_line__deposit_available_qty
+#, fuzzy
 msgid "Quantity of the product available in customer deposit."
-msgstr ""
+msgstr "Cantidade do produto dispoñible no depósito do cliente."
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_quant
+#, fuzzy
 msgid "Quants"
-msgstr ""
+msgstr "Cantos"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_sale_order_line__route_id
+#, fuzzy
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_sale_order__can_customer_deposit
 #: model:ir.model.fields,field_description:stock_customer_deposit.field_stock_warehouse__use_customer_deposits
+#, fuzzy
 msgid "Use Customer Deposits"
-msgstr ""
+msgstr "Usar depósitos de clientes"
 
 #. module: stock_customer_deposit
 #: model:ir.model,name:stock_customer_deposit.model_stock_warehouse
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: stock_customer_deposit
 #. odoo-python
 #: code:addons/stock_customer_deposit/models/sale_order.py:0
+#, fuzzy
 msgid ""
 "You cannot select Customer Deposit route in an order line if you do not mark"
 " the order as a customer depot."
 msgstr ""
+"Non pode seleccionar a ruta Depósito de cliente nunha liña de pedido se non "
+"marca o pedido como depósito de cliente."
 
 #. module: stock_customer_deposit
 #. odoo-python
 #: code:addons/stock_customer_deposit/models/sale_order.py:0
+#, fuzzy
 msgid ""
 "You're trying to sell more than what's available in the customer's deposit for '%(product)s'.\n"
 "You can either adjust the quantity to fit what's available or create a new order to increase the deposit before proceeding."
 msgstr ""
+"Está intentando vender máis do que hai dispoñible no depósito do cliente "
+"para '%(product)s'.\n"
+"Pode axustar a cantidade ao dispoñible ou crear un novo pedido para aumentar "
+"o depósito antes de continuar."
