@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_res_partner__charge_restocking_fee
@@ -20,139 +22,178 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_stock_move__charge_restocking_fee
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_stock_return_picking__charge_restocking_fee
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_stock_return_picking_line__charge_restocking_fee
+#, fuzzy
 msgid "Charge Restocking Fee"
-msgstr ""
+msgstr "Cobrar recargo por reposición"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_stock_move__charge_restocking_fee
+#, fuzzy
 msgid "If checked your customer will be charged for accepting returned goods."
-msgstr ""
+msgstr "Se se marca, cobrarase ao cliente por aceptar mercadorías devoltas."
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_stock_move__picking_kind
+#, fuzzy
 msgid "Indicate the kind of picking based on its locations"
-msgstr ""
+msgstr "Indicar o tipo de recollida en función das súas localizacións"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_stock_return_picking__is_customer_return
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_stock_return_picking_line__is_customer_return
+#, fuzzy
 msgid "Is Customer Return"
-msgstr ""
+msgstr "É devolución de cliente"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_sale_order_line__is_restocking_fee
+#, fuzzy
 msgid "Is Restocking Fee"
-msgstr ""
+msgstr "É recargo por reposición"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_res_config_settings__restocking_fee_product_id
+#, fuzzy
 msgid ""
 "It is possible to specify on a customer whether fees must be charged for "
 "returning goods. In the case where fees are to be applied, the product "
 "specified here is added to the sale order to charge these fees."
 msgstr ""
+"É posible especificar nun cliente se se deben cobrar recargos pola "
+"devolución de mercadorías. No caso de que se deban aplicar recargos, o "
+"produto especificado aquí engádese ao pedido de venda para cobrar estes "
+"recargos."
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_res_company__restocking_fee_product_id
+#, fuzzy
 msgid ""
 "It is possible to specify on a customer whether restocking fee must be "
 "charged for returning goods. In the case where fee are to be applied, the "
 "product specified here is added to the sale order to charge these restocking"
 " fee."
 msgstr ""
+"É posible especificar nun cliente se se debe cobrar o recargo por reposición "
+"pola devolución de mercadorías. No caso de que se deba aplicar o recargo, o "
+"produto especificado aquí engádese ao pedido de venda para cobrar este "
+"recargo por reposición."
 
 #. module: sale_stock_restocking_fee_invoicing
 #. odoo-python
 #: code:addons/sale_stock_restocking_fee_invoicing/models/sale_order.py:0
+#, fuzzy
 msgid ""
 "No product configured for restocking fee. Please fix the configuration into "
 "stock settings or contact you administrator."
 msgstr ""
+"Non hai ningún produto configurado para o recargo por reposición. Corrixa a "
+"configuración nos axustes de existencias ou contacte co administrador."
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_stock_move__picking_kind
+#, fuzzy
 msgid "Picking Kind"
-msgstr ""
+msgstr "Tipo de recollida"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model_terms:ir.ui.view,arch_db:sale_stock_restocking_fee_invoicing.res_config_settings_view_form
+#, fuzzy
 msgid "Product which is the fee for restocking returned goods"
-msgstr ""
+msgstr "Produto que é o recargo por reposición de mercadorías devoltas"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_res_company__restocking_fee_product_id
 #: model:ir.model.fields,field_description:sale_stock_restocking_fee_invoicing.field_res_config_settings__restocking_fee_product_id
+#, fuzzy
 msgid "Restocking Fee Product"
-msgstr ""
+msgstr "Produto do recargo por reposición"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:product.template,name:sale_stock_restocking_fee_invoicing.product_restocking_fee_product_template
+#, fuzzy
 msgid "Restocking fee"
-msgstr ""
+msgstr "Recargo por reposición"
 
 #. module: sale_stock_restocking_fee_invoicing
 #. odoo-python
 #: code:addons/sale_stock_restocking_fee_invoicing/models/sale_order.py:0
+#, fuzzy
 msgid "Restocking fee for %(prod_uom_qty)s %(prod_uom)s %(so_line)s"
-msgstr ""
+msgstr "Recargo por reposición de %(prod_uom_qty)s %(prod_uom)s %(so_line)s"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_stock_return_picking
+#, fuzzy
 msgid "Return Picking"
-msgstr ""
+msgstr "Albará de devolución"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_stock_return_picking_line
+#, fuzzy
 msgid "Return Picking Line"
-msgstr ""
+msgstr "Liña de albará de devolución"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model,name:sale_stock_restocking_fee_invoicing.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_res_partner__charge_restocking_fee
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_res_users__charge_restocking_fee
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_stock_return_picking_line__charge_restocking_fee
+#, fuzzy
 msgid ""
 "Tick this box if you wish to charge your customer a fee in case of return of"
 " goods"
 msgstr ""
+"Marque esta caixa se desexa cobrar ao cliente unha taxa en caso de "
+"devolución de mercadorías"
 
 #. module: sale_stock_restocking_fee_invoicing
 #: model:ir.model.fields,help:sale_stock_restocking_fee_invoicing.field_stock_return_picking__charge_restocking_fee
+#, fuzzy
 msgid ""
 "Tick this box if you wish to charge your customer a fee in case of return of"
 " goods. Default value comes from the customer info."
 msgstr ""
+"Marque esta caixa se desexa cobrar ao cliente unha taxa en caso de "
+"devolución de mercadorías. O valor predeterminado procede da información do "
+"cliente."
