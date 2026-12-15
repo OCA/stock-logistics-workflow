@@ -6,49 +6,64 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_move_line_dates
 #: model:ir.model.fields,field_description:stock_move_line_dates.field_stock_move_line__date_deadline
 #: model_terms:ir.ui.view,arch_db:stock_move_line_dates.stock_move_line_view_search
+#, fuzzy
 msgid "Deadline"
-msgstr ""
+msgstr "Data límite"
 
 #. module: stock_move_line_dates
 #: model:ir.model.fields,help:stock_move_line_dates.field_stock_move_line__date_deadline
+#, fuzzy
 msgid ""
 "In case of outgoing flow, validate the transfer before this date to allow to deliver at promised date to the customer.\n"
 "        In case of incoming flow, validate the transfer before this date in order to have these products in stock at the date promised by the supplier"
 msgstr ""
+"No caso dun fluxo de saída, valide o traslado antes desta data para permitir "
+"a entrega na data prometida ao cliente\n"
+"        No caso dun fluxo de entrada, valide o traslado antes desta data "
+"para ter estes produtos dispoñibles na data prometida polo provedor."
 
 #. module: stock_move_line_dates
 #: model:ir.model,name:stock_move_line_dates.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: stock_move_line_dates
 #: model:ir.model.fields,field_description:stock_move_line_dates.field_stock_move_line__scheduled_date
 #: model_terms:ir.ui.view,arch_db:stock_move_line_dates.stock_move_line_view_search
+#, fuzzy
 msgid "Scheduled Date"
-msgstr ""
+msgstr "Data programada"
 
 #. module: stock_move_line_dates
 #: model:ir.model.fields,help:stock_move_line_dates.field_stock_move_line__scheduled_date
+#, fuzzy
 msgid "Scheduled date until move is done, then date of actual move processing"
 msgstr ""
+"Data programada ata que o movemento estea feito, despois a data real na que "
+"se procesou o movemento"
 
 #. module: stock_move_line_dates
 #: model_terms:ir.ui.view,arch_db:stock_move_line_dates.stock_move_line_view_search
+#, fuzzy
 msgid "Today"
-msgstr ""
+msgstr "Hoxe"
 
 #. module: stock_move_line_dates
 #: model_terms:ir.ui.view,arch_db:stock_move_line_dates.stock_move_line_view_search
+#, fuzzy
 msgid "Tomorrow"
-msgstr ""
+msgstr "Mañá"
