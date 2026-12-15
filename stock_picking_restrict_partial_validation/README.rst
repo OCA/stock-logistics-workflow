@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 =========================================
 Stock Picking Restrict Partial Validation
 =========================================
@@ -17,7 +13,7 @@ Stock Picking Restrict Partial Validation
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fstock--logistics--workflow-lightgray.png?logo=github
@@ -43,6 +39,17 @@ are fully reserved and processed in full:
 - Validation is blocked when any line is processed for less than the
   demanded quantity, so no backorder can ever be created for these
   transfers.
+- Validation is blocked when a line is reserved beyond the stock
+  physically in its location, as quantities entered by hand reserve
+  stock even when there is none.
+
+With *Allow Taking Reserved Stock*, the last check does not count what
+other transfers have reserved but not picked yet, so a transfer can take
+that stock. On validation, Odoo releases those reservations and reserves
+the other transfers again from the stock that is left: a transfer that
+cannot be reserved again is no longer *Ready*. Stock that another
+transfer has already picked cannot be taken, and neither can the stock
+of the transfers validated at the same time.
 
 A typical use case is all-or-nothing internal transfers, such as kit
 transfers that must always travel complete. Combined with the *When all
@@ -61,11 +68,15 @@ Usage
 1. Go to *Inventory > Configuration > Operation Types* and open the
    operation type to restrict.
 2. Enable *Restrict Partial Validation*.
+3. Optionally, enable *Allow Taking Reserved Stock* to let these
+   transfers take stock that other transfers have reserved but not
+   picked yet.
 
 From then on, transfers of that operation type cannot be validated until
 they are fully reserved, and cannot be validated for less than the
-demanded quantities. Attempting either shows a blocking message
-explaining the reason.
+demanded quantities or with lines reserved beyond the stock in their
+location. Attempting any of these shows a blocking message explaining
+the reason.
 
 Bug Tracker
 ===========

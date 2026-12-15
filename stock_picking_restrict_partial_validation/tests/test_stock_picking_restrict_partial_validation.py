@@ -69,6 +69,90 @@ class TestStockPickingRestrictPartialValidation(BaseCommon):
         with self.assertRaisesRegex(UserError, "physically available"):
             picking.button_validate()
 
+    def _take_stock_reserved_by_other_picking(self, picked=True):
+        bin_1, bin_2 = self.env["stock.location"].create(
+            [
+                {
+                    "name": f"Test Bin {number}",
+                    "location_id": self.stock_location.id,
+                    "usage": "internal",
+                }
+                for number in (1, 2)
+            ]
+        )
+        self.Quant._update_available_quantity(self.product, bin_1, 5)
+        other_picking = self._create_picking(5)
+        self.Quant._update_available_quantity(self.product, bin_2, 5)
+        picking = self._create_picking(5)
+        self.assertEqual(other_picking.move_line_ids.location_id, bin_1)
+        self.assertEqual(picking.move_line_ids.location_id, bin_2)
+        picking.move_line_ids.write({"location_id": bin_1.id, "picked": picked})
+        return picking, other_picking, bin_1, bin_2
+
+    def _get_stock_and_reserved(self, location):
+        quants = self.Quant._gather(self.product, location, strict=True)
+        return (
+            sum(quants.mapped("quantity")),
+            sum(quants.mapped("reserved_quantity")),
+        )
+
+    def test_block_stock_reserved_by_other_transfer(self):
+        picking, other_picking, bin_1, _bin_2 = (
+            self._take_stock_reserved_by_other_picking()
+        )
+        with self.assertRaisesRegex(UserError, "physically available"):
+            picking.button_validate()
+        self.assertNotEqual(picking.state, "done")
+        self.assertEqual(other_picking.move_line_ids.location_id, bin_1)
+
+    def test_take_stock_reserved_by_other_transfer(self):
+        self.picking_type.write({"allow_taking_reserved_stock": True})
+        picking, other_picking, bin_1, _bin_2 = (
+            self._take_stock_reserved_by_other_picking()
+        )
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (0, 0))
+        self.assertEqual(other_picking.state, "assigned")
+        self.assertEqual(other_picking.move_ids.quantity, 5)
+        self.assertNotIn(bin_1, other_picking.move_line_ids.location_id)
+        self.assertEqual(
+            self.Quant._get_available_quantity(self.product, self.stock_location), 5
+        )
+        other_picking.button_validate()
+        self.assertEqual(other_picking.state, "done")
+
+    def test_block_stock_picked_by_other_transfer(self):
+        self.picking_type.write({"allow_taking_reserved_stock": True})
+        picking, other_picking, bin_1, _bin_2 = (
+            self._take_stock_reserved_by_other_picking()
+        )
+        other_picking.move_ids.write({"picked": True})
+        with self.assertRaisesRegex(UserError, "physically available"):
+            picking.button_validate()
+        self.assertNotEqual(picking.state, "done")
+        self.assertEqual(other_picking.move_line_ids.location_id, bin_1)
+
+    def test_block_stock_of_transfers_validated_together(self):
+        self.picking_type.write({"allow_taking_reserved_stock": True})
+        picking, other_picking, bin_1, _bin_2 = (
+            self._take_stock_reserved_by_other_picking(picked=False)
+        )
+        with self.assertRaisesRegex(UserError, "physically available"):
+            (picking | other_picking).button_validate()
+        self.assertNotEqual(picking.state, "done")
+        self.assertNotEqual(other_picking.state, "done")
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (5, 10))
+
+    def test_block_more_than_physical_stock(self):
+        self.picking_type.write({"allow_taking_reserved_stock": True})
+        self.Quant._update_available_quantity(self.product, self.stock_location, 5)
+        picking = self._create_picking(7)
+        picking.move_ids.write({"quantity": 7, "picked": True})
+        with self.assertRaisesRegex(UserError, "physically available"):
+            picking.button_validate()
+        self.assertNotEqual(picking.state, "done")
+
     def test_validate_fully_reserved_and_processed(self):
         self.Quant._update_available_quantity(self.product, self.stock_location, 5)
         picking = self._create_picking(5)
