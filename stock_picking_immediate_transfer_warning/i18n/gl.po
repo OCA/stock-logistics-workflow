@@ -6,98 +6,119 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__create_uid
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__create_date
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model_terms:ir.ui.view,arch_db:stock_picking_immediate_transfer_warning.view_immediate_transfer_warning
+#, fuzzy
 msgid "Discard"
-msgstr ""
+msgstr "Descartar"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__display_name
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__id
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model,name:stock_picking_immediate_transfer_warning.model_stock_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__immediate_transfer_warning_id
+#, fuzzy
 msgid "Immediate Transfer Warning"
-msgstr ""
+msgstr "Aviso de traslado inmediato"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model,name:stock_picking_immediate_transfer_warning.model_stock_immediate_transfer_warning_line
+#, fuzzy
 msgid "Immediate Transfer Warning Line"
-msgstr ""
+msgstr "Liña de aviso de traslado inmediato"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__immediate_transfer_warning_line_ids
+#, fuzzy
 msgid "Immediate Transfer Warning Lines"
-msgstr ""
+msgstr "Liñas de aviso de traslado inmediato"
 
 #. module: stock_picking_immediate_transfer_warning
 #. odoo-python
 #: code:addons/stock_picking_immediate_transfer_warning/models/stock_picking.py:0
 #: model_terms:ir.ui.view,arch_db:stock_picking_immediate_transfer_warning.view_immediate_transfer_warning
+#, fuzzy
 msgid "Immediate Transfer?"
-msgstr ""
+msgstr "Transferencia inmediata?"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__write_uid
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__write_date
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model_terms:ir.ui.view,arch_db:stock_picking_immediate_transfer_warning.view_immediate_transfer_warning
+#, fuzzy
 msgid ""
 "No quantities have been explicitly picked for\n"
 "                            the transfer/s. Odoo will process all reserved\n"
 "                            quantities. Do you want to proceed?"
 msgstr ""
+"Non se seleccionaron cantidades de forma explícita para\n"
+"                            os traslados. Odoo procesará todas as "
+"cantidades\n"
+"                            reservadas. Quere continuar?"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning__pick_ids
+#, fuzzy
 msgid "Pick"
-msgstr ""
+msgstr "Preparar"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model_terms:ir.ui.view,arch_db:stock_picking_immediate_transfer_warning.view_immediate_transfer_warning
+#, fuzzy
 msgid "Process"
-msgstr ""
+msgstr "Proceso"
 
 #. module: stock_picking_immediate_transfer_warning
 #: model:ir.model,name:stock_picking_immediate_transfer_warning.model_stock_picking
 #: model:ir.model.fields,field_description:stock_picking_immediate_transfer_warning.field_stock_immediate_transfer_warning_line__picking_id
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
