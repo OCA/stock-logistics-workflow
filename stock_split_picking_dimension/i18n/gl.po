@@ -6,102 +6,122 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_split_picking_dimension
 #. odoo-python
 #: code:addons/stock_split_picking_dimension/exceptions.py:0
+#, fuzzy
 msgid "At least one dimension must be set"
-msgstr ""
+msgstr "Debe definirse polo menos unha dimensión"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields.selection,name:stock_split_picking_dimension.selection__stock_split_picking__mode__dimensions
+#, fuzzy
 msgid "By dimensions"
-msgstr ""
+msgstr "Por dimensións"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__max_volume
+#, fuzzy
 msgid "Max Volume"
-msgstr ""
+msgstr "Volume máximo"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__max_weight
+#, fuzzy
 msgid "Max Weight"
-msgstr ""
+msgstr "Peso máximo"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__max_nbr_lines
+#, fuzzy
 msgid "Max number of lines"
-msgstr ""
+msgstr "Número máximo de liñas"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__user_max_volume
+#, fuzzy
 msgid "Maximum total net volume"
-msgstr ""
+msgstr "Volume neto total máximo"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__user_max_weight
+#, fuzzy
 msgid "Maximum total net weight"
-msgstr ""
+msgstr "Peso neto total máximo"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__mode
+#, fuzzy
 msgid "Mode"
-msgstr ""
+msgstr "Modo"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,help:stock_split_picking_dimension.field_stock_split_picking__user_volume_uom_id
+#, fuzzy
 msgid "Packaging volume unit of measure"
-msgstr ""
+msgstr "Unidade de medida do volume da embalaxe"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model,name:stock_split_picking_dimension.model_stock_split_picking
+#, fuzzy
 msgid "Split a picking"
-msgstr ""
+msgstr "Dividir un albará"
 
 #. module: stock_split_picking_dimension
 #. odoo-python
 #: code:addons/stock_split_picking_dimension/exceptions.py:0
+#, fuzzy
 msgid "Value of '%(field_label)s' must be positive"
-msgstr ""
+msgstr "O valor de '%(field_label)s' debe ser positivo"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__user_volume_uom_name
+#, fuzzy
 msgid "Volume Unit of Measure label"
-msgstr ""
+msgstr "Etiqueta da unidade de medida de volume"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__user_volume_uom_id
+#, fuzzy
 msgid "Volume Units of Measure"
-msgstr ""
+msgstr "Unidades de medida de volume"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,help:stock_split_picking_dimension.field_stock_split_picking__max_volume
+#, fuzzy
 msgid "Volume in default system volume unit of measure"
-msgstr ""
+msgstr "Volume na unidade de medida de volume predeterminada do sistema"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,help:stock_split_picking_dimension.field_stock_split_picking__user_weight_uom_id
+#, fuzzy
 msgid "Weight Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida do peso"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__user_weight_uom_id
+#, fuzzy
 msgid "Weight Units of Measure"
-msgstr ""
+msgstr "Unidades de medida do peso"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,help:stock_split_picking_dimension.field_stock_split_picking__max_weight
+#, fuzzy
 msgid "Weight in default system weight unit of measure"
-msgstr ""
+msgstr "Peso na unidade de medida de peso predeterminada do sistema"
 
 #. module: stock_split_picking_dimension
 #: model:ir.model.fields,field_description:stock_split_picking_dimension.field_stock_split_picking__user_weight_uom_name
+#, fuzzy
 msgid "Weight unit of measure label"
-msgstr ""
+msgstr "Etiqueta da unidade de medida de peso"
