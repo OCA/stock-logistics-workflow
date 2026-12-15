@@ -1,7 +1,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.float_utils import float_compare, float_round
 
 
 class StockPickingScrapLine(models.TransientModel):
@@ -11,9 +10,9 @@ class StockPickingScrapLine(models.TransientModel):
 
     product_id = fields.Many2one(comodel_name="product.product", readonly=True)
     lot_id = fields.Many2one(comodel_name="stock.lot", readonly=True)
-    package_id = fields.Many2one(comodel_name="stock.quant.package", readonly=True)
+    package_id = fields.Many2one(comodel_name="stock.package", readonly=True)
     owner_id = fields.Many2one(comodel_name="res.partner", readonly=True)
-    quantity = fields.Float(digits="Product Unit of Measure", required=True)
+    quantity = fields.Float(digits="Product Unit", required=True)
     uom_id = fields.Many2one(
         comodel_name="uom.uom", string="Unit of Measure", readonly=True
     )
@@ -40,7 +39,7 @@ class StockPickingScrap(models.TransientModel):
     )
     scrap_location_id = fields.Many2one(
         comodel_name="stock.location",
-        domain=[("scrap_location", "=", True)],
+        domain=[("usage", "=", "inventory")],
     )
 
     @api.model
@@ -55,12 +54,9 @@ class StockPickingScrap(models.TransientModel):
             if picking.state != "done":
                 raise UserError(self.env._("You may only scrap pickings in done state"))
             for move_line in picking.move_line_ids:
-                if move_line.move_id.scrapped:
+                if move_line.move_id.scrap_id:
                     continue
-                quantity = move_line.quantity
-                quantity = float_round(
-                    quantity, precision_rounding=move_line.product_uom_id.rounding
-                )
+                quantity = move_line.product_uom_id.round(move_line.quantity)
                 scrap_lines.append(
                     (
                         0,
@@ -79,10 +75,12 @@ class StockPickingScrap(models.TransientModel):
             if "line_ids" in fields:
                 res.update({"line_ids": scrap_lines})
             if "scrap_location_id" in fields:
-                scrap_location = self.env["stock.location"].search(
-                    [("scrap_location", "=", True)], limit=1
+                # Same default as a scrap created from the picking
+                res["scrap_location_id"] = (
+                    self.env["stock.scrap"]
+                    .new({"company_id": picking.company_id.id})
+                    .scrap_location_id.id
                 )
-                res["scrap_location_id"] = scrap_location.id
         return res
 
     def _prepare_stock_scrap(self, scrap_line):
@@ -106,10 +104,8 @@ class StockPickingScrap(models.TransientModel):
         new_scraps = StockScrap.browse()
         for line in self.line_ids.filtered("quantity"):
             if (
-                float_compare(
-                    line.quantity,
-                    line.move_line_id.quantity,
-                    precision_rounding=line.product_id.uom_id.rounding,
+                line.move_line_id.product_uom_id.compare(
+                    line.quantity, line.move_line_id.quantity
                 )
                 > 0
             ):
@@ -117,6 +113,5 @@ class StockPickingScrap(models.TransientModel):
                     self.env._("You can't scrap more quantity that done it")
                 )
             new_scraps += StockScrap.create(self._prepare_stock_scrap(line))
-        # import wdb; wdb.set_trace()
         new_scraps.do_scrap()
         return new_scraps

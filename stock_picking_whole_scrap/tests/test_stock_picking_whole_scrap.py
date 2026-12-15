@@ -18,8 +18,7 @@ class TestStockPickingScrapQuick(TransactionCase):
         cls.scrap_location_id = cls.env["stock.location"].create(
             {
                 "name": "Scrap location for test",
-                "scrap_location": True,
-                "location_id": cls.env.ref("stock.stock_location_locations_virtual").id,
+                "usage": "inventory",
             }
         )
         cls.partner = cls.env["res.partner"].create({"name": "Partner - test"})
@@ -43,7 +42,6 @@ class TestStockPickingScrapQuick(TransactionCase):
         )
         cls.move = cls.env["stock.move"].create(
             {
-                "name": "test",
                 "product_id": cls.product.id,
                 "picking_id": cls.picking.id,
                 "picking_type_id": cls.picking_type_out.id,
@@ -61,6 +59,23 @@ class TestStockPickingScrapQuick(TransactionCase):
             .with_context(active_id=self.picking.id)
             .create({"scrap_location_id": self.scrap_location_id.id})
         )
+
+    def test_default_scrap_location(self):
+        self.picking.action_assign()
+        self.picking.move_line_ids.quantity = 2.0
+        self.picking.button_validate()
+        wiz = (
+            self.env["wiz.stock.picking.scrap"]
+            .with_context(active_id=self.picking.id)
+            .create({})
+        )
+        default = (
+            self.env["stock.scrap"]
+            .new({"company_id": self.picking.company_id.id})
+            .scrap_location_id
+        )
+        self.assertTrue(default)
+        self.assertEqual(wiz.scrap_location_id, default)
 
     def test_scrap_load_view(self):
         self.picking.action_assign()
@@ -91,3 +106,7 @@ class TestStockPickingScrapQuick(TransactionCase):
         wiz = self._create_scrap_wizard()
         scraps = wiz.create_scrap()
         self.assertEqual(len(scraps), 1)
+        self.assertEqual(scraps.state, "done")
+        self.assertEqual(scraps.scrap_qty, 2.0)
+        self.assertEqual(scraps.location_id, self.customer_location)
+        self.assertEqual(scraps.scrap_location_id, self.scrap_location_id)
