@@ -6,79 +6,104 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_no_negative
 #. odoo-python
 #: code:addons/stock_no_negative/models/stock_quant.py:0
+#, fuzzy
 msgid " lot %(name)s"
-msgstr ""
+msgstr " lote %(name)s"
 
 #. module: stock_no_negative
 #: model:ir.model.fields,field_description:stock_no_negative.field_product_category__allow_negative_stock
 #: model:ir.model.fields,field_description:stock_no_negative.field_product_product__allow_negative_stock
 #: model:ir.model.fields,field_description:stock_no_negative.field_product_template__allow_negative_stock
 #: model:ir.model.fields,field_description:stock_no_negative.field_stock_location__allow_negative_stock
+#, fuzzy
 msgid "Allow Negative Stock"
-msgstr ""
+msgstr "Permitir existencias negativas"
 
 #. module: stock_no_negative
 #: model:ir.model.fields,help:stock_no_negative.field_product_category__allow_negative_stock
+#, fuzzy
 msgid ""
 "Allow negative stock levels for the stockable products attached to this "
 "category. The options doesn't apply to products attached to sub-categories "
 "of this category."
 msgstr ""
+"Permitir niveis de existencias negativas para os produtos almacenables "
+"vinculados a esta categoría. As opcións non se aplican aos produtos "
+"vinculados a subcategorías desta categoría."
 
 #. module: stock_no_negative
 #: model:ir.model.fields,help:stock_no_negative.field_stock_location__allow_negative_stock
+#, fuzzy
 msgid ""
 "Allow negative stock levels for the stockable products attached to this "
 "location."
 msgstr ""
+"Permitir niveis de existencias negativas para os produtos almacenables "
+"situados nesta localización."
 
 #. module: stock_no_negative
 #: model:ir.model.fields,help:stock_no_negative.field_product_product__allow_negative_stock
 #: model:ir.model.fields,help:stock_no_negative.field_product_template__allow_negative_stock
+#, fuzzy
 msgid ""
 "If this option is not active on this product nor on its product category and"
 " that this product is a stockable product, then the validation of the "
 "related stock moves will be blocked if the stock level becomes negative with"
 " the stock move."
 msgstr ""
+"Se esta opción non está activa neste produto nin na súa categoría de produto "
+"e este produto é un produto almacenable, entón a validación dos movementos "
+"de existencias relacionados bloquearase se o nivel de existencias se volve "
+"negativo co movemento de existencias."
 
 #. module: stock_no_negative
 #: model:ir.model,name:stock_no_negative.model_stock_location
+#, fuzzy
 msgid "Inventory Locations"
-msgstr ""
+msgstr "Localizacións de inventario"
 
 #. module: stock_no_negative
 #: model:ir.model,name:stock_no_negative.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: stock_no_negative
 #: model:ir.model,name:stock_no_negative.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: stock_no_negative
 #: model:ir.model,name:stock_no_negative.model_stock_quant
+#, fuzzy
 msgid "Quants"
-msgstr ""
+msgstr "Cantos"
 
 #. module: stock_no_negative
 #. odoo-python
 #: code:addons/stock_no_negative/models/stock_quant.py:0
+#, fuzzy
 msgid ""
 "You cannot validate this stock operation because the stock level of the "
 "product '{name}'{name_lot} would become negative ({q_quantity}) on the stock"
 " location '{complete_name}' and negative stock is not allowed for this "
 "product and/or location."
 msgstr ""
+"Non pode validar esta operación de existencias porque o nivel de existencias "
+"do produto '{name}'{name_lot} sería negativo ({q_quantity}) na localización "
+"de existencias '{complete_name}' e as existencias negativas non están "
+"permitidas para este produto e/ou localización."
