@@ -6,115 +6,138 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_reception_discrepancy_distribution
 #: model_terms:ir.ui.view,arch_db:stock_reception_discrepancy_distribution.stock_reception_discrepancy_distribution_wiz
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_reception_discrepancy_distribution
 #: model_terms:ir.ui.view,arch_db:stock_reception_discrepancy_distribution.view_picking_form
+#, fuzzy
 msgid "Change qty on dest moves"
-msgstr ""
+msgstr "Cambiar cantidade nos movementos de destino"
 
 #. module: stock_reception_discrepancy_distribution
 #: model_terms:ir.ui.view,arch_db:stock_reception_discrepancy_distribution.stock_reception_discrepancy_distribution_wiz
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model,name:stock_reception_discrepancy_distribution.model_stock_reception_discrepancy_distribution_wiz
+#, fuzzy
 msgid "Destination moves to change quantities"
-msgstr ""
+msgstr "Movementos de destino aos que cambiar as cantidades"
 
 #. module: stock_reception_discrepancy_distribution
 #: model_terms:ir.ui.view,arch_db:stock_reception_discrepancy_distribution.stock_reception_discrepancy_distribution_wiz
+#, fuzzy
 msgid "Destination stock moves"
-msgstr ""
+msgstr "Movementos de destino"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__move_id
+#, fuzzy
 msgid "Move"
-msgstr ""
+msgstr "Asento"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__move_dest_ids
+#, fuzzy
 msgid "Move Dest"
-msgstr ""
+msgstr "Movemento de destino"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__move_dest_demand
+#, fuzzy
 msgid "Move Dest Demand"
-msgstr ""
+msgstr "Demanda do movemento de destino"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__over_quantity
+#, fuzzy
 msgid "Over Quantity"
-msgstr ""
+msgstr "Cantidade excedida"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__move_qty_done
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model,name:stock_reception_discrepancy_distribution.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_reception_discrepancy_distribution
 #: model_terms:ir.ui.view,arch_db:stock_reception_discrepancy_distribution.stock_reception_discrepancy_distribution_wiz
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: stock_reception_discrepancy_distribution
 #: model:ir.model.fields,field_description:stock_reception_discrepancy_distribution.field_stock_reception_discrepancy_distribution_wiz__product_uom
+#, fuzzy
 msgid "UoM"
-msgstr ""
+msgstr "UdM"
 
 #. module: stock_reception_discrepancy_distribution
 #: model_terms:ir.ui.view,arch_db:stock_reception_discrepancy_distribution.stock_reception_discrepancy_distribution_wiz
+#, fuzzy
 msgid "or"
-msgstr ""
+msgstr "ou"
