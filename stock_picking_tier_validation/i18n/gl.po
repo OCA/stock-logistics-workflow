@@ -6,120 +6,146 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_tier_validation
 #. odoo-python
 #: code:addons/stock_picking_tier_validation/models/stock_picking.py:0
+#, fuzzy
 msgid "A validation process is still open for at least one record."
-msgstr ""
+msgstr "Un proceso de validación está aínda aberto para polo menos un rexistro."
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__can_review
+#, fuzzy
 msgid "Can Review"
-msgstr ""
+msgstr "Pode escribir recensións"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__has_comment
+#, fuzzy
 msgid "Has Comment"
-msgstr ""
+msgstr "Ten comentario"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__hide_reviews
+#, fuzzy
 msgid "Hide Reviews"
-msgstr ""
+msgstr "Ocultar revisións"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,help:stock_picking_tier_validation.field_stock_picking__has_comment
+#, fuzzy
 msgid "If set, Allow the reviewer to leave a comment on the review."
 msgstr ""
+"Se se establece, permite ao revisor deixar un comentario sobre a revisión."
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__need_validation
+#, fuzzy
 msgid "Need Validation"
-msgstr ""
+msgstr "Necesita validación"
 
 #. module: stock_picking_tier_validation
 #: model_terms:ir.ui.view,arch_db:stock_picking_tier_validation.view_picking_internal_search
+#, fuzzy
 msgid "Needs my Review"
-msgstr ""
+msgstr "Necesita a miña revisión"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__next_review
+#, fuzzy
 msgid "Next Review"
-msgstr ""
+msgstr "Seguinte revisión"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__rejected
+#, fuzzy
 msgid "Rejected"
-msgstr ""
+msgstr "Rexeitado"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__rejected_message
+#, fuzzy
 msgid "Rejected Message"
-msgstr ""
+msgstr "Mensaxe rexeitada"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__reviewer_ids
+#, fuzzy
 msgid "Reviewers"
-msgstr ""
+msgstr "Revisores"
 
 #. module: stock_picking_tier_validation
 #. odoo-python
 #: code:addons/stock_picking_tier_validation/models/stock_picking.py:0
+#, fuzzy
 msgid ""
 "This action needs to be validated for at least one record. \n"
 "Please request a validation."
 msgstr ""
+"Esta acción necesita ser validada para polo menos un rexistro.\n"
+"Solicite unha validación."
 
 #. module: stock_picking_tier_validation
 #: model:ir.model,name:stock_picking_tier_validation.model_tier_definition
+#, fuzzy
 msgid "Tier Definition"
-msgstr ""
+msgstr "Definición do nivel"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__to_validate_message
+#, fuzzy
 msgid "To Validate Message"
-msgstr ""
+msgstr "Para validar a mensaxe"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model,name:stock_picking_tier_validation.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_tier_validation
 #: model_terms:ir.ui.view,arch_db:stock_picking_tier_validation.view_picking_internal_search
+#, fuzzy
 msgid "Transfers to review"
-msgstr ""
+msgstr "Traslados para revisar"
 
 #. module: stock_picking_tier_validation
 #: model_terms:ir.ui.view,arch_db:stock_picking_tier_validation.view_picking_internal_search
+#, fuzzy
 msgid "Transfers validated and ready to be done"
-msgstr ""
+msgstr "Traslados validados e listos para realizar"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__validated
 #: model_terms:ir.ui.view,arch_db:stock_picking_tier_validation.view_picking_internal_search
+#, fuzzy
 msgid "Validated"
-msgstr ""
+msgstr "Validada"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__validated_message
+#, fuzzy
 msgid "Validated Message"
-msgstr ""
+msgstr "Mensaxe validada"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__validation_status
+#, fuzzy
 msgid "Validation Status"
-msgstr ""
+msgstr "Estado da validación"
 
 #. module: stock_picking_tier_validation
 #: model:ir.model.fields,field_description:stock_picking_tier_validation.field_stock_picking__review_ids
+#, fuzzy
 msgid "Validations"
-msgstr ""
+msgstr "Validacións"
