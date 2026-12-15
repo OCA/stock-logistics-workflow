@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ============================
 Stock batch picking extended
 ============================
@@ -17,7 +13,7 @@ Stock batch picking extended
 .. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fstock--logistics--workflow-lightgray.png?logo=github
@@ -102,7 +98,9 @@ Adds to the form view of batch picking:
 
 Note: If a batch is cancelled, it cancels all batch picks and sets the
 batch statuses to cancel as well only if the user has set the OCA batch
-validation approach in the inventory settings.
+validation approach in the inventory settings. Cancelling a wave
+transfer never cancels its transfers: they are removed from the wave and
+stay pending, so they can be added to another wave.
 
 **In "Done" status:**
 
