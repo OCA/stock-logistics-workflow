@@ -6,195 +6,244 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_checkout_sync
 #. odoo-python
 #: code:addons/stock_checkout_sync/wizards/stock_move_checkout_sync.py:0
+#, fuzzy
 msgid "<li>%(picking_name)s: %(nb_moves)s move(s)</li>"
-msgstr ""
+msgstr "<li>%(picking_name)s: %(nb_moves)s movemento(s)</li>"
 
 #. module: stock_checkout_sync
 #. odoo-python
 #: code:addons/stock_checkout_sync/wizards/stock_move_checkout_sync.py:0
+#, fuzzy
 msgid "<li><strong>%(picking_name)s: %(nb_moves)s move(s)</strong></li>"
-msgstr ""
+msgstr "<li><strong>%(picking_name)s: %(nb_moves)s movemento(s)</strong></li>"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_picking__can_sync_to_checkout
+#, fuzzy
 msgid "Can Sync To Checkout"
-msgstr ""
+msgstr "Pode sincronizarse coa finalización da compra"
 
 #. module: stock_checkout_sync
 #. odoo-python
 #: code:addons/stock_checkout_sync/wizards/stock_move_checkout_sync.py:0
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_picking_form
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid "Checkout Sync"
-msgstr ""
+msgstr "Sincronización da finalización da compra"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_picking_type__checkout_sync
+#, fuzzy
 msgid "Checkout Synchronization"
-msgstr ""
+msgstr "Sincronización da finalización da compra"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_checkout_sync
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid "Date Expected"
-msgstr ""
+msgstr "Data prevista"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__dest_picking_id
+#, fuzzy
 msgid "Dest Picking"
-msgstr ""
+msgstr "Albará de destino"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,help:stock_checkout_sync.field_stock_move_checkout_sync__location_id
+#, fuzzy
 msgid "Destination location where all the moves will be sent."
-msgstr ""
+msgstr "Localización de destino á que se enviarán todos os movementos."
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,help:stock_checkout_sync.field_stock_move_checkout_sync__dest_picking_id
+#, fuzzy
 msgid "Destination operation for these moves."
-msgstr ""
+msgstr "Operación de destino para estes movementos."
 
 #. module: stock_checkout_sync
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid "Discard"
-msgstr ""
+msgstr "Descartar"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__done_dest_picking_ids
+#, fuzzy
 msgid "Done Dest Picking"
-msgstr ""
+msgstr "Albará de destino feito"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__location_id
+#, fuzzy
 msgid "Location"
-msgstr ""
+msgstr "Localización"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__move_ids
+#, fuzzy
 msgid "Move"
-msgstr ""
+msgstr "Asento"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__picking_ids
+#, fuzzy
 msgid "Picking"
-msgstr ""
+msgstr "Albará"
 
 #. module: stock_checkout_sync
 #: model:ir.model,name:stock_checkout_sync.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__remaining_help
+#, fuzzy
 msgid "Remaining Help"
-msgstr ""
+msgstr "Axuda restante"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__show_skip_button
+#, fuzzy
 msgid "Show Skip Button"
-msgstr ""
+msgstr "Mostrar o botón Omitir"
 
 #. module: stock_checkout_sync
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid "Skip"
-msgstr ""
+msgstr "Saltar"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,field_description:stock_checkout_sync.field_stock_move_checkout_sync__picking_type_location_id
+#, fuzzy
 msgid "Source Location"
-msgstr ""
+msgstr "Localización de orixe"
 
 #. module: stock_checkout_sync
 #: model:ir.model,name:stock_checkout_sync.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_checkout_sync
 #: model:ir.model,name:stock_checkout_sync.model_stock_move_checkout_sync
+#, fuzzy
 msgid "Stock Move Checkout Sync"
-msgstr ""
+msgstr "Sincronización da saída do movemento de existencias"
 
 #. module: stock_checkout_sync
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid "Sync Destination"
-msgstr ""
+msgstr "Sincronizar o destino"
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,help:stock_checkout_sync.field_stock_picking__can_sync_to_checkout
+#, fuzzy
 msgid ""
 "Technical field. Indicates if the button to synchronize the destination "
 "towards a checkout location is visible."
 msgstr ""
+"Campo técnico. Indica se está visible o botón para sincronizar o destino "
+"cara a unha localización de saída."
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,help:stock_checkout_sync.field_stock_move_checkout_sync__picking_type_location_id
+#, fuzzy
 msgid ""
 "This is the default source location when this operation is manually created."
 " However, it is possible to change it afterwards or that the routes use "
 "another one by default."
 msgstr ""
+"Esta é a localización de orixe predeterminada cando esta operación se crea "
+"manualmente. Porén, é posible cambiala despois ou que as rutas utilicen "
+"outra de forma predeterminada."
 
 #. module: stock_checkout_sync
 #: model:ir.model,name:stock_checkout_sync.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_checkout_sync
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: stock_checkout_sync
 #: model_terms:ir.ui.view,arch_db:stock_checkout_sync.view_stock_move_checkout_sync
+#, fuzzy
 msgid ""
 "Use this assistant to select a checkout location for all the moves going to the same operation (including in other transfers).\n"
 "                    The destination location of the moves below will be updated with the selected location."
 msgstr ""
+"Use este asistente para seleccionar unha localización de saída para todos os "
+"movementos que van á mesma operación (incluídos noutros traslados).\n"
+"                    A localización de destino dos movementos de abaixo "
+"actualizarase coa localización seleccionada."
 
 #. module: stock_checkout_sync
 #: model:ir.model.fields,help:stock_checkout_sync.field_stock_picking_type__checkout_sync
+#, fuzzy
 msgid ""
 "When checked, a button on transfers allow users to select a single location "
 "for all moves reaching this operation type. On selection, all the move lines"
 " are updated with the same destination."
 msgstr ""
+"Se está marcado, un botón nos traslados permite aos usuarios seleccionar "
+"unha única localización para todos os movementos que chegan a este tipo de "
+"operación. Ao seleccionar, todas as liñas de movemento actualízanse co mesmo "
+"destino."
