@@ -6,216 +6,260 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid "<span invisible=\"nothing_todo\">or</span>"
-msgstr ""
+msgstr "<span invisible=\"nothing_todo\">ou</span>"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.report_delivery_document
+#, fuzzy
 msgid "All ordered items have been delivered."
-msgstr ""
+msgstr "Todos os artigos pedidos foron entregados."
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier.field_stock_picking_type__group_pickings_one
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier.field_stock_warehouse__group_shippings_one
+#, fuzzy
 msgid ""
 "Also group transfers with a shipping policy 'When all products are ready'. "
 "Transfers with different shipping policies are not grouped"
 msgstr ""
+"Tamén agrupa traslados coa política de envío 'Cando todos os produtos están "
+"listos'. Os traslados con políticas de envío diferentes non se agrupan"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_type__group_pickings_one
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_warehouse__group_shippings_one
+#, fuzzy
 msgid "Also group when policy is 'one'"
-msgstr ""
+msgstr "Tamén agrupa cando a política é 'un'"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #. odoo-python
 #: code:addons/stock_picking_group_by_partner_by_carrier/models/stock_picking.py:0
+#, fuzzy
 msgid "Backorder moves cannot be assigned to the same picking"
-msgstr ""
+msgstr "Os movementos de entrega pendente non se poden asignar ao mesmo albará"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking__canceled_by_merge
+#, fuzzy
 msgid "Canceled By Merge"
-msgstr ""
+msgstr "Cancelado por fusión"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_report_stock_report_deliveryslip
+#, fuzzy
 msgid "Delivery Slip Report"
-msgstr ""
+msgstr "Informe de albará de entrega"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__details
+#, fuzzy
 msgid "Details"
-msgstr ""
+msgstr "Detalles"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__discarded_picking_ids
+#, fuzzy
 msgid "Discarded Pickings"
-msgstr ""
+msgstr "Albarás descartados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_res_partner__disable_picking_grouping
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_res_users__disable_picking_grouping
+#, fuzzy
 msgid "Do not group deliveries"
-msgstr ""
+msgstr "Non agrupar as entregas"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.stock_picking_merge_wiz_info
+#, fuzzy
 msgid "For customer:"
-msgstr ""
+msgstr "Para o cliente:"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.stock_picking_merge_wiz_info
+#, fuzzy
 msgid "Forecasted grouping"
-msgstr ""
+msgstr "Agrupación prevista"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_type__group_pickings
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_warehouse__group_shippings
+#, fuzzy
 msgid "Group pickings"
-msgstr ""
+msgstr "Agrupar albarás"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier.field_stock_picking_type__group_pickings
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier.field_stock_warehouse__group_shippings
+#, fuzzy
 msgid "Group transfers for the same partner and carrier. "
-msgstr ""
+msgstr "Agrupar traslados para o mesmo socio e transportista. "
 
 #. module: stock_picking_group_by_partner_by_carrier
 #. odoo-python
 #: code:addons/stock_picking_group_by_partner_by_carrier/wizards/stock_picking_merge_wiz.py:0
+#, fuzzy
 msgid "Grouped pickings"
-msgstr ""
+msgstr "Albarás agrupados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_procurement_group__is_merged
+#, fuzzy
 msgid "Is Merged"
-msgstr ""
+msgstr "Está fusionado"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid "Mass Action for the selected stock picking"
-msgstr ""
+msgstr "Acción en masa para o albará seleccionado"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.actions.act_window,name:stock_picking_group_by_partner_by_carrier.act_window_merge_transfers
+#, fuzzy
 msgid "Merge transfers"
-msgstr ""
+msgstr "Fusionar traslados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #. odoo-python
 #: code:addons/stock_picking_group_by_partner_by_carrier/models/stock_picking.py:0
+#, fuzzy
 msgid "Merged procurement"
-msgstr ""
+msgstr "Adquisición fusionada"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #. odoo-python
 #: code:addons/stock_picking_group_by_partner_by_carrier/models/stock_picking.py:0
+#, fuzzy
 msgid "Merged procurement for partners: %(partners_name)s"
-msgstr ""
+msgstr "Adquisicións fusionadas para socios: %(partners_name)s"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #. odoo-python
 #: code:addons/stock_picking_group_by_partner_by_carrier/wizards/stock_picking_merge_wiz.py:0
+#, fuzzy
 msgid "No picking can be merged!"
-msgstr ""
+msgstr "Non se pode fusionar ningunha selección!"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__nothing_todo
+#, fuzzy
 msgid "Nothing Todo"
-msgstr ""
+msgstr "Nada que facer"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_move__original_group_id
+#, fuzzy
 msgid "Original Procurement Group"
-msgstr ""
+msgstr "Grupo de adquisicións orixinal"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_procurement_group__picking_ids
+#, fuzzy
 msgid "Picking"
-msgstr ""
+msgstr "Albará"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid ""
 "Pickings should match these parameters: picking type is groupable, state not"
 " cancelled or done, not printed."
 msgstr ""
+"Os albarás deben cumprir estes parámetros: o tipo de albará é agrupable, o "
+"estado non está cancelado nin feito, non está impreso."
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_procurement_group
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking__group_id
+#, fuzzy
 msgid "Procurement Group"
-msgstr ""
+msgstr "Grupo de abastecemento"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_rule__propagate_original_group
+#, fuzzy
 msgid "Propagate Original Group"
-msgstr ""
+msgstr "Propagar o grupo orixinal"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier.field_stock_rule__propagate_original_group
+#, fuzzy
 msgid ""
 "Propagate the original group on the created moves. This allows to prevent "
 "merging pulled moves. This allows to cancel a SO without canceling pulled "
@@ -223,107 +267,134 @@ msgid ""
 " option if you don't propagate the merged procurement group to the pulled "
 "moves."
 msgstr ""
+"Propaga o grupo orixinal nos movementos creados. Isto permite evitar a "
+"fusión dos movementos xerados. Permite cancelar un pedido de venda sen "
+"cancelar os movementos xerados doutros pedidos de venda (xa que garantimos "
+"que non se fusionan). Probablemente necesite esta opción se non propaga o "
+"grupo de adquisición fusionado aos movementos xerados."
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.report_delivery_document
+#, fuzzy
 msgid "Remaining to deliver:"
-msgstr ""
+msgstr "Pendente de entrega:"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_procurement_group__sale_ids
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking__sale_ids
+#, fuzzy
 msgid "Sale"
-msgstr ""
+msgstr "Venda"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__selected_picking_ids
+#, fuzzy
 msgid "Selected Pickings"
-msgstr ""
+msgstr "Albarás seleccionados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__show_discarded_detail
+#, fuzzy
 msgid "Show Discarded Detail"
-msgstr ""
+msgstr "Mostrar detalle dos descartados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_type__show_group_pickings
+#, fuzzy
 msgid "Show Group Pickings"
-msgstr ""
+msgstr "Mostrar albarás agrupados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid "Some pickings you've selected are discarded"
-msgstr ""
+msgstr "Algúns dos albarás que seleccionou descártanse"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.stock_picking_merge_wiz_info
+#, fuzzy
 msgid "Sorry, nothing to be done here."
-msgstr ""
+msgstr "Síntoo, aquí non hai nada que facer."
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_stock_picking_merge
+#, fuzzy
 msgid "Stock Picking Merge"
-msgstr ""
+msgstr "Fusión de albarás"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,help:stock_picking_group_by_partner_by_carrier.field_stock_picking__canceled_by_merge
+#, fuzzy
 msgid ""
 "Technical field. Indicates the transfer is canceled because it was left "
 "empty after a manual merge."
 msgstr ""
+"Campo técnico. Indica que o traslado se cancela porque quedou baleiro tras "
+"unha fusión manual."
 
 #. module: stock_picking_group_by_partner_by_carrier
 #. odoo-python
 #: code:addons/stock_picking_group_by_partner_by_carrier/models/stock_picking.py:0
+#, fuzzy
 msgid "The backorder %s has been created."
-msgstr ""
+msgstr "Creouse a entrega pendente %s."
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_sale_order__picking_ids
+#, fuzzy
 msgid "Transfers"
-msgstr ""
+msgstr "Traslados"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model.fields,field_description:stock_picking_group_by_partner_by_carrier.field_stock_picking_merge__valid_picking_ids
+#, fuzzy
 msgid "Valid Pickings"
-msgstr ""
+msgstr "Albarás válidos"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.view_stock_picking_groupby_form
+#, fuzzy
 msgid "Valid pickings"
-msgstr ""
+msgstr "Albarás válidos"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model:ir.model,name:stock_picking_group_by_partner_by_carrier.model_stock_warehouse
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: stock_picking_group_by_partner_by_carrier
 #: model_terms:ir.ui.view,arch_db:stock_picking_group_by_partner_by_carrier.stock_picking_merge_wiz_info
+#, fuzzy
 msgid "With carrier:"
-msgstr ""
+msgstr "Con transportista:"
