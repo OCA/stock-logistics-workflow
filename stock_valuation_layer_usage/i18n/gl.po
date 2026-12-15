@@ -6,185 +6,224 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__dest_stock_valuation_layer_id
+#, fuzzy
 msgid "Destination Stock Valuation Layer"
-msgstr ""
+msgstr "Capa de valoración de existencias de destino"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_valuation_layer_usage
 #: model_terms:ir.ui.view,arch_db:stock_valuation_layer_usage.stock_valuation_layer_form
+#, fuzzy
 msgid "Incoming Usage"
-msgstr ""
+msgstr "Uso entrante"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer__incoming_usage_quantity
+#, fuzzy
 msgid "Incoming Usage quantity"
-msgstr ""
+msgstr "Cantidade de uso entrante"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer__incoming_usage_value
+#, fuzzy
 msgid "Incoming Usage value"
-msgstr ""
+msgstr "Valor de uso entrante"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer__incoming_usage_ids
+#, fuzzy
 msgid "Incoming Valuation Usage"
-msgstr ""
+msgstr "Uso da valoración entrante"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: stock_valuation_layer_usage
 #: model_terms:ir.ui.view,arch_db:stock_valuation_layer_usage.stock_valuation_layer_usage_list
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model,name:stock_valuation_layer_usage.model_stock_move
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__stock_move_id
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model,name:stock_valuation_layer_usage.model_stock_valuation_layer
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__stock_valuation_layer_id
+#, fuzzy
 msgid "Stock Valuation Layer"
-msgstr ""
+msgstr "Capa de valoración de existencias"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model,name:stock_valuation_layer_usage.model_stock_valuation_layer_usage
+#, fuzzy
 msgid "Stock Valuation Layer Usage"
-msgstr ""
+msgstr "Uso da capa de valoración de existencias"
 
 #. module: stock_valuation_layer_usage
 #: model_terms:ir.ui.view,arch_db:stock_valuation_layer_usage.stock_valuation_layer_usage_pivot
+#, fuzzy
 msgid "Stock Valuation Layer Usage Analysis"
-msgstr ""
+msgstr "Análise do uso das capas de valoración de existencias"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.actions.act_window,name:stock_valuation_layer_usage.stock_valuation_layer_usage_action
 #: model:ir.ui.menu,name:stock_valuation_layer_usage.stock_valuation_layer_usage_menu
+#, fuzzy
 msgid "Stock Valuation Layer Usages"
-msgstr ""
+msgstr "Usos das capas de valoración de existencias"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,help:stock_valuation_layer_usage.field_stock_valuation_layer_usage__stock_move_id
+#, fuzzy
 msgid "Stock move that took the quantities and value from the layer"
-msgstr ""
+msgstr "Movemento de existencias que tomou as cantidades e o valor da capa"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__quantity
+#, fuzzy
 msgid "Taken Quantity"
-msgstr ""
+msgstr "Cantidade tomada"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer_usage__value
+#, fuzzy
 msgid "Taken Value"
-msgstr ""
+msgstr "Valor tomado"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,help:stock_valuation_layer_usage.field_stock_valuation_layer__incoming_usage_ids
 #: model:ir.model.fields,help:stock_valuation_layer_usage.field_stock_valuation_layer__usage_ids
+#, fuzzy
 msgid ""
 "Trace on what stock moves has the stock valuation been used in, including "
 "the quantities taken."
 msgstr ""
+"Rastrexee en que movementos de existencias se utilizou a valoración de "
+"existencias, incluídas as cantidades tomadas."
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,help:stock_valuation_layer_usage.field_stock_move__layer_usage_ids
+#, fuzzy
 msgid ""
 "Trace what valuation layers have been used by this move, including the "
 "quantities taken."
 msgstr ""
+"Rastrexee que capas de valoración se utilizaron neste traslado, incluídas as "
+"cantidades tomadas."
 
 #. module: stock_valuation_layer_usage
 #: model_terms:ir.ui.view,arch_db:stock_valuation_layer_usage.stock_valuation_layer_form
+#, fuzzy
 msgid "Usage"
-msgstr ""
+msgstr "Uso"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer__usage_quantity
+#, fuzzy
 msgid "Usage Quantity"
-msgstr ""
+msgstr "Cantidade de uso"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer__usage_value
+#, fuzzy
 msgid "Usage Value"
-msgstr ""
+msgstr "Valor de uso"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_move__layer_usage_ids
+#, fuzzy
 msgid "Valuation Layer Usage"
-msgstr ""
+msgstr "Uso da capa de valoración"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,help:stock_valuation_layer_usage.field_stock_valuation_layer_usage__dest_stock_valuation_layer_id
 #: model:ir.model.fields,help:stock_valuation_layer_usage.field_stock_valuation_layer_usage__stock_valuation_layer_id
+#, fuzzy
 msgid "Valuation Layer that was used"
-msgstr ""
+msgstr "Capa de valoración que se utilizou"
 
 #. module: stock_valuation_layer_usage
 #: model_terms:ir.ui.view,arch_db:stock_valuation_layer_usage.view_move_form_inherit
+#, fuzzy
 msgid "Valuation Layers"
-msgstr ""
+msgstr "Capas de valoración"
 
 #. module: stock_valuation_layer_usage
 #: model:ir.model.fields,field_description:stock_valuation_layer_usage.field_stock_valuation_layer__usage_ids
+#, fuzzy
 msgid "Valuation Usage"
-msgstr ""
+msgstr "Uso da valoración"
 
 #. module: stock_valuation_layer_usage
 #: model_terms:ir.ui.view,arch_db:stock_valuation_layer_usage.stock_valuation_layer_usage_list
+#, fuzzy
 msgid "Value"
-msgstr ""
+msgstr "Valor"
 
 #. module: stock_valuation_layer_usage
 #. odoo-python
 #: code:addons/stock_valuation_layer_usage/models/stock_valuation_layer_usage.py:0
+#, fuzzy
 msgid "You can't user same layer as origin and destination"
-msgstr ""
+msgstr "Non se pode usar a mesma capa como orixe e destino"
