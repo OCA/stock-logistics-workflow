@@ -6,43 +6,53 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_move_line_expiration_date_required
 #: model:ir.model.fields,field_description:stock_move_line_expiration_date_required.field_stock_move__all_expiry_dates_set
+#, fuzzy
 msgid "All Expiry Dates Set"
-msgstr ""
+msgstr "Todas as datas de caducidade establecidas"
 
 #. module: stock_move_line_expiration_date_required
 #: model:ir.model,name:stock_move_line_expiration_date_required.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: stock_move_line_expiration_date_required
 #: model:ir.model,name:stock_move_line_expiration_date_required.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_move_line_expiration_date_required
 #. odoo-python
 #: code:addons/stock_move_line_expiration_date_required/models/stock_picking.py:0
+#, fuzzy
 msgid "The following move lines have no expiration date: %s"
-msgstr ""
+msgstr "As seguintes liñas de movemento non teñen data de caducidade: %s"
 
 #. module: stock_move_line_expiration_date_required
 #: model:ir.model,name:stock_move_line_expiration_date_required.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_move_line_expiration_date_required
 #: model_terms:ir.ui.view,arch_db:stock_move_line_expiration_date_required.view_stock_move_operations
+#, fuzzy
 msgid ""
 "You won't be able to confirm the parent picking until all Expiry dates are "
 "set"
 msgstr ""
+"Non poderá confirmar o albará pai ata que estean establecidas todas as datas "
+"de caducidade"
