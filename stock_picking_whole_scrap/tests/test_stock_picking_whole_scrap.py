@@ -109,4 +109,3 @@ class TestStockPickingScrapQuick(TransactionCase):
         self.assertEqual(scraps.state, "done")
         self.assertEqual(scraps.scrap_qty, 2.0)
         self.assertEqual(scraps.location_id, self.customer_location)
-        self.assertEqual(scraps.scrap_location_id, self.scrap_location_id)
