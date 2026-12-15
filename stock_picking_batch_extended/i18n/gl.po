@@ -6,389 +6,471 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__picking_count
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "# Pickings"
-msgstr ""
+msgstr "Nº Albarás"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "<strong>Date:</strong>"
-msgstr ""
+msgstr "<strong>Data:</strong>"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "<strong>Printed by:</strong>"
-msgstr ""
+msgstr "<strong>Impreso por:</strong>"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "<strong>Total:</strong>"
-msgstr ""
+msgstr "<strong>Total:</strong>"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.res_config_settings_view_form
+#, fuzzy
 msgid ">Apply OCA batch validation"
-msgstr ""
+msgstr ">Aplicar a validación de lotes de OCA"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_to_batch__batch_max_pickings
+#, fuzzy
 msgid ""
 "A transfer will not be added to batches that will exceed this number of transfers.\n"
 "Leave this value as '0' if no transfer limit."
 msgstr ""
+"Non se engadirá un traslado aos lotes que superen este número de traslados.\n"
+"Deixe este valor como '0' se non hai límite de traslados."
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__active_picking_ids
+#, fuzzy
 msgid "Active Pickings"
-msgstr ""
+msgstr "Albarás activos"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.res_config_settings_view_form
+#, fuzzy
 msgid "Adds extra fields and functionalities to the batch picking form"
 msgstr ""
+"Engade campos e funcionalidades adicionais ao formulario de lotes de albarás"
 
 #. module: stock_picking_batch_extended
 #. odoo-python
 #: code:addons/stock_picking_batch_extended/wizard/stock_picking_to_batch.py:0
+#, fuzzy
 msgid ""
 "All selected pickings are already in a batch picking or are in a wrong "
 "state."
 msgstr ""
+"Todos os albarás seleccionados xa están nun lote de albarás ou nun estado "
+"incorrecto."
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "All undone pickings from this batch will be removed, are you sure?"
-msgstr ""
+msgstr "Todos os albarás sen realizar deste lote serán eliminados, está seguro?"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_stock_picking_batch_creator_group_field
+#, fuzzy
 msgid "Batch Picking Creator Group Field"
-msgstr ""
+msgstr "Campo de agrupación do creador de lotes de albarás"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_stock_picking_batch
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_move__batch_id
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__name
+#, fuzzy
 msgid "Batch Transfer"
-msgstr ""
+msgstr "Traslado por lote"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_stock_picking_to_batch
+#, fuzzy
 msgid "Batch Transfer Lines"
-msgstr ""
+msgstr "Liñas de traslado por lote"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_move__batch_id
+#, fuzzy
 msgid "Batch associated to this transfer"
-msgstr ""
+msgstr "Lote asociado a este traslado"
 
 #. module: stock_picking_batch_extended
 #: model:ir.actions.report,name:stock_picking_batch_extended.action_report_batch_picking
+#, fuzzy
 msgid "Batch picking"
-msgstr ""
+msgstr "Lote de albarás"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "Carrier"
-msgstr ""
+msgstr "Transportista"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_to_batch__batch_by_group
+#, fuzzy
 msgid "Create batch pickings grouped by fields"
-msgstr ""
+msgstr "Crear lotes de albarás agrupados por campos"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_to_batch_form
+#, fuzzy
 msgid "Create multiple batch picking grouped by..."
-msgstr ""
+msgstr "Crear varios lotes de albarás agrupados por ..."
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_warehouse__default_user_id
+#, fuzzy
 msgid "Default Picker"
-msgstr ""
+msgstr "Recolledor predeterminado"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "Detailed op."
-msgstr ""
+msgstr "Operación detallada"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__field_id
+#, fuzzy
 msgid "Field to group"
-msgstr ""
+msgstr "Campo para agrupar"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_to_batch__notes
+#, fuzzy
 msgid "Free form remarks"
-msgstr ""
+msgstr "Comentarios"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_to_batch__group_field_ids
+#, fuzzy
 msgid "Group by field"
-msgstr ""
+msgstr "Agrupar por campo"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__sequence
+#, fuzzy
 msgid "Group by picking field"
-msgstr ""
+msgstr "Agrupar por campo do albará"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_to_batch__group_field_ids
+#, fuzzy
 msgid ""
 "If set any, multiple batch picking will be created, one per group field"
 msgstr ""
+"Se establece calquera, crearanse varios lotes de albarás, un por campo de "
+"agrupación"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_to_batch_form
+#, fuzzy
 msgid "Keep empty for automatic sequence"
-msgstr ""
+msgstr "Deixe baleiro para a secuencia automática"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_batch__active_picking_ids
+#, fuzzy
 msgid "List of active picking managed by this batch."
-msgstr ""
+msgstr "Lista dos albarás activos xestionados por este lote."
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_to_batch__batch_max_pickings
+#, fuzzy
 msgid "Maximum transfers"
-msgstr ""
+msgstr "Traslados máximos"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_filter
+#, fuzzy
 msgid "My batches"
-msgstr ""
+msgstr "Os meus lotes"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_to_batch__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_to_batch__name
+#, fuzzy
 msgid "Name of the batch picking"
-msgstr ""
+msgstr "Nome do lote de albarás"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__notes
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_to_batch__notes
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: stock_picking_batch_extended
 #. odoo-python
 #: code:addons/stock_picking_batch_extended/models/stock_batch_picking.py:0
+#, fuzzy
 msgid "Nothing to print."
-msgstr ""
+msgstr "Nada que imprimir."
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "Operations"
-msgstr ""
+msgstr "Operacións"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_to_batch_form
+#, fuzzy
 msgid "Options"
-msgstr ""
+msgstr "Opcións"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "Picked By"
-msgstr ""
+msgstr "Recollido por"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__picking_to_batch_id
+#, fuzzy
 msgid "Picking To Batch"
-msgstr ""
+msgstr "Selección por lotes"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "Pickings"
-msgstr ""
+msgstr "Albarás"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "Pickings Order"
-msgstr ""
+msgstr "Orde de albarás"
 
 #. module: stock_picking_batch_extended
 #: model:ir.actions.server,name:stock_picking_batch_extended.action_print_batch_delivery_slip
+#, fuzzy
 msgid "Print Delivery Slip"
-msgstr ""
+msgstr "Imprimir vale de entrega"
 
 #. module: stock_picking_batch_extended
 #: model:ir.actions.server,name:stock_picking_batch_extended.action_print_batch_picking_operations
+#, fuzzy
 msgid "Print Picking Operations"
-msgstr ""
+msgstr "Imprimir operacións de albará"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "Print Pickings"
-msgstr ""
+msgstr "Imprimir albarás"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "QTY"
-msgstr ""
+msgstr "Ctd."
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_form
+#, fuzzy
 msgid "Remove Undone"
-msgstr ""
+msgstr "Retirar os non feitos"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_report_stock_picking_batch_extended_report_batch_picking
+#, fuzzy
 msgid "Report for Batch Picking"
-msgstr ""
+msgstr "Informe para grupos de albarás"
 
 #. module: stock_picking_batch_extended
 #: model:ir.actions.server,name:stock_picking_batch_extended.action_stock_batch_picking_assign_all
+#, fuzzy
 msgid "Reserve All"
-msgstr ""
+msgstr "Reservar todos"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__user_id
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_to_batch__user_id
+#, fuzzy
 msgid "Responsible"
-msgstr ""
+msgstr "Responsable"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_filter
+#, fuzzy
 msgid "Scheduled Date"
-msgstr ""
+msgstr "Data programada"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch_creator_group_field__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.product_normal_form_view
+#, fuzzy
 msgid "This note will show up on the batch picking printout."
-msgstr ""
+msgstr "Esta nota aparecerá na impresión de selección de lotes."
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.stock_picking_batch_filter
+#, fuzzy
 msgid "Unassigned"
-msgstr ""
+msgstr "Non asignado"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_res_config_settings__use_oca_batch_validation
+#, fuzzy
 msgid "Use OCA approach to validate Picking Batch"
-msgstr ""
+msgstr "Usar o enfoque OCA para validar o grupo de albarás"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_res_company__use_oca_batch_validation
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_stock_picking_batch__use_oca_batch_validation
+#, fuzzy
 msgid "Use Oca Batch Validation"
-msgstr ""
+msgstr "Usar validación OCA"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.report_batch_picking
+#, fuzzy
 msgid "Visa:_________________"
-msgstr ""
+msgstr "Visa: _________________"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model,name:stock_picking_batch_extended.model_stock_warehouse
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,field_description:stock_picking_batch_extended.field_product_product__description_warehouse
+#, fuzzy
 msgid "Warehouse Description"
-msgstr ""
+msgstr "Descrición do almacén"
 
 #. module: stock_picking_batch_extended
 #: model_terms:ir.ui.view,arch_db:stock_picking_batch_extended.view_picking_internal_search
+#, fuzzy
 msgid "Without batch"
-msgstr ""
+msgstr "Sen lote"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_batch__date
+#, fuzzy
 msgid "date on which the batch picking is to be processed"
-msgstr ""
+msgstr "data na que se procesará o grupo de albarás"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_picking_batch__notes
+#, fuzzy
 msgid "free form remarks"
-msgstr ""
+msgstr "observacións de texto libre"
 
 #. module: stock_picking_batch_extended
 #: model:ir.model.fields,help:stock_picking_batch_extended.field_stock_warehouse__default_user_id
+#, fuzzy
 msgid "the user to which the batch pickings are assigned by default"
-msgstr ""
+msgstr "o usuario ao que se lle asigna o grupo de albarás por defecto"
