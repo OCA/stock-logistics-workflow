@@ -1,0 +1,53 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_location_unpack_at_reception
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 08:44+0000\n"
+"PO-Revision-Date: 2026-10-27 08:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: stock_location_unpack_at_reception
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__display_name
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: stock_location_unpack_at_reception
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__id
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: stock_location_unpack_at_reception
+#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_location
+msgid "Inventory Locations"
+msgstr "Emplacements de l'inventaire"
+
+#. module: stock_location_unpack_at_reception
+#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: stock_location_unpack_at_reception
+#: model:ir.model.fields,help:stock_location_unpack_at_reception.field_stock_location__unpack_at_reception
+msgid ""
+"Transfers from this location take the goods out of their packages, so that "
+"any quantity can be received. The packages stay in this location."
+msgstr ""
+"Les transferts depuis cet emplacement sortent les marchandises de leurs "
+"colis, afin que toute quantité puisse être réceptionnée. Les colis restent "
+"dans cet emplacement."
+
+#. module: stock_location_unpack_at_reception
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__unpack_at_reception
+msgid "Unpack At Reception"
+msgstr "Déballer à la réception"
