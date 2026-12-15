@@ -9,22 +9,16 @@ class StockPickingScrapLine(models.TransientModel):
     _description = "Wizard lines for picking whole scrap"
     _rec_name = "product_id"
 
-    product_id = fields.Many2one(
-        comodel_name="product.product", string="Product", readonly=True
-    )
-    lot_id = fields.Many2one(comodel_name="stock.lot", string="Lot", readonly=True)
-    package_id = fields.Many2one(
-        comodel_name="stock.quant.package", string="Package", readonly=True
-    )
-    owner_id = fields.Many2one(
-        comodel_name="res.partner", string="Owner", readonly=True
-    )
+    product_id = fields.Many2one(comodel_name="product.product", readonly=True)
+    lot_id = fields.Many2one(comodel_name="stock.lot", readonly=True)
+    package_id = fields.Many2one(comodel_name="stock.quant.package", readonly=True)
+    owner_id = fields.Many2one(comodel_name="res.partner", readonly=True)
     quantity = fields.Float(digits="Product Unit of Measure", required=True)
     uom_id = fields.Many2one(
         comodel_name="uom.uom", string="Unit of Measure", readonly=True
     )
-    wizard_id = fields.Many2one(comodel_name="wiz.stock.picking.scrap", string="Wizard")
-    move_line_id = fields.Many2one(comodel_name="stock.move.line", string="Move Line")
+    wizard_id = fields.Many2one(comodel_name="wiz.stock.picking.scrap")
+    move_line_id = fields.Many2one(comodel_name="stock.move.line")
     should_replenish = fields.Boolean(
         string="Replenish Quantities",
         help="Trigger replenishment for scrapped products",
@@ -46,7 +40,6 @@ class StockPickingScrap(models.TransientModel):
     )
     scrap_location_id = fields.Many2one(
         comodel_name="stock.location",
-        string="Scrap Location",
         domain=[("scrap_location", "=", True)],
     )
 
