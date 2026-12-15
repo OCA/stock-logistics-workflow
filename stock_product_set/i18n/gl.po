@@ -6,97 +6,118 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_product_set
 #: model:ir.actions.act_window,name:stock_product_set.act_open_wizard_product_set_add_from_picking
+#, fuzzy
 msgid "Add a set in a picking"
-msgstr ""
+msgstr "Engadir un conxunto nun albará"
 
 #. module: stock_product_set
 #: model_terms:ir.ui.view,arch_db:stock_product_set.product_set_add_from_picking_form_view
 #: model_terms:ir.ui.view,arch_db:stock_product_set.view_picking_form
+#, fuzzy
 msgid "Add set"
-msgstr ""
+msgstr "Engadir conxunto"
 
 #. module: stock_product_set
 #: model_terms:ir.ui.view,arch_db:stock_product_set.product_set_add_from_picking_form_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__partner_id
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__picking_id
+#, fuzzy
 msgid "Picking"
-msgstr ""
+msgstr "Albará"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__product_set_id
+#, fuzzy
 msgid "Product set"
-msgstr ""
+msgstr "Conxunto de produtos"
 
 #. module: stock_product_set
 #: model:ir.model,name:stock_product_set.model_product_set_line
+#, fuzzy
 msgid "Product set line"
-msgstr ""
+msgstr "Liña de conxunto de produtos"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__product_set_line_ids
+#, fuzzy
 msgid "Product set lines"
-msgstr ""
+msgstr "Liñas de conxunto de produtos"
 
 #. module: stock_product_set
 #: model:ir.model.fields,field_description:stock_product_set.field_stock_product_set_wizard__quantity
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: stock_product_set
 #. odoo-python
 #: code:addons/stock_product_set/wizard/stock_product_set_wizard.py:0
+#, fuzzy
 msgid "This set of products is restricted for this user."
-msgstr ""
+msgstr "Este conxunto de produtos está restrinxido para este usuario."
 
 #. module: stock_product_set
 #: model:ir.model,name:stock_product_set.model_stock_product_set_wizard
+#, fuzzy
 msgid "Wizard model to add product set into a picking form"
 msgstr ""
+"Modelo de asistente para engadir un conxunto de produtos nun formulario de "
+"albará"
