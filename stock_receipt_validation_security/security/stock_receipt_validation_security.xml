@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Quartile (https://www.quartile.co)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="group_validate_receipt_without_source" model="res.groups">
+        <field name="name">Validate Receipts Without Source Document</field>
+        <field name="user_ids" eval="[Command.link(ref('base.user_root'))]" />
+    </record>
+    <record id="stock.group_stock_manager" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[Command.link(ref('group_validate_receipt_without_source'))]"
+        />
+    </record>
+</odoo>
