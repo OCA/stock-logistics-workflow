@@ -1,3 +1,3 @@
-Go to Inventory > Configuration > Locations, open the location whose arriving
-packages must be unpacked (e.g. a transit location), and tick **Unpack at
-reception**.
+Go to Inventory > Configuration > Locations, open the location whose
+transfers must take the goods out of their packages (e.g. a transit
+location), and tick **Unpack at reception**.

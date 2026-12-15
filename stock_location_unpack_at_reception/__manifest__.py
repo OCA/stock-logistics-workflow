@@ -4,7 +4,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
 {
     "name": "Stock Location Unpack At Reception",
-    "summary": "Unpack the packages arriving in a location",
+    "summary": "Receive the goods of a location out of their packages",
     "version": "19.0.1.0.0",
     "category": "Inventory",
     "author": "Camptocamp, Odoo Community Association (OCA)",

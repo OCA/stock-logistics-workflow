@@ -17,15 +17,13 @@ msgstr ""
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__display_name
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move__display_name
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Anzeigename"
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__id
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move__id
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -35,31 +33,18 @@ msgid "Inventory Locations"
 msgstr "Lagerorte"
 
 #. module: stock_location_unpack_at_reception
-#. odoo-python
-#: code:addons/stock_location_unpack_at_reception/models/stock_move_line.py:0
-msgid "Packages %(packages)s unpacked on arrival in %(locations)s."
-msgstr "Pakete %(packages)s beim Eingang in %(locations)s ausgepackt."
+#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,help:stock_location_unpack_at_reception.field_stock_location__unpack_at_reception
 msgid ""
-"Packages arriving in this location are automatically unpacked after the "
-"transfer is validated: their content stays in this location, without a "
-"package."
+"Transfers from this location take the goods out of their packages, so that "
+"any quantity can be received. The packages stay in this location."
 msgstr ""
-"Pakete, die an diesem Lagerort ankommen, werden nach der Bestätigung des "
-"Transfers automatisch ausgepackt: Ihr Inhalt bleibt an diesem Lagerort, ohne "
-"Paket."
-
-#. module: stock_location_unpack_at_reception
-#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_move_line
-msgid "Product Moves (Stock Move Line)"
-msgstr "Produktbewegungen (Lagerbuchung)"
-
-#. module: stock_location_unpack_at_reception
-#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_move
-msgid "Stock Move"
-msgstr "Lagerbuchung"
+"Transfers von diesem Lagerort nehmen die Waren aus ihren Paketen, damit jede"
+" Menge empfangen werden kann. Die Pakete bleiben an diesem Lagerort."
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__unpack_at_reception

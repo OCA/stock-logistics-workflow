@@ -10,7 +10,7 @@ class StockLocation(models.Model):
     _inherit = "stock.location"
 
     unpack_at_reception = fields.Boolean(
-        help="Packages arriving in this location are automatically unpacked after "
-        "the transfer is validated: their content stays in this location, without "
-        "a package.",
+        help="Transfers from this location take the goods out of their "
+        "packages, so that any quantity can be received. The packages stay "
+        "in this location.",
     )

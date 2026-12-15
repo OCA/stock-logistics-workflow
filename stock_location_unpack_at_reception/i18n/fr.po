@@ -17,15 +17,13 @@ msgstr ""
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__display_name
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move__display_name
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__id
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move__id
-#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -35,31 +33,19 @@ msgid "Inventory Locations"
 msgstr "Emplacements de l'inventaire"
 
 #. module: stock_location_unpack_at_reception
-#. odoo-python
-#: code:addons/stock_location_unpack_at_reception/models/stock_move_line.py:0
-msgid "Packages %(packages)s unpacked on arrival in %(locations)s."
-msgstr "Colis %(packages)s déballés à l'arrivée dans %(locations)s."
+#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,help:stock_location_unpack_at_reception.field_stock_location__unpack_at_reception
 msgid ""
-"Packages arriving in this location are automatically unpacked after the "
-"transfer is validated: their content stays in this location, without a "
-"package."
+"Transfers from this location take the goods out of their packages, so that "
+"any quantity can be received. The packages stay in this location."
 msgstr ""
-"Les colis arrivant dans cet emplacement sont automatiquement déballés après "
-"la validation du transfert : leur contenu reste dans cet emplacement, sans "
-"colis."
-
-#. module: stock_location_unpack_at_reception
-#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_move_line
-msgid "Product Moves (Stock Move Line)"
-msgstr "Mouvements de produit (Ligne de mouvement de stock)"
-
-#. module: stock_location_unpack_at_reception
-#: model:ir.model,name:stock_location_unpack_at_reception.model_stock_move
-msgid "Stock Move"
-msgstr "Mouvement de stock"
+"Les transferts depuis cet emplacement sortent les marchandises de leurs "
+"colis, afin que toute quantité puisse être réceptionnée. Les colis restent "
+"dans cet emplacement."
 
 #. module: stock_location_unpack_at_reception
 #: model:ir.model.fields,field_description:stock_location_unpack_at_reception.field_stock_location__unpack_at_reception

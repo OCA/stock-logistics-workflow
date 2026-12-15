@@ -3,6 +3,7 @@ example, a warehouse management system (WMS) or a logistics provider confirms
 its deliveries with the pallets and boxes it shipped, and the goods reach a
 transit location to another warehouse in those packages.
 
-While the goods stay packed, the next transfer reserves the whole package, and
-a partial quantity cannot be received from it until the package is removed by
-hand.
+The next transfer, e.g. the receipt from the transit location, then reserves
+the whole package and gets it as destination package too. When only part of
+it is received, the validation fails until the destination package is removed
+by hand, and each backorder gets it again.

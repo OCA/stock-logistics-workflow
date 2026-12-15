@@ -1,14 +1,15 @@
-Validate a transfer whose lines put packages in a location set to unpack at
-reception:
+Reserve a transfer from a location set to unpack at reception, e.g. the
+receipt from a transit location:
 
-- the packages are unpacked, along with the containers holding them, and
-  their content stays in the location without a package;
-- a transfer chained to it, e.g. the receipt from a transit location, reserves
-  that content without a package, so any quantity can be received;
-- the validated transfer keeps its destination packages, so the packages and
-  their containers stay visible in the moves history, and a note on it lists
-  the packages unpacked.
+- its lines take the goods from their package, without destination package,
+  so any quantity can be received, and so can its backorder;
+- the packages stay in the location with what is left in them;
+- the transfer to the location keeps them as destination packages, and the
+  transfer from it as source packages, so the moves history shows them on
+  both sides.
 
-Packages arriving in other locations, or already in the location when the
-option is set, are not unpacked. Inventory adjustments in the location do not
-unpack packages either.
+A package added to a transfer with "Add package" is still moved as a whole.
+Transfers from other locations move whole packages as before.
+
+Transfers reserved before the option was set keep their whole packages:
+unreserve them, then check their availability again to apply the option.
