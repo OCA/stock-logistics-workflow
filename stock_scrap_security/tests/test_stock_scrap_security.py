@@ -7,6 +7,8 @@ from odoo.tests import tagged
 
 from odoo.addons.base.tests.common import BaseCommon
 
+from ..hooks import uninstall_hook
+
 
 @tagged("post_install", "-at_install")
 class TestStockScrapSecurity(BaseCommon):
@@ -99,3 +101,20 @@ class TestStockScrapSecurity(BaseCommon):
                     "scrap_qty": 1.0,
                 }
             )
+
+    def test_uninstall_restores_core_access(self):
+        """Test that uninstalling gives stock users their scrap rights back."""
+        uninstall_hook(self.env)
+        self.assertFalse(self.env.ref("stock.access_stock_scrap_user").perm_unlink)
+        self.assertTrue(self.env.ref("stock.access_stock_scrap_manager").perm_unlink)
+        scrap = (
+            self.env["stock.scrap"]
+            .with_user(self.standard_stock_user)
+            .create(
+                {
+                    "product_id": self.product.id,
+                    "scrap_qty": 1.0,
+                }
+            )
+        )
+        self.assertTrue(scrap, "Stock User should be able to create scraps again.")

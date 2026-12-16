@@ -16,4 +16,5 @@
         "security/ir.model.access.csv",
         "views/stock_picking_views.xml",
     ],
+    "uninstall_hook": "uninstall_hook",
 }
