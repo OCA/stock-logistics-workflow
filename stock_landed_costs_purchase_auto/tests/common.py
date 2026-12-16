@@ -33,7 +33,9 @@ class TestPurchaseOrderBase(BaseCommon):
         cls.purchase_user = new_test_user(
             cls.env, login="test_purchase_user", groups="purchase.group_purchase_user"
         )
-        cls.order = cls._create_purchase_order(cls)
+        cls.order = cls._create_purchase_order(cls).with_context(
+            test_stock_landed_costs_purchase_auto=True
+        )
 
     def _create_purchase_order(self):
         order_form = Form(self.env["purchase.order"])
