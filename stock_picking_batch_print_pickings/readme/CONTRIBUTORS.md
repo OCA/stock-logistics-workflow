@@ -1,2 +1,3 @@
 -   Emilio Pascual ([Moduon](https://www.moduon.team/))
 -   Rafael Blasco ([Moduon](https://www.moduon.team/))
+-   Sergio Teruel ([Tecnativa](https://www.tecnativa.com))
