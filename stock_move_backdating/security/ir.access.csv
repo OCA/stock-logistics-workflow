@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_fill_date_backdating,access_fill_date_backdating,fill.date.backdating,stock.group_stock_user,crud,

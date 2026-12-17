@@ -3,130 +3,65 @@
 # Copyright 2023 Simone Rubino - TAKOBI
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 from itertools import zip_longest
 
-from odoo import tests
-from odoo.fields import first
+from odoo import fields
 from odoo.tests import Form
 
+from odoo.addons.stock_account.tests.common import TestStockValuationCommon
 
-class TestCommon(tests.TransactionCase):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.stock_location = cls.env.ref("stock.stock_location_stock")
-        cls.customer_location = cls.env.ref("stock.stock_location_customers")
 
-        cls.products = cls._create_real_time_products(
-            [
-                {
-                    "name": "Test backdating 1",
-                    "standard_price": 10,
-                },
-                {
-                    "name": "Test backdating 2",
-                    "standard_price": 20,
-                },
-            ]
-        )
+class TestCommon(TestStockValuationCommon):
+    _test_user_groups = None
 
+    def setUp(self):
+        super().setUp()
+        self.products = self.product_fifo_auto | self.product_avco_auto
         # Map each product to how much will be moved
         products_move_mapping = {
-            cls.products[0]: 1,
-            cls.products[1]: 2,
+            self.products[0]: 1,
+            self.products[1]: 2,
         }
-        # Create enough availability in stock for the products to be moved
-        stock_quant_model = cls.env["stock.quant"]
+        # Receive enough stock for the products to be moved, two months ago
         for product, quantity in products_move_mapping.items():
-            stock_quant_model._update_available_quantity(
-                product,
-                cls.stock_location,
-                quantity,
-                lot_id=None,
-                package_id=None,
-                owner_id=None,
-                in_date=None,
-            )
+            in_move = self._make_in_move(product, quantity, unit_cost=10)
+            in_move.date = self._get_datetime_backdating(60)
 
-        picking = cls._create_picking(products_move_mapping)
+        picking = self._create_picking(products_move_mapping)
         picking.action_confirm()
         picking.action_assign()
-        cls.picking = picking
+        self.picking = picking
 
     def _get_datetime_backdating(self, timedelta_days):
-        now = datetime.now()
+        now = fields.Datetime.now()
         date_backdating = now - timedelta(days=timedelta_days)
         return date_backdating
 
-    def _get_corresponding_move_line(self, move):
-        return first(move.move_line_ids)
-
-    @classmethod
-    def _create_real_time_products(cls, products_values_list):
-        """Create products with Perpetual Inventory Valuation.
-
-        Products are also assigned the values
-        declared in `products_values_list`.
-        """
-        product_model = cls.env["product.product"]
-        products = product_model.browse()
-        for products_values in products_values_list:
-            product_form = Form(product_model)
-            for field_name, field_value in products_values.items():
-                setattr(product_form, field_name, field_value)
-            product_form.type = "consu"
-            product_form.is_storable = True
-            # product_form.property_valuation = "real_time"
-            product = product_form.save()
-            products |= product
-        products.categ_id.property_valuation = "real_time"
-        return products
-
-    @classmethod
-    def _create_picking(cls, products_qty_dict):
+    def _create_picking(self, products_qty_dict, picking_type=None):
         """Create a picking moving products as described in `products_qty_dict`.
 
         :param products_qty_dict: dictionary mapping
             a product to the quantity to be moved.
         """
-        picking_form = Form(cls.env["stock.picking"])
-        picking_form.picking_type_id = cls.env.ref("stock.picking_type_out")
+        picking_form = Form(self.env["stock.picking"])
+        picking_form.picking_type_id = picking_type or self.picking_type_out
         for product, quantity in products_qty_dict.items():
-            with picking_form.move_ids_without_package.new() as move:
+            with picking_form.move_ids.new() as move:
                 move.product_id = product
                 move.product_uom_qty = quantity
         picking = picking_form.save()
         return picking
 
-    def _check_account_moves(self, account_moves, stock_moves):
-        # check numbers of account moves created by perpetual valuation
-        # it has to be equal to the number of stock moves
-        self.assertEqual(len(account_moves), len(stock_moves))
-
-    def _check_account_move_date(self, account_move, date):
-        self.assertEqual(account_move.date, date.date())
-
     def _check_picking_date(self, picking, datetime_backdating_list):
-        max_datetime = max(datetime_backdating_list)
-        # max_date = fields.Date.context_today(self, max_datetime)
-        self.assertEqual(picking.date_done, max_datetime)
+        self.assertEqual(picking.date_done, datetime_backdating_list[0])
 
         picking_back_date = picking.date_backdating
         if len(datetime_backdating_list) == 1:
-            # picking_back_date = fields.Date.context_today(self, picking_back_date)
             datetime_backdating = datetime_backdating_list[0]
             self.assertEqual(datetime_backdating, picking_back_date)
         else:
             self.assertFalse(picking_back_date)
-
-    def _search_account_move(self, move):
-        account_move = self.env["account.move"].search(
-            [
-                ("stock_move_id", "=", move.id),
-            ],
-        )
-        return account_move
 
     def _create_wizard(self, date_backdating, picking):
         """Assign `date_backdating` to all the move lines of `picking`."""
@@ -139,60 +74,26 @@ class TestCommon(tests.TransactionCase):
         wiz = wiz_form.save()
         return wiz.fill_date_backdating()
 
-    def _check_stock_moves(self, stock_moves):
-        stock_move_lines = stock_moves.mapped("move_line_ids")
+    def _check_stock_moves(self, stock_moves, date_backdating):
+        """The moves and their operations are done at `date_backdating`."""
         self.assertEqual(
-            len(stock_move_lines),
+            len(stock_moves.move_line_ids),
             len(stock_moves),
             "Every move should be assigned (create a move line)",
         )
-        account_moves = self.env["account.move"].search(
-            [
-                ("stock_move_id", "in", stock_moves.ids),
-            ],
-        )
-        self._check_account_moves(account_moves, stock_moves)
         for stock_move in stock_moves:
             self.assertEqual(stock_move.state, "done")
+            self.assertEqual(stock_move.date, date_backdating)
+            self.assertEqual(stock_move.move_line_ids.date, date_backdating)
 
-            account_move = self._search_account_move(stock_move)
-            self._check_account_move_date(account_move, stock_move.date)
-
-            stock_move_line = self._get_corresponding_move_line(stock_move)
-            move_datetime_backdating = stock_move_line.date_backdating
-            move_date_backdating = move_datetime_backdating.date()
-
-            self.assertEqual(stock_move.date.date(), stock_move_line.date.date())
-
-            # Check the quants, if stock move date is the same as the backdating
-            if stock_move.date.date() != move_date_backdating:
-                continue
-            # Get the quant that originated the quantity moved
-            quants = self.env["stock.quant"]._gather(
-                stock_move.product_id,
-                stock_move.location_id,
-            )
-            for quant in quants:
-                self.assertEqual(quant.in_date.date(), move_date_backdating)
-                quant._apply_inventory()
-
-            # Get the quant that received the quantity moved
-            quants = self.env["stock.quant"]._gather(
-                stock_move.product_id,
-                stock_move.location_dest_id,
-            )
-            for quant in quants:
-                self.assertEqual(quant.in_date.date(), move_date_backdating)
-                quant._apply_inventory()
-
-    def _transfer_picking_with_dates(self, *datetime_backdating_list):
+    def _transfer_picking_with_dates(self, *datetime_backdating_list, picking=None):
         """
         Insert `datetime_backdating_list` in the stock move lines
-        and process self.picking.
+        and process the picking (self.picking by default).
 
         If there are fewer dates than moves, the last date is repeated.
         """
-        picking = self.picking
+        picking = picking or self.picking
         stock_moves = picking.move_ids
 
         # Set all the requested quantities as done
@@ -214,5 +115,7 @@ class TestCommon(tests.TransactionCase):
 
         picking.button_validate()
         self.assertEqual(picking.state, "done")
-        self._check_stock_moves(stock_moves)
+        # The moves of a picking are processed together:
+        # the first Actual Movement Date applies to all of them
+        self._check_stock_moves(stock_moves, datetime_backdating_list[0])
         self._check_picking_date(picking, datetime_backdating_list)

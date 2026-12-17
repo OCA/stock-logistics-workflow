@@ -7,7 +7,7 @@
 
 {
     "name": "Stock Move Backdating",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Stock Logistics",
     "license": "AGPL-3",
     "author": "Marco Dieckhoff, BREMSKERL, Agile Business Group, "
@@ -17,12 +17,11 @@
         "stock_account",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizards/fill_date_backdating.xml",
         "views/stock_quant_views.xml",
         "views/stock_picking_views.xml",
         "views/stock_move_line_views.xml",
-        "views/stock_scrap_views.xml",
     ],
     "installable": True,
 }

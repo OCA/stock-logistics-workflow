@@ -47,20 +47,18 @@ class StockQuant(models.Model):
             in_date=in_date,
         )
 
-    def _apply_inventory(self):
-        no_backdate_inventories = self.env["stock.quant"].browse()
-        for inventory in self:
-            date_backdating = inventory.date_backdating
-            if date_backdating:
-                inventory_ctx = inventory.with_context(
-                    date_backdating=date_backdating,
-                    force_period_date=fields.Date.context_today(self, date_backdating),
-                )
-                super(StockQuant, inventory_ctx)._apply_inventory()
-                inventory.date_backdating = False
-            else:
-                no_backdate_inventories |= inventory
-        return super(StockQuant, no_backdate_inventories)._apply_inventory()
+    def _apply_inventory(self, date=None):
+        quants_to_backdate = self.filtered("date_backdating")
+        for quant in quants_to_backdate:
+            date_backdating = quant.date_backdating
+            quant_ctx = quant.with_context(
+                date_backdating=date_backdating,
+                force_period_date=fields.Date.context_today(self, date_backdating),
+            )
+            super(StockQuant, quant_ctx)._apply_inventory(date=date_backdating)
+            if quant.exists():
+                quant.date_backdating = False
+        return super(StockQuant, self - quants_to_backdate)._apply_inventory(date=date)
 
     @api.model
     def _get_inventory_fields_write(self):
@@ -89,23 +87,14 @@ class StockQuant(models.Model):
         )
 
         date_backdating = self.env.context.get("date_backdating", False)
-
-        if date_backdating:
-            if "move_line_ids" in res and isinstance(res["move_line_ids"], list):
-                new_move_line_ids = []
-                for line_command in res["move_line_ids"]:
-                    if (
-                        isinstance(line_command, tuple | list)
-                        and len(line_command) == 3
-                        and line_command[0] == 0
-                    ):
-                        line_values = line_command[2]
-                        # Add the backdating date to the move line values
-                        line_values["date_backdating"] = date_backdating
-                        line_values["date"] = date_backdating
-                        new_move_line_ids.append((0, 0, line_values))
-                    else:
-                        new_move_line_ids.append(line_command)
-                res["move_line_ids"] = new_move_line_ids
-
+        if date_backdating and isinstance(res.get("move_line_ids"), list):
+            for line_command in res["move_line_ids"]:
+                if (
+                    isinstance(line_command, tuple | list)
+                    and len(line_command) == 3
+                    and line_command[0] == 0
+                ):
+                    # Add the backdating date to the move line values
+                    line_command[2]["date_backdating"] = date_backdating
+                    line_command[2]["date"] = date_backdating
         return res
