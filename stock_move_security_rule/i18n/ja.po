@@ -1,0 +1,129 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_move_security_rule
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:51+0000\n"
+"PO-Revision-Date: 2026-12-16 10:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__active
+msgid "Active"
+msgstr "有効"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__group_ids
+msgid "Allowed Groups"
+msgstr "許可されたグループ"
+
+#. module: stock_move_security_rule
+#: model_terms:ir.ui.view,arch_db:stock_move_security_rule.stock_move_security_rule_view_form
+#: model_terms:ir.ui.view,arch_db:stock_move_security_rule.stock_move_security_rule_view_search
+msgid "Archived"
+msgstr "アーカイブ済"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__company_id
+msgid "Company"
+msgstr "会社"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__create_uid
+msgid "Created by"
+msgstr "作成者"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__create_date
+msgid "Created on"
+msgstr "作成日"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__display_name
+msgid "Display Name"
+msgstr "表示名"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__domain
+msgid "Domain"
+msgstr "ドメイン"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,help:stock_move_security_rule.field_stock_move_security_rule__domain
+msgid "The move lines the rule applies to."
+msgstr "ルールの対象とする移動明細。"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_line__id
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__write_uid
+msgid "Last Updated by"
+msgstr "最終更新者"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__write_date
+msgid "Last Updated on"
+msgstr "最終更新日"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__name
+msgid "Name"
+msgstr "名称"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,help:stock_move_security_rule.field_stock_move_security_rule__group_ids
+msgid ""
+"Only users in one of these groups can complete the move lines the rule "
+"applies to."
+msgstr "ルールの対象となる移動明細を完了できるのは、これらのグループのいずれかに属するユーザのみです。"
+
+#. module: stock_move_security_rule
+#: model:ir.model,name:stock_move_security_rule.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "プロダクトの移動(在庫移動ライン)"
+
+#. module: stock_move_security_rule
+#: model:ir.model.fields,field_description:stock_move_security_rule.field_stock_move_security_rule__sequence
+msgid "Sequence"
+msgstr "シーケンス"
+
+#. module: stock_move_security_rule
+#: model:ir.model,name:stock_move_security_rule.model_stock_move_security_rule
+msgid "Stock Move Security Rule"
+msgstr "在庫移動制限ルール"
+
+#. module: stock_move_security_rule
+#: model:ir.actions.act_window,name:stock_move_security_rule.stock_move_security_rule_action
+#: model:ir.ui.menu,name:stock_move_security_rule.stock_move_security_rule_menu
+msgid "Stock Move Security Rules"
+msgstr "在庫移動制限ルール"
+
+#. module: stock_move_security_rule
+#. odoo-python
+#: code:addons/stock_move_security_rule/models/stock_move_security_rule.py:0
+msgid "The domain of the rule %(rule)s is not valid: %(error)s"
+msgstr "ルール %(rule)s のドメインが正しくありません: %(error)s"
+
+#. module: stock_move_security_rule
+#. odoo-python
+#: code:addons/stock_move_security_rule/models/stock_move_line.py:0
+msgid ""
+"You are not in the groups allowed to move these products:\n"
+"%(details)s"
+msgstr ""
+"以下のプロダクトの移動が許可されたグループに属していません:\n"
+"%(details)s"

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="stock_move_security_rule_view_form" model="ir.ui.view">
+        <field name="name">stock.move.security.rule.form</field>
+        <field name="model">stock.move.security.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="group_ids" widget="many2many_tags" />
+                        <field name="company_id" groups="base.group_multi_company" />
+                        <field
+                            name="domain"
+                            widget="domain"
+                            options="{'model': 'stock.move.line'}"
+                        />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="stock_move_security_rule_view_list" model="ir.ui.view">
+        <field name="name">stock.move.security.rule.list</field>
+        <field name="model">stock.move.security.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="domain" />
+                <field name="group_ids" widget="many2many_tags" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="stock_move_security_rule_view_search" model="ir.ui.view">
+        <field name="name">stock.move.security.rule.search</field>
+        <field name="model">stock.move.security.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="group_ids" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+    <record id="stock_move_security_rule_action" model="ir.actions.act_window">
+        <field name="name">Stock Move Security Rules</field>
+        <field name="res_model">stock.move.security.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="stock_move_security_rule_menu"
+        action="stock_move_security_rule_action"
+        parent="stock.menu_warehouse_config"
+        groups="base.group_system"
+        sequence="100"
+    />
+</odoo>
