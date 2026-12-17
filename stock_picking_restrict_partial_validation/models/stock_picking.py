@@ -3,7 +3,7 @@
 
 from odoo import _, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare
+from odoo.tools import float_compare, float_round
 
 
 class StockPicking(models.Model):
@@ -30,29 +30,41 @@ class StockPicking(models.Model):
                 lambda m: m.state not in ("done", "cancel")
             )
             any_picked = any(move.picked for move in moves)
+            missing = []
             for move in moves:
-                picked_qty = (
-                    move._get_picked_quantity() if any_picked else move.quantity
-                )
-                if (any_picked and move.product_uom_qty and not move.picked) or (
+                if not any_picked:
+                    picked_qty = move.quantity
+                elif move.picked:
+                    picked_qty = move._get_picked_quantity()
+                else:
+                    picked_qty = 0.0
+                rounding = move.product_uom.rounding
+                if (
                     float_compare(
                         picked_qty,
                         move.product_uom_qty,
-                        precision_rounding=move.product_uom.rounding,
+                        precision_rounding=rounding,
                     )
                     < 0
                 ):
-                    raise UserError(
-                        _(
-                            "%(picking)s must be processed in full: partial "
-                            "validation is not allowed on this operation "
-                            "type (%(product)s: %(qty)s of %(demand)s).",
-                            picking=picking.name,
-                            product=move.product_id.display_name,
-                            qty=picked_qty,
-                            demand=move.product_uom_qty,
-                        )
+                    missing_qty = float_round(
+                        move.product_uom_qty - picked_qty,
+                        precision_rounding=rounding,
                     )
+                    missing.append(
+                        f"- {move.product_id.display_name}: "
+                        f"{missing_qty} {move.product_uom.name}"
+                    )
+            if missing:
+                raise UserError(
+                    _(
+                        "%(picking)s must be processed in full: partial "
+                        "validation is not allowed on this operation type. "
+                        "Still to pick:\n%(missing)s",
+                        picking=picking.name,
+                        missing="\n".join(missing),
+                    )
+                )
             picking._check_restrict_partial_validation_over_reservation(
                 moves, validated_pickings=self
             )

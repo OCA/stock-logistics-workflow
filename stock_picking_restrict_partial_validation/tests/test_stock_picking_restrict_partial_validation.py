@@ -212,6 +212,53 @@ class TestStockPickingRestrictPartialValidation(BaseCommon):
             picking.button_validate()
         self.assertFalse(picking.backorder_ids)
 
+    def test_list_every_move_left_to_pick(self):
+        products = self.product | self.env["product.product"].create(
+            [
+                {
+                    "name": f"Test Kit Component {number}",
+                    "default_code": f"KC{number}",
+                    "is_storable": True,
+                }
+                for number in (2, 3)
+            ]
+        )
+        for product in products:
+            self.Quant._update_available_quantity(product, self.stock_location, 5)
+        picking = self.Picking.create(
+            {
+                "picking_type_id": self.picking_type.id,
+                "location_id": self.stock_location.id,
+                "location_dest_id": self.shelf_location.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "name": product.name,
+                            "product_id": product.id,
+                            "product_uom_qty": 5,
+                            "product_uom": product.uom_id.id,
+                            "location_id": self.stock_location.id,
+                            "location_dest_id": self.shelf_location.id,
+                        }
+                    )
+                    for product in products
+                ],
+            }
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        self.assertEqual(picking.state, "assigned")
+        complete_move, partial_move, _untouched_move = picking.move_ids
+        complete_move.write({"picked": True})
+        partial_move.move_line_ids.write({"quantity": 2, "picked": True})
+        with self.assertRaises(UserError) as error:
+            picking.button_validate()
+        message = error.exception.args[0]
+        self.assertIn("[KC2] Test Kit Component 2: 3.0 Units", message)
+        self.assertIn("[KC3] Test Kit Component 3: 5.0 Units", message)
+        self.assertNotIn("Test Kit Component:", message)
+        self.assertNotEqual(picking.state, "done")
+
     def test_partial_validation_allowed_without_restriction(self):
         self.picking_type.write({"restrict_partial_validation": False})
         self.Quant._update_available_quantity(self.product, self.stock_location, 5)
