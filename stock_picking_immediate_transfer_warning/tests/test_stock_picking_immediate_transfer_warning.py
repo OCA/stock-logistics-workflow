@@ -94,6 +94,23 @@ class TestStockPickingImmediateTransferWarning(BaseCommon):
         self.assertEqual(picking.state, "assigned")
         self.assertFalse(any(m.picked for m in picking.move_ids))
 
+    def test_backorder_wizard_discard_keeps_moves_not_picked(self):
+        """Discarding the backorder wizard should not leave the moves picked."""
+        picking = self._create_picking()
+        picking.move_ids.quantity = 3.0
+        result = picking.with_context(show_immediate_warning=True).button_validate()
+        self.assertEqual(result.get("res_model"), "stock.backorder.confirmation")
+        self.assertFalse(any(m.picked for m in picking.move_ids))
+        wizard = (
+            self.env["stock.backorder.confirmation"]
+            .with_context(**result["context"])
+            .create({})
+        )
+        wizard.process()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(picking.move_ids.quantity, 3.0)
+        self.assertEqual(picking.backorder_ids.move_ids.product_uom_qty, 2.0)
+
     def test_no_wizard_when_called_programmatically(self):
         """Programmatic calls without context should skip the wizard."""
         picking = self._create_picking()

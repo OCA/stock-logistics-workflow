@@ -15,6 +15,11 @@ class StockPicking(models.Model):
                 return (
                     pickings_to_immediate._action_generate_immediate_transfer_wizard()
                 )
+            not_picked_moves = self.move_ids.filtered(lambda m: not m.picked)
+            res = super()._pre_action_done_hook()
+            if res is not True:
+                not_picked_moves.filtered("picked").picked = False
+            return res
         return super()._pre_action_done_hook()
 
     def _get_pickings_to_immediate_transfer(self):
