@@ -3,7 +3,7 @@
 
 from odoo import _, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare
+from odoo.tools import float_compare, float_round
 
 
 class StockPicking(models.Model):
@@ -30,37 +30,58 @@ class StockPicking(models.Model):
                 lambda m: m.state not in ("done", "cancel")
             )
             any_picked = any(move.picked for move in moves)
+            missing = []
             for move in moves:
-                picked_qty = (
-                    move._get_picked_quantity() if any_picked else move.quantity
-                )
-                if (any_picked and move.product_uom_qty and not move.picked) or (
+                if not any_picked:
+                    picked_qty = move.quantity
+                elif move.picked:
+                    picked_qty = move._get_picked_quantity()
+                else:
+                    picked_qty = 0.0
+                rounding = move.product_uom.rounding
+                if (
                     float_compare(
                         picked_qty,
                         move.product_uom_qty,
-                        precision_rounding=move.product_uom.rounding,
+                        precision_rounding=rounding,
                     )
                     < 0
                 ):
-                    raise UserError(
-                        _(
-                            "%(picking)s must be processed in full: partial "
-                            "validation is not allowed on this operation "
-                            "type (%(product)s: %(qty)s of %(demand)s).",
-                            picking=picking.name,
-                            product=move.product_id.display_name,
-                            qty=picked_qty,
-                            demand=move.product_uom_qty,
-                        )
+                    missing_qty = float_round(
+                        move.product_uom_qty - picked_qty,
+                        precision_rounding=rounding,
                     )
-            picking._check_restrict_partial_validation_over_reservation(moves)
+                    missing.append(
+                        f"- {move.product_id.display_name}: "
+                        f"{missing_qty} {move.product_uom.name}"
+                    )
+            if missing:
+                raise UserError(
+                    _(
+                        "%(picking)s must be processed in full: partial "
+                        "validation is not allowed on this operation type. "
+                        "Still to pick:\n%(missing)s",
+                        picking=picking.name,
+                        missing="\n".join(missing),
+                    )
+                )
+            picking._check_restrict_partial_validation_over_reservation(
+                moves, validated_pickings=self
+            )
 
-    def _check_restrict_partial_validation_over_reservation(self, moves):
+    def _check_restrict_partial_validation_over_reservation(
+        self, moves, validated_pickings=None
+    ):
         # Manually entered quantities reserve quants even when there is no
         # stock, leaving them over-reserved and the move Available. Block the
         # validation when the reservation is not backed by physical stock.
         self.ensure_one()
         quant_model = self.env["stock.quant"]
+        releasable = {}
+        if self.picking_type_id.allow_taking_reserved_stock:
+            releasable = self._get_restrict_partial_validation_releasable_qty(
+                moves.move_line_ids, validated_pickings or self
+            )
         for line in moves.move_line_ids:
             if line.move_id._should_bypass_reservation(line.location_id):
                 continue
@@ -71,6 +92,16 @@ class StockPicking(models.Model):
                 package_id=line.package_id,
                 owner_id=line.owner_id,
                 allow_negative=True,
+            )
+            available += releasable.get(
+                (
+                    line.product_id,
+                    line.location_id,
+                    line.lot_id,
+                    line.package_id,
+                    line.owner_id,
+                ),
+                0,
             )
             if (
                 float_compare(
@@ -91,3 +122,23 @@ class StockPicking(models.Model):
                         location=line.location_id.display_name,
                     )
                 )
+
+    def _get_restrict_partial_validation_releasable_qty(
+        self, lines, validated_pickings
+    ):
+        # The reservations that Odoo releases on validation: the lines that
+        # stock.move.line._free_reservation() searches. The transfers
+        # validated together are processed as well, so theirs do not count.
+        groups = self.env["stock.move.line"]._read_group(
+            [
+                ("state", "not in", ("done", "cancel")),
+                ("product_id", "in", lines.product_id.ids),
+                ("location_id", "in", lines.location_id.ids),
+                ("quantity_product_uom", ">", 0),
+                ("picked", "=", False),
+                ("picking_id", "not in", validated_pickings.ids),
+            ],
+            ["product_id", "location_id", "lot_id", "package_id", "owner_id"],
+            ["quantity_product_uom:sum"],
+        )
+        return {tuple(key): quantity for *key, quantity in groups}

@@ -9,6 +9,10 @@
         <field name="arch" type="xml">
             <field name="create_backorder" position="after">
                 <field name="restrict_partial_validation" />
+                <field
+                    name="allow_taking_reserved_stock"
+                    invisible="not restrict_partial_validation"
+                />
             </field>
         </field>
     </record>
