@@ -84,7 +84,7 @@ class TestProductCustomerinfoPicking(TransactionCase):
                 Command.create(
                     {
                         "product_id": cls.computer_SC234.id,
-                        "product_uom": cls.computer_SC234.uom_id.id,
+                        "uom_id": cls.computer_SC234.uom_id.id,
                         "product_uom_qty": 1.0,
                         "location_id": cls.src_location.id,
                         "location_dest_id": cls.dest_location.id,
