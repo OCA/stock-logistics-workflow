@@ -95,3 +95,18 @@ class TestDateDeadlineSync(TransactionCase):
     def test_incoming_date_sync(self):
         """Test Incoming shipments deadline date syncs scheduled date"""
         self._test_deadline_changes(self.in_picking)
+
+    def test_done_move_keeps_date(self):
+        """A new deadline doesn't change the date of done moves"""
+        self.out_picking.action_assign()
+        self.out_picking.move_ids.write({"quantity": 1.0, "picked": True})
+        self.out_picking.button_validate()
+        done_move = self.out_picking.move_ids
+        self.assertEqual(done_move.state, "done")
+        done_date = done_move.date
+        pending_move = self.in_picking.move_ids
+        new_deadline = datetime.now().replace(microsecond=0) + timedelta(days=5)
+        (done_move | pending_move).date_deadline = new_deadline
+        self.assertEqual(done_move.date_deadline, new_deadline)
+        self.assertEqual(done_move.date, done_date)
+        self.assertEqual(pending_move.date, new_deadline)
