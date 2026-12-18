@@ -1,5 +1,5 @@
 To grant read-only access to the stock documents, select *Readonly*
-under the *Inventory* privilege in the user form (Settings / Users).
+under the *Inventory* section in the user form (Settings / Users).
 
 Holding the *Readonly* option grants read-only access to the stock
 documents on the user, with no create, write or unlink right.

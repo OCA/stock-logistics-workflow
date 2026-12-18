@@ -2,7 +2,6 @@
 # @author Sébastien Alix <sebastien.alix@akretion.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl)
 
-from odoo import Command
 from odoo.exceptions import AccessError
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -12,15 +11,12 @@ class TestStockReadonly(BaseCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.group_user = cls.env.ref("base.group_user")
-        cls.group_stock_user = cls.env.ref("stock.group_stock_user")
-        cls.group_readonly = cls.env.ref("stock_readonly.group_stock_readonly")
-
         cls.product = cls.env["product.product"].create(
             {"name": "Readonly Product", "is_storable": True}
         )
         cls.move = cls.env["stock.move"].create(
             {
+                "name": "Test Move",
                 "product_id": cls.product.id,
                 "product_uom_qty": 1.0,
                 "picking_type_id": cls.env.ref("stock.picking_type_in").id,
@@ -49,30 +45,17 @@ class TestStockReadonly(BaseCommon):
         )
         cls.package_type = cls.env["stock.package.type"].create({"name": "Box"})
 
-        cls.user_employee = cls.env["res.users"].create(
-            {
-                "name": "Plain Employee",
-                "login": "user_employee",
-                "group_ids": [Command.link(cls.group_user.id)],
-            }
+        cls.user_employee = cls._create_new_internal_user(
+            login="user_employee",
+            groups="base.group_user",
         )
-        cls.user_readonly = cls.env["res.users"].create(
-            {
-                "name": "Stock Readonly",
-                "login": "stock_readonly_user",
-                "group_ids": [
-                    Command.link(cls.group_readonly.id),
-                ],
-            }
+        cls.user_readonly = cls._create_new_internal_user(
+            login="stock_readonly_user",
+            groups="stock_readonly.group_stock_readonly",
         )
-        cls.user_stock_user = cls.env["res.users"].create(
-            {
-                "name": "Stock User",
-                "login": "stock_readonly_stock_user",
-                "group_ids": [
-                    Command.link(cls.group_stock_user.id),  # Implies RO group
-                ],
-            }
+        cls.user_stock_user = cls._create_new_internal_user(
+            login="stock_readonly_stock_user",
+            groups="stock.group_stock_user",  # Implies RO group
         )
 
     def _visible_menus(self, user):
@@ -163,7 +146,7 @@ class TestStockReadonly(BaseCommon):
             )
 
     def test_stock_package_history_readonly(self):
-        history = self.env["stock.package.history"].with_user(self.user_readonly)
+        history = self.env["stock.package_level"].with_user(self.user_readonly)
         history.check_access("read")
         with self.assertRaises(AccessError):
             history.check_access("write")
@@ -173,7 +156,7 @@ class TestStockReadonly(BaseCommon):
     def test_stock_traceability_report_readonly(self):
         report = self.env["stock.traceability.report"].with_user(self.user_readonly)
         report.check_access("read")
-        lines = report.get_main_lines()
+        lines = report.get_main_lines(given_context={})
         self.assertIsInstance(lines, list)
 
     def test_employee_without_group_cannot_read_picking(self):

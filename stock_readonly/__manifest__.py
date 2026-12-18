@@ -5,7 +5,7 @@
 {
     "name": "Stock Readonly",
     "summary": "Read-only access to Inventory documents",
-    "version": "19.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Supply Chain/Inventory",
     "website": "https://github.com/OCA/stock-logistics-workflow",
     "author": "Akretion, Odoo Community Association (OCA)",
@@ -19,5 +19,4 @@
         "security/ir.model.access.csv",
         "views/stock_menus.xml",
     ],
-    "installable": True,
 }

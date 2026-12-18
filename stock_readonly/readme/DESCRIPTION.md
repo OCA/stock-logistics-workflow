@@ -1,5 +1,5 @@
 This module provides a read-only group selectable in the *Inventory*
-privilege of the user form, for the stock documents introduced by the
+section of the user form, for the stock documents introduced by the
 `stock` standard module.
 
 Users holding the group can browse the stock documents (pickings, moves,
