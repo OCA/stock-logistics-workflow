@@ -245,3 +245,63 @@ class TestStockOwnerRestriction(TransactionCase):
             [("id", "=", self.product.id), ("qty_available", ">", 499.00)]
         )
         self.assertTrue(products)
+
+    def test_assign_moves_of_different_picking_types(self):
+        self.picking_type_out.owner_restriction = "partner_or_unassigned"
+        picking_type_restricted = self.picking_type_out.copy(
+            {"owner_restriction": "picking_partner"}
+        )
+        product2 = self.env["product.product"].create(
+            {"name": "Test restriction 2", "type": "consu", "is_storable": True}
+        )
+        self.env["stock.quant"].create(
+            {
+                "product_id": product2.id,
+                "location_id": self.picking_type_out.default_location_src_id.id,
+                "quantity": 100.00,
+                "owner_id": self.owner.id,
+            }
+        )
+        pickings = self.picking_model.browse()
+        for picking_type, product, qty in (
+            (self.picking_type_out, self.product, 600.00),
+            (picking_type_restricted, product2, 200.00),
+        ):
+            pickings |= self.picking_model.create(
+                {
+                    "partner_id": self.owner.id,
+                    "picking_type_id": picking_type.id,
+                    "location_id": picking_type.default_location_src_id.id,
+                    "location_dest_id": self.customer_location.id,
+                    "move_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "name": product.display_name,
+                                "product_id": product.id,
+                                "product_uom_qty": qty,
+                                "product_uom": product.uom_id.id,
+                                "location_id": (
+                                    picking_type.default_location_src_id.id
+                                ),
+                                "location_dest_id": self.customer_location.id,
+                            },
+                        )
+                    ],
+                }
+            )
+        pickings.action_confirm()
+        pickings.move_ids._action_assign()
+        picking_out, picking_restricted = pickings
+        # partner_or_unassigned: 500 from the owner, the rest unassigned
+        self.assertEqual(picking_out.move_ids.quantity, 600.00)
+        owner_lines = picking_out.move_line_ids.filtered("owner_id")
+        self.assertEqual(owner_lines.owner_id, self.owner)
+        self.assertEqual(sum(owner_lines.mapped("quantity")), 500.00)
+        self.assertEqual(
+            sum((picking_out.move_line_ids - owner_lines).mapped("quantity")), 100.00
+        )
+        # picking_partner: only the owner's quants, no fallback to unassigned
+        self.assertEqual(picking_restricted.move_ids.quantity, 100.00)
+        self.assertEqual(picking_restricted.move_line_ids.owner_id, self.owner)
