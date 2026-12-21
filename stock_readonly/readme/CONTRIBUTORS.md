@@ -1,0 +1,3 @@
+- Sébastien Alix \<<sebastien.alix@akretion.com>\>
+- [PyTech](https://www.pytech.it):
+  - Simone Rubino \<<simone.rubino@pytech.it>\>

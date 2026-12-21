@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_stock_readonly" model="res.groups">
+        <field name="name">Readonly</field>
+        <field name="category_id" ref="base.module_category_inventory_inventory" />
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]" />
+        <field name="comment">The user has a read-only access to stock
+            documents (pickings, moves, lots and their details).</field>
+    </record>
+
+    <record id="stock.group_stock_user" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[
+                Command.link(ref('group_stock_readonly')),
+            ]"
+        />
+    </record>
+</odoo>
