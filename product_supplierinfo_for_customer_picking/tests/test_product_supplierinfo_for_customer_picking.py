@@ -3,6 +3,8 @@
 
 from odoo.tests import TransactionCase
 
+from ..hooks import pre_init_hook
+
 
 class TestProductSupplierinfoForCustomerPicking(TransactionCase):
     @classmethod
@@ -149,3 +151,67 @@ class TestProductSupplierinfoForCustomerPicking(TransactionCase):
         move = delivery_picking.move_ids[0]
         self.assertEqual(move.product_customer_code, "test_deco_addict")
         self.assertEqual(move.product_customer_name, "test prod name 1")
+
+    def test_pre_init_hook(self):
+        """The hook sets on existing moves the same values as the ORM"""
+        self.env["product.customerinfo"].create(
+            {
+                "partner_id": self.gemini.id,
+                "product_id": self.computer_SC234.id,
+                "product_code": "test_gemini_variant",
+                "product_name": "test prod name 3",
+                "sequence": 10,
+            }
+        )
+        picking_type = self.env.ref("stock.picking_type_out")
+        location = picking_type.default_location_src_id
+        location_dest = self.env.ref("stock.stock_location_customers")
+        partners = (
+            self.deco_addict_olson + self.gemini + self.env.ref("base.res_partner_4")
+        )
+        moves = self.picking_model.create(
+            [
+                {
+                    "partner_id": partner.id,
+                    "picking_type_id": picking_type.id,
+                    "location_id": location.id,
+                    "location_dest_id": location_dest.id,
+                    "move_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "name": self.computer_SC234.partner_ref,
+                                "product_id": self.computer_SC234.id,
+                                "product_uom_qty": 1.0,
+                                "location_id": location.id,
+                                "location_dest_id": location_dest.id,
+                            },
+                        )
+                    ],
+                }
+                for partner in partners
+            ]
+        ).move_ids
+        # Parent contact, variant before template, and no customer info
+        expected = [
+            ("test_deco_addict", "test prod name 1"),
+            ("test_gemini_variant", "test prod name 3"),
+            (False, False),
+        ]
+
+        def get_values():
+            return [(m.product_customer_code, m.product_customer_name) for m in moves]
+
+        self.assertEqual(get_values(), expected)
+        self.env.flush_all()
+        self.env.cr.execute(
+            """
+            ALTER TABLE stock_move
+            DROP COLUMN product_customer_code,
+            DROP COLUMN product_customer_name
+            """
+        )
+        pre_init_hook(self.env.cr)
+        self.env.invalidate_all()
+        self.assertEqual(get_values(), expected)
