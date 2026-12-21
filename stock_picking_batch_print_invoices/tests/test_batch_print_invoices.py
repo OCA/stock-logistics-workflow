@@ -176,6 +176,37 @@ class TestBatchPrintInvoices(AccountTestInvoicingCommon):
                 else:
                     self.check_print_document(self.batch, "no_both")
 
+    def test_stock_picking_batch_print_invoices_cancelled(self):
+        """The invoice of a cancelled picking neither is printed nor replaces the
+        slip of another picking of the same customer."""
+        self.type_operation.update(
+            {
+                "print_documents_from_batch": "invoices_or_pickings",
+                "number_copies_pickings": 1,
+                "number_copies_invoices": 1,
+            }
+        )
+        self.picking_2.partner_id = self.client_1
+        self.batch.picking_ids = self.picking_1 | self.picking_2
+        # Not with action_cancel: it takes the picking out of the batch
+        self.picking_1.move_ids.state = "cancel"
+        html = str(
+            self.env["ir.actions.report"]._render_qweb_html(
+                "stock_picking_batch_print_pickings.action_report_picking_batch_print_pickings",
+                self.batch.ids,
+            )[0]
+        )
+        self.assertIn(self.picking_2.name, html)
+        self.assertNotIn(self.invoice_1.name, html)
+
+    def slip_name_count(self, picking):
+        """Times the picking name is printed in its delivery slip, which an
+        instance or module may customize."""
+        content = self.env["ir.actions.report"]._render(
+            "stock.action_report_delivery", picking.ids
+        )[0]
+        return str(content).count(picking.name)
+
     def check_print_document(self, batch, type_document):
         result = batch.action_print_pickings()
         if (
@@ -192,14 +223,29 @@ class TestBatchPrintInvoices(AccountTestInvoicingCommon):
         report_pdf = self.env["ir.actions.report"]._render(report_name, self.batch.ids)
         self.assertGreaterEqual(len(report_pdf[0]), 1)
         if type_document == "pickings":
-            self.assertEqual(str(report_pdf[0]).count(self.picking_1.name), 2)
-            self.assertEqual(str(report_pdf[0]).count(self.picking_2.name), 2)
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_1.name),
+                2 * self.slip_name_count(self.picking_1),
+            )
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_2.name),
+                2 * self.slip_name_count(self.picking_2),
+            )
         elif type_document == "invoices":
             self.assertEqual(str(report_pdf[0]).count(self.invoice_1.name), 4)
         elif type_document == "both":
-            self.assertEqual(str(report_pdf[0]).count(self.picking_1.name), 2)
-            self.assertEqual(str(report_pdf[0]).count(self.picking_2.name), 2)
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_1.name),
+                2 * self.slip_name_count(self.picking_1),
+            )
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_2.name),
+                2 * self.slip_name_count(self.picking_2),
+            )
             self.assertEqual(str(report_pdf[0]).count(self.invoice_1.name), 4)
         else:
-            self.assertEqual(str(report_pdf[0]).count(self.picking_2.name), 2)
+            self.assertEqual(
+                str(report_pdf[0]).count(self.picking_2.name),
+                2 * self.slip_name_count(self.picking_2),
+            )
             self.assertEqual(str(report_pdf[0]).count(self.invoice_1.name), 4)

@@ -10,10 +10,19 @@
                     t-value="doc.picking_type_id.print_documents_from_batch"
                 />
                 <t t-if="doc.print_documents">
+                    <!-- Nothing of a cancelled picking is delivered -->
                     <t
-                        t-foreach="set(doc.picking_ids.mapped('partner_id'))"
+                        t-set="batch_pickings"
+                        t-value="doc.picking_ids.filtered(lambda p: p.state != 'cancel')"
+                    />
+                    <t
+                        t-foreach="set(batch_pickings.mapped('partner_id'))"
                         t-as="partner"
                     >
+                        <t
+                            t-set="partner_pickings"
+                            t-value="batch_pickings.filtered(lambda p: p.partner_id == partner)"
+                        />
                         <t t-call="stock_picking_batch_print_pickings.print_pickings" />
                     </t>
                 </t>
@@ -21,11 +30,7 @@
         </t>
     </template>
     <template id="print_pickings">
-        <t
-            t-foreach="doc.picking_ids.filtered(lambda p: p.partner_id == partner)"
-            t-as="picking"
-            name="print_pickings"
-        >
+        <t t-foreach="partner_pickings" t-as="picking" name="print_pickings">
             <t t-if="type_document == 'pickings'" name="condition_print_picking">
                 <t t-call="stock_picking_batch_print_pickings.copies_picking" />
             </t>
@@ -36,11 +41,10 @@
             t-foreach="range(int(doc.picking_type_id.number_copies_pickings))"
             t-as="copies_per_pickings"
         >
-            <t
-                t-call="stock.report_delivery_document"
-                t-lang="picking._get_report_lang()"
-            >
-                <t t-set="o" t-value="picking" />
+            <!-- Go through the delivery slip report template, so the slip is
+                 printed as any installed module or instance customizes it -->
+            <t t-call="stock.report_deliveryslip">
+                <t t-set="docs" t-value="picking" />
             </t>
         </t>
     </template>
