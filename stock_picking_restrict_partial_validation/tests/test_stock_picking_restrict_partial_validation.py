@@ -153,6 +153,61 @@ class TestStockPickingRestrictPartialValidation(BaseCommon):
             picking.button_validate()
         self.assertNotEqual(picking.state, "done")
 
+    def test_validate_with_unpicked_line_on_stock_picked_by_other_transfer(self):
+        picking, other_picking, bin_1, bin_2 = (
+            self._take_stock_reserved_by_other_picking()
+        )
+        other_picking.move_line_ids.copy(
+            {"location_id": bin_2.id, "quantity": 5, "picked": True}
+        )
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (5, 10))
+        other_picking.button_validate()
+        self.assertEqual(other_picking.state, "done")
+        self.assertEqual(other_picking.move_line_ids.location_id, bin_2)
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (5, 5))
+        self.assertEqual(self._get_stock_and_reserved(bin_2), (0, 0))
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (0, 0))
+
+    def test_validate_together_with_unpicked_line_of_other_transfer(self):
+        picking, other_picking, bin_1, bin_2 = (
+            self._take_stock_reserved_by_other_picking()
+        )
+        other_picking.move_line_ids.copy(
+            {"location_id": bin_2.id, "quantity": 5, "picked": True}
+        )
+        (picking | other_picking).button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(other_picking.state, "done")
+        self.assertEqual(other_picking.move_line_ids.location_id, bin_2)
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (0, 0))
+        self.assertEqual(self._get_stock_and_reserved(bin_2), (0, 0))
+
+    def test_block_stock_picked_by_other_transfer_with_unpicked_line(self):
+        self.picking_type.write({"allow_taking_reserved_stock": True})
+        picking, other_picking, bin_1, _bin_2 = (
+            self._take_stock_reserved_by_other_picking()
+        )
+        other_picking.move_ids.write({"picked": True})
+        picking.move_line_ids.copy({"quantity": 5})
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (5, 15))
+        with self.assertRaisesRegex(UserError, "physically available"):
+            picking.button_validate()
+        self.assertNotEqual(picking.state, "done")
+        self.assertEqual(self._get_stock_and_reserved(bin_1), (5, 15))
+
+    def test_validate_with_unpicked_line_on_stock_picked_on_other_line(self):
+        self.picking_type.write({"allow_taking_reserved_stock": True})
+        self.Quant._update_available_quantity(self.product, self.stock_location, 5)
+        picking = self._create_picking(5)
+        picking.move_line_ids.copy({"quantity": 5, "picked": True})
+        self.assertEqual(self._get_stock_and_reserved(self.stock_location), (5, 10))
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(picking.move_ids.quantity, 5)
+        self.assertEqual(self._get_stock_and_reserved(self.stock_location), (0, 0))
+
     def test_validate_fully_reserved_and_processed(self):
         self.Quant._update_available_quantity(self.product, self.stock_location, 5)
         picking = self._create_picking(5)

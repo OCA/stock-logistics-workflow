@@ -3,6 +3,7 @@
 
 from odoo import _, models
 from odoo.exceptions import UserError
+from odoo.osv import expression
 from odoo.tools import float_compare, float_round
 
 
@@ -75,14 +76,15 @@ class StockPicking(models.Model):
         # Manually entered quantities reserve quants even when there is no
         # stock, leaving them over-reserved and the move Available. Block the
         # validation when the reservation is not backed by physical stock.
+        # Only the lines being validated are checked: once a line is picked,
+        # Odoo leaves the lines not picked out.
         self.ensure_one()
         quant_model = self.env["stock.quant"]
-        releasable = {}
-        if self.picking_type_id.allow_taking_reserved_stock:
-            releasable = self._get_restrict_partial_validation_releasable_qty(
-                moves.move_line_ids, validated_pickings or self
-            )
-        for line in moves.move_line_ids:
+        lines = moves.move_line_ids.filtered("picked") or moves.move_line_ids
+        releasable = self._get_restrict_partial_validation_releasable_qty(
+            lines, validated_pickings or self
+        )
+        for line in lines:
             if line.move_id._should_bypass_reservation(line.location_id):
                 continue
             available = quant_model._get_available_quantity(
@@ -126,18 +128,32 @@ class StockPicking(models.Model):
     def _get_restrict_partial_validation_releasable_qty(
         self, lines, validated_pickings
     ):
-        # The reservations that Odoo releases on validation: the lines that
-        # stock.move.line._free_reservation() searches. The transfers
-        # validated together are processed as well, so theirs do not count.
+        # The reservations that Odoo releases on validation: the lines not
+        # picked of the picked moves being validated, which it removes, and
+        # the lines that stock.move.line._free_reservation() searches in the
+        # other transfers when their stock can be taken.
+        picked_moves = validated_pickings.move_ids.filtered("picked")
+        released_domain = [("move_id", "in", picked_moves.ids)]
+        if self.picking_type_id.allow_taking_reserved_stock:
+            released_domain = expression.OR(
+                [
+                    released_domain,
+                    [("picking_id", "not in", validated_pickings.ids)],
+                ]
+            )
         groups = self.env["stock.move.line"]._read_group(
-            [
-                ("state", "not in", ("done", "cancel")),
-                ("product_id", "in", lines.product_id.ids),
-                ("location_id", "in", lines.location_id.ids),
-                ("quantity_product_uom", ">", 0),
-                ("picked", "=", False),
-                ("picking_id", "not in", validated_pickings.ids),
-            ],
+            expression.AND(
+                [
+                    [
+                        ("state", "not in", ("done", "cancel")),
+                        ("product_id", "in", lines.product_id.ids),
+                        ("location_id", "in", lines.location_id.ids),
+                        ("quantity_product_uom", ">", 0),
+                        ("picked", "=", False),
+                    ],
+                    released_domain,
+                ]
+            ),
             ["product_id", "location_id", "lot_id", "package_id", "owner_id"],
             ["quantity_product_uom:sum"],
         )

@@ -41,7 +41,9 @@ are fully reserved and processed in full:
   transfers.
 - Validation is blocked when a line is reserved beyond the stock
   physically in its location, as quantities entered by hand reserve
-  stock even when there is none.
+  stock even when there is none. Lines left unpicked next to picked ones
+  are not checked, as Odoo removes them on validation and releases their
+  reservation.
 
 With *Allow Taking Reserved Stock*, the last check does not count what
 other transfers have reserved but not picked yet, so a transfer can take
@@ -49,7 +51,7 @@ that stock. On validation, Odoo releases those reservations and reserves
 the other transfers again from the stock that is left: a transfer that
 cannot be reserved again is no longer *Ready*. Stock that another
 transfer has already picked cannot be taken, and neither can the stock
-of the transfers validated at the same time.
+that the transfers validated at the same time move.
 
 A typical use case is all-or-nothing internal transfers, such as kit
 transfers that must always travel complete. Combined with the *When all
