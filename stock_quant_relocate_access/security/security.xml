@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    ~ Copyright 2026 Simone Rubino - PyTech
+    ~ License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo noupdate="1">
+    <record id="group_quant_relocation" model="res.groups">
+        <field name="name">Quant relocation</field>
+        <field name="category_id" ref="base.module_category_inventory_inventory" />
+        <field
+            name="implied_ids"
+            eval="[
+                Command.link(ref('stock.group_stock_user')),
+            ]"
+        />
+    </record>
+
+    <record id="stock.group_stock_manager" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[
+                Command.link(ref('group_quant_relocation')),
+            ]"
+        />
+    </record>
+</odoo>
