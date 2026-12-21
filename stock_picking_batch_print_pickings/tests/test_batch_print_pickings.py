@@ -153,6 +153,22 @@ class TestBatchPrintPickings(BaseCommon):
                 2,
             )
 
+    def test_stock_picking_batch_print_pickings_cancelled(self):
+        """The slips of the cancelled pickings of the batch are not printed."""
+        self.picking_type.print_documents_from_batch = "pickings"
+        self.picking_type.number_copies_pickings = 1
+        self.batch.picking_ids = self.picking_client_1 | self.picking_client_2
+        # Not with action_cancel: it takes the picking out of the batch
+        self.picking_client_2.move_ids.state = "cancel"
+        html = str(
+            self.env["ir.actions.report"]._render_qweb_html(
+                "stock_picking_batch_print_pickings.action_report_picking_batch_print_pickings",
+                self.batch.ids,
+            )[0]
+        )
+        self.assertIn(self.picking_client_1.name, html)
+        self.assertNotIn(self.picking_client_2.name, html)
+
     def test_stock_picking_batch_print_pickings_04(self):
         """Picking type with checked print pickings from batch, copies to print
         and batch with pickings."""
