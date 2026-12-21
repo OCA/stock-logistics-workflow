@@ -5,8 +5,8 @@
 {
     "name": "Product cost price avco sync",
     "summary": "Set product cost price from updated moves",
-    "version": "18.0.3.0.1",
-    "development_status": "Production/Stable",
+    "version": "20.0.1.0.0",
+    "development_status": "Alpha",
     "category": "Stock",
     "website": "https://github.com/OCA/stock-logistics-workflow",
     "author": "Tecnativa, Odoo Community Association (OCA)",
@@ -14,5 +14,4 @@
     "license": "AGPL-3",
     "installable": True,
     "depends": ["stock_account"],
-    "data": ["data/ir_actions_server.xml"],
 }
