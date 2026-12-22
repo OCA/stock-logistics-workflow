@@ -1,0 +1,112 @@
+<odoo>
+    <record id="view_move_line_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.tree</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field
+                    name="force_fifo_lot_id"
+                    groups="stock.group_production_lot"
+                    optional="hide"
+                />
+            </xpath>
+            <xpath expr="//field[@name='product_uom_id']" position="after">
+                <field name="company_currency_id" column_invisible="1" />
+                <field
+                    name="qty_base"
+                    sum="Qty Base"
+                    groups="stock.group_stock_manager"
+                    optional="show"
+                />
+                <field
+                    name="qty_consumed"
+                    sum="Qty Consumed"
+                    groups="stock.group_stock_manager"
+                    optional="show"
+                />
+                <field
+                    name="value_consumed"
+                    widget="monetary"
+                    options="{'currency_field': 'company_currency_id'}"
+                    sum="Value Consumed"
+                    groups="stock.group_stock_manager"
+                    optional="show"
+                />
+                <field
+                    name="qty_remaining"
+                    sum="Qty Remaining"
+                    groups="stock.group_stock_manager"
+                    optional="show"
+                />
+                <field
+                    name="value_remaining"
+                    widget="monetary"
+                    options="{'currency_field': 'company_currency_id'}"
+                    sum="Value Remaining"
+                    groups="stock.group_stock_manager"
+                    optional="show"
+                />
+            </xpath>
+        </field>
+    </record>
+    <record id="stock_move_line_view_search" model="ir.ui.view">
+        <field name="name">stock.move.line.search</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.stock_move_line_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='groupby']" position="before">
+                <filter
+                    string="Has Remaining Qty"
+                    name="qty_remaining"
+                    domain="[('qty_remaining', '>', 0)]"
+                />
+                <separator />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_move_line_operation_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.operations.tree</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_name']" position="after">
+                <field
+                    name="force_fifo_lot_id"
+                    groups="stock.group_production_lot"
+                    readonly="package_level_id and parent.picking_type_entire_packs"
+                    domain="[('product_id', '=', parent.product_id), ('company_id', '=', company_id), ('is_force_fifo_candidate', '=', True)]"
+                    column_invisible="parent.has_tracking == 'none' or parent.picking_code == 'incoming'"
+                    options="{'no_create': True}"
+                    context="{
+                        'active_picking_id': picking_id,
+                        'default_company_id': parent.company_id,
+                        'default_product_id': parent.product_id,
+                    }"
+                />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_move_line_detailed_operation_tree" model="ir.ui.view">
+        <field name="name">stock.move.line.operations.tree</field>
+        <field name="model">stock.move.line</field>
+        <field
+            name="inherit_id"
+            ref="stock.view_stock_move_line_detailed_operation_tree"
+        />
+        <field name="arch" type="xml">
+            <field name="lot_name" position="after">
+                <field
+                    name="force_fifo_lot_id"
+                    groups="stock.group_production_lot"
+                    column_invisible="context.get('picking_code') == 'incoming'"
+                    invisible="not lots_visible"
+                    readonly="state in ('done', 'cancel')"
+                    domain="[('product_id', '=', product_id), ('company_id', '=', company_id), ('is_force_fifo_candidate', '=', True)]"
+                    options="{'no_create': True}"
+                    optional="show"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
