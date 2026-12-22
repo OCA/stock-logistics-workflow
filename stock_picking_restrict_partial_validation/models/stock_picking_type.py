@@ -14,3 +14,10 @@ class StockPickingType(models.Model):
         "line is processed for less than the demanded quantity, so no "
         "backorder can be created.",
     )
+    allow_taking_reserved_stock = fields.Boolean(
+        help="Validation is also blocked when a line is reserved beyond the "
+        "stock physically in its location. With this option, what other "
+        "transfers have reserved but not picked yet is not counted: that "
+        "stock can be taken, and their reservation is released on "
+        "validation.",
+    )
