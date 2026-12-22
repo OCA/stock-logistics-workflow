@@ -58,12 +58,11 @@ class StockPickingBatch(models.Model):
             return super().action_cancel()
 
     def action_print_picking(self):
-        pickings = self.mapped("picking_ids")
+        # A cancelled picking can stay in a done batch and is not delivered
+        pickings = self.picking_ids.filtered(lambda picking: picking.state != "cancel")
         if not pickings:
             raise UserError(self.env._("Nothing to print."))
-        return self.env.ref("stock.action_report_delivery").report_action(
-            self.picking_ids
-        )
+        return self.env.ref("stock.action_report_delivery").report_action(pickings)
 
     def remove_undone_pickings(self):
         """Remove of this batch all pickings which state is not done / cancel."""

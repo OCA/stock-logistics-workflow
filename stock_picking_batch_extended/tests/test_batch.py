@@ -101,6 +101,14 @@ class TestBatchPicking(BaseCommon):
         )
         self.assertGreaterEqual(len(report_pdf[0]), 1)
 
+    def test_print_picking_skips_cancelled(self):
+        # Not with action_cancel: it takes the picking out of the batch
+        self.picking2.move_ids.state = "cancel"
+        result = self.batch.action_print_picking()
+        if result.get("xml_id") == "web.action_base_document_layout_configurator":
+            result = result["context"]["report_action"]
+        self.assertEqual(result["context"]["active_ids"], self.picking.ids)
+
     def test_assign__no_picking(self):
         batch = self.batch_model.create({})
         with self.assertRaises(UserError):
