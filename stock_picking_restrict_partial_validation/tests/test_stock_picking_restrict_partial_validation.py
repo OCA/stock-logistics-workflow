@@ -272,10 +272,10 @@ class TestStockPickingRestrictPartialValidation(BaseCommon):
             [
                 {
                     "name": f"Test Kit Component {number}",
-                    "default_code": f"KC{number}",
+                    "default_code": default_code,
                     "is_storable": True,
                 }
-                for number in (2, 3)
+                for number, default_code in ((2, "KC2"), (3, "KC3"), (4, False))
             ]
         )
         for product in products:
@@ -303,14 +303,15 @@ class TestStockPickingRestrictPartialValidation(BaseCommon):
         picking.action_confirm()
         picking.action_assign()
         self.assertEqual(picking.state, "assigned")
-        complete_move, partial_move, _untouched_move = picking.move_ids
+        complete_move, partial_move, *_untouched_moves = picking.move_ids
         complete_move.write({"picked": True})
         partial_move.move_line_ids.write({"quantity": 2, "picked": True})
         with self.assertRaises(UserError) as error:
             picking.button_validate()
         message = error.exception.args[0]
-        self.assertIn("[KC2] Test Kit Component 2: 3.0 Units", message)
-        self.assertIn("[KC3] Test Kit Component 3: 5.0 Units", message)
+        self.assertIn("- KC2: 3.0 Units", message)
+        self.assertIn("- KC3: 5.0 Units", message)
+        self.assertIn("- Test Kit Component 4: 5.0 Units", message)
         self.assertNotIn("Test Kit Component:", message)
         self.assertNotEqual(picking.state, "done")
 

@@ -52,8 +52,9 @@ class StockPicking(models.Model):
                         move.product_uom_qty - picked_qty,
                         precision_rounding=rounding,
                     )
+                    product = move.product_id
                     missing.append(
-                        f"- {move.product_id.display_name}: "
+                        f"- {product.default_code or product.display_name}: "
                         f"{missing_qty} {move.product_uom.name}"
                     )
             if missing:
