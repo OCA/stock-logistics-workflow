@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Tecnativa - Eduardo Ezerouali
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_stock_landed_cost_form" model="ir.ui.view">
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='cost_lines']/form//field[@name='split_method']"
+                position="after"
+            >
+                <field
+                    name="move_ids"
+                    widget="many2many_tags"
+                    options="{'no_create': True}"
+                    domain="[('picking_id', 'in', parent.picking_ids), ('state', '=', 'done')]"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='cost_lines']/tree/field[@name='split_method']"
+                position="after"
+            >
+                <field
+                    name="move_ids"
+                    widget="many2many_tags"
+                    options="{'no_create': True}"
+                    domain="[('picking_id', 'in', parent.picking_ids), ('state', '=', 'done')]"
+                    optional="show"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
