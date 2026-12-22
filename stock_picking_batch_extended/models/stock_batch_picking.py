@@ -50,12 +50,21 @@ class StockPickingBatch(models.Model):
         """Call action_cancel for all batches pickings
         and set batches states to cancel too only if user set OCA batch validation
         approach.
+
+        Waves keep the core behaviour: their transfers are detached and stay
+        pending. A wave holds operations taken from other transfers (split
+        when only part of them is added), so cancelling it must not cancel
+        the operations themselves.
         """
-        if self.env.company.use_oca_batch_validation:
-            self.mapped("picking_ids").action_cancel()
-            self.state = "cancel"
-        else:
+        if not self.env.company.use_oca_batch_validation:
             return super().action_cancel()
+        waves = self.filtered("is_wave")
+        batches = self - waves
+        batches.picking_ids.action_cancel()
+        batches.state = "cancel"
+        if waves:
+            return super(StockPickingBatch, waves).action_cancel()
+        return True
 
     def action_print_picking(self):
         pickings = self.mapped("picking_ids")
