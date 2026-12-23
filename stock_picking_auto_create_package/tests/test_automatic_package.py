@@ -2,6 +2,8 @@
 # Copyright 2023 ACSONE SA/NV
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from unittest.mock import patch
+
 from odoo.addons.base.tests.common import BaseCommon
 
 
@@ -216,3 +218,35 @@ class TestAutomaticPackage(BaseCommon):
         self.picking.button_auto_create_delivery_package()
         self.assertTrue(self.picking.move_line_ids.result_package_id)
         self.assertEqual(len(self.picking.move_line_ids.result_package_id), 3)
+
+    def test_automatic_packaging_selected_packaging(self):
+        """
+        The packages take the quantity and the type of the packaging returned
+        by the selection method, not of the smallest one.
+        """
+        package_type = self.env["stock.package.type"].create({"name": "Large Box"})
+        large_packaging = self.env["product.packaging"].create(
+            {
+                "name": "Large Box",
+                "qty": 4,
+                "product_id": self.product.id,
+                "package_type_id": package_type.id,
+            }
+        )
+        self.picking.picking_type_id.automatic_package_creation_mode = "packaging"
+        self.assertEqual(
+            self.picking._get_auto_create_package_packaging(self.picking.move_line_ids),
+            self.product_packaging,
+        )
+        with patch.object(
+            self.env.registry["stock.picking"],
+            "_get_auto_create_package_packaging",
+            lambda picking, move_lines: large_packaging,
+        ):
+            self.picking.button_auto_create_delivery_package()
+        self.assertEqual(
+            sorted(self.picking.move_line_ids.mapped("quantity")), [1.0, 4.0]
+        )
+        packages = self.picking.move_line_ids.result_package_id
+        self.assertEqual(len(packages), 2)
+        self.assertEqual(packages.package_type_id, package_type)

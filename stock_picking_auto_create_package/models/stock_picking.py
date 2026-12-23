@@ -3,7 +3,7 @@
 # Copyright 2023 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.tools import float_compare, float_round
 
 
@@ -46,21 +46,26 @@ class StockPicking(models.Model):
                 for dest_move_lines in move_lines.grouped("location_dest_id").values():
                     picking._auto_create_delivery_package_fill_packages(dest_move_lines)
 
-    def _auto_create_delivery_package_fill_packages(self, move_lines) -> None:
+    def _get_auto_create_package_packaging(self, move_lines):
         """
-        Fill packages of the smallest product packaging with the move lines
-        of a move, splitting a line when it does not fit in the space left
+        Return the packaging that sets the quantity and the type of the
+        packages the move lines of a move are put in
         """
         self.ensure_one()
-        max_pack_qty = 1
-        package_type = False
         packagings = move_lines[0].product_id.packaging_ids.filtered(
             lambda pack: pack.qty > 0
         )
-        if packagings:
-            smallest_packaging = packagings.sorted("qty")[0]
-            max_pack_qty = smallest_packaging.qty
-            package_type = smallest_packaging.package_type_id
+        return fields.first(packagings.sorted("qty"))
+
+    def _auto_create_delivery_package_fill_packages(self, move_lines) -> None:
+        """
+        Fill packages of the selected product packaging with the move lines
+        of a move, splitting a line when it does not fit in the space left
+        """
+        self.ensure_one()
+        packaging = self._get_auto_create_package_packaging(move_lines)
+        max_pack_qty = packaging.qty or 1
+        package_type = packaging.package_type_id
         rounding = move_lines[0].product_uom_id.rounding
         current_pack_lines = self.env["stock.move.line"]
         current_pack_qty = 0
