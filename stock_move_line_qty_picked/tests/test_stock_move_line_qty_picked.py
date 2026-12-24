@@ -127,6 +127,82 @@ class TestStockMoveLineQtyPicked(TransactionCase):
         move.picking_id.with_context(skip_backorder=True).button_validate()
         self.assertEqual(move.quantity, 8)
 
+    def _create_product_without_stock(self):
+        return self.env["product.product"].create(
+            {"name": "Product without stock", "is_storable": True}
+        )
+
+    def _pick_new_line(self, move, qty, uom=None):
+        move_form = Form(move, view="stock.view_stock_move_operations")
+        with move_form.move_line_ids.new() as line_form:
+            if uom:
+                line_form.product_uom_id = uom
+            line_form.qty_picked = qty
+        move_form.save()
+
+    def _get_reserved_quantity(self, product):
+        quants = self.env["stock.quant"]._gather(product, self.stock_location)
+        return sum(quants.mapped("reserved_quantity"))
+
+    def test_move_pick_more_than_demand_without_stock(self):
+        product = self._create_product_without_stock()
+        move = self._create_move(
+            product, 5.0, self.stock_location, self.stock_location_2
+        )
+        self.assertEqual(move.picking_id.state, "confirmed")
+        self._pick_new_line(move, 4)
+        self.assertEqual(move.quantity, 4)
+        self.assertEqual(self._get_reserved_quantity(product), 4)
+        self._pick_new_line(move, 2)
+        self.assertEqual(move.quantity, 5)
+        self.assertEqual(move.qty_picked, 6)
+        self.assertEqual(self._get_reserved_quantity(product), 5)
+        self.assertEqual(move.picking_id.state, "assigned")
+        move.picking_id.button_validate()
+        self.assertEqual(move.state, "done")
+        self.assertEqual(move.quantity, 6)
+        self.assertEqual(self._get_reserved_quantity(product), 0)
+
+    def test_move_pick_more_than_reserved(self):
+        product = self._create_product_without_stock()
+        self.env["stock.quant"]._update_available_quantity(
+            product, self.stock_location, 1
+        )
+        move = self._create_move(
+            product, 5.0, self.stock_location, self.stock_location_2
+        )
+        self.assertEqual(move.quantity, 1)
+        move.move_line_ids.qty_picked = 3
+        self.assertEqual(move.quantity, 1)
+        self.assertEqual(move.qty_picked, 3)
+        move.picking_id.with_context(skip_backorder=True).button_validate()
+        self.assertEqual(move.state, "done")
+        self.assertEqual(move.quantity, 3)
+
+    def test_move_pick_without_demand_nor_stock(self):
+        product = self._create_product_without_stock()
+        move = self._create_move(
+            product, 0.0, self.stock_location, self.stock_location_2
+        )
+        self._pick_new_line(move, 4)
+        self.assertEqual(move.quantity, 4)
+        move.picking_id.button_validate()
+        self.assertEqual(move.state, "done")
+        self.assertEqual(move.quantity, 4)
+
+    def test_move_pick_in_another_uom_without_stock(self):
+        self.env.user.groups_id += self.env.ref("uom.group_uom")
+        product = self._create_product_without_stock()
+        move = self._create_move(
+            product, 1.0, self.stock_location, self.stock_location_2
+        )
+        move.product_uom = self.env.ref("uom.product_uom_dozen")
+        self._pick_new_line(move, 14, uom=self.env.ref("uom.product_uom_unit"))
+        self.assertEqual(move.move_line_ids.quantity, 12)
+        move.picking_id.button_validate()
+        self.assertEqual(move.state, "done")
+        self.assertEqual(move.move_line_ids.quantity, 14)
+
     def test_move_unpick_qty(self):
         move = self._create_move(
             self.product, 5.0, self.stock_location, self.stock_location_2
