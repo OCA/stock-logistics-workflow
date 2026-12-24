@@ -51,11 +51,11 @@ class StockMoveLine(models.Model):
         total_demand = self.move_id.product_uom_qty
         total_reserved = sum(self.move_id.move_line_ids.mapped("quantity"))
         prec = self.env["decimal.precision"].precision_get("Product Unit of Measure")
-        if (
-            float_compare(qty, self.quantity, precision_digits=prec) > 0
-            and float_compare(total_reserved + qty, total_demand, precision_digits=prec)
-            <= 0
-        ):
-            values["quantity"] = qty
+        # When picking more than the demand, reserve up to it. Otherwise, a line
+        # without reservation would keep no quantity and its picking would be
+        # considered as empty.
+        quantity = min(qty, total_demand - total_reserved)
+        if float_compare(quantity, self.quantity, precision_digits=prec) > 0:
+            values["quantity"] = quantity
         self.with_context(move_line_pick_qty=True).update(values)
         return True
