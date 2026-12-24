@@ -15,8 +15,7 @@ class StockPicking(models.Model):
         # raises on such a line before doing anything, and has no hook to skip
         # that check. Any other transfer goes to core.
         if any(p.picking_type_code != "incoming" for p in self) or not any(
-            m.product_uom.compare(m.quantity, m.product_uom_qty) > 0
-            for m in self.move_ids
+            m.uom_id.compare(m.quantity, m.product_uom_qty) > 0 for m in self.move_ids
         ):
             return super().action_split_transfer()
         # Copy of core's method from here, with the changes marked REMOVED and
@@ -27,8 +26,7 @@ class StockPicking(models.Model):
         # as done too. Otherwise, with every line done or above, nothing is
         # split and `_create_backorder()` gets no moves, so it moves them all.
         if all(
-            m.product_uom.compare(m.quantity, m.product_uom_qty) >= 0
-            for m in self.move_ids
+            m.uom_id.compare(m.quantity, m.product_uom_qty) >= 0 for m in self.move_ids
         ):
             raise UserError(
                 self.env._(
