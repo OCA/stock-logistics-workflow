@@ -5,7 +5,7 @@
 {
     "name": "Stock Picking Split Over Receipt",
     "summary": "Split receipts with lines received above demand",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Inventory",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-workflow",

@@ -15,6 +15,8 @@ from odoo.addons.base.tests.common import BaseCommon
 class TestStockSplitOverReceipt(BaseCommon):
     """Receipts with lines above demand can be split."""
 
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -68,11 +70,15 @@ class TestStockSplitOverReceipt(BaseCommon):
         Expected:
             - The receipt keeps all of A and the 500 B received.
             - The new receipt holds the 500 B left.
+            - The new receipt opens and says where it was split from.
         """
         for received_a in (1200, 2000):
             with self.subTest(received_a=received_a):
                 picking = self._make_receipt(received_a, 500)
-                picking.action_split_transfer()
+                action = picking.action_split_transfer()
+                self.assertEqual(action["res_id"], picking.backorder_ids.id)
+                bodies = picking.backorder_ids.message_ids.mapped("body")
+                self.assertTrue(any("Split from" in body for body in bodies))
                 self.assertRecordValues(
                     picking.move_ids,
                     [
@@ -131,3 +137,12 @@ class TestStockSplitOverReceipt(BaseCommon):
         picking = self._make_receipt(1200, 500, picking_type=self.warehouse.out_type_id)
         with self.assertRaisesRegex(UserError, "quantities done can't be above demand"):
             picking.action_split_transfer()
+
+    def test_split_over_receipt_done_picking(self):
+        """A done receipt with a line above demand is not split again."""
+        picking = self._make_receipt(1200, 500)
+        picking.move_ids.picked = True
+        picking.with_context(cancel_backorder=True)._action_done()
+        self.assertEqual(picking.state, "done")
+        self.assertIsNone(picking.action_split_transfer())
+        self.assertFalse(picking.backorder_ids)
