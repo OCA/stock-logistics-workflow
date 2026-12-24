@@ -127,6 +127,25 @@ class TestStockMoveLineQtyPicked(TransactionCase):
         move.picking_id.with_context(skip_backorder=True).button_validate()
         self.assertEqual(move.quantity, 8)
 
+    def test_move_pick_more_than_demand_without_stock(self):
+        product = self.env["product.product"].create(
+            {"name": "Product without stock", "is_storable": True}
+        )
+        move = self._create_move(
+            product, 5.0, self.stock_location, self.stock_location_2
+        )
+        self.assertEqual(move.picking_id.state, "confirmed")
+        move_form = Form(move, view="stock.view_stock_move_operations")
+        with move_form.move_line_ids.new() as line_form:
+            line_form.qty_picked = 6
+        move_form.save()
+        self.assertEqual(move.quantity, 5)
+        self.assertEqual(move.qty_picked, 6)
+        self.assertEqual(move.picking_id.state, "assigned")
+        move.picking_id.button_validate()
+        self.assertEqual(move.state, "done")
+        self.assertEqual(move.quantity, 6)
+
     def test_move_unpick_qty(self):
         move = self._create_move(
             self.product, 5.0, self.stock_location, self.stock_location_2
