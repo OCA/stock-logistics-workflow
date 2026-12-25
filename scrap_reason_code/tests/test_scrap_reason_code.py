@@ -4,11 +4,19 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.exceptions import ValidationError
+from odoo.fields import Command
+from odoo.tests import Form
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
 class StockScrap(BaseCommon):
+    _test_user_groups = (
+        "base.group_user",
+        "base.group_partner_manager",
+        "stock.group_stock_user",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -62,6 +70,9 @@ class StockScrap(BaseCommon):
 
         cls.uom_unit = cls.env.ref("uom.product_uom_unit")
 
+    def _picking_moves(self, picking):
+        return self.env["stock.move"].search([("picking_id", "=", picking.id)])
+
     def test_scrap_reason_code(self):
         """Scrap the product of a picking. Then modify the
         done linked stock move and ensure the scrap quantity is also
@@ -85,7 +96,7 @@ class StockScrap(BaseCommon):
                 "location_id": self.stock_location.id,
                 "location_dest_id": self.customer_location.id,
                 "product_id": self.scrap_product.id,
-                "product_uom": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "product_uom_qty": 1.0,
                 "picking_id": picking.id,
             }
@@ -93,33 +104,36 @@ class StockScrap(BaseCommon):
         move1._action_confirm()
 
         self.assertEqual(move1.state, "assigned")
-        scrap = self.env["stock.scrap"].create(
+        scrap = self.env["stock.move"].create(
             {
+                "is_scrap": True,
                 "product_id": self.scrap_product.id,
-                "product_uom_id": self.scrap_product.uom_id.id,
-                "scrap_qty": 5,
+                "uom_id": self.scrap_product.uom_id.id,
+                "quantity": 5,
                 "picking_id": picking.id,
+                "location_id": self.stock_location.id,
+                "location_dest_id": self.scrapped_location.id,
+                "company_id": self.env.company.id,
                 "reason_code_id": self.reason_code.id,
             }
         )
         scrap._onchange_reason_code_id()
-        scrap.do_scrap()
-        self.assertEqual(len(picking.move_ids), 2)
-        scrapped_move = picking.move_ids.filtered(lambda m: m.state == "done")
-        self.assertTrue(scrapped_move, "No scrapped move created.")
-        self.assertEqual(
-            scrapped_move.scrap_id.id, scrap.id, "Wrong scrap linked to the move."
+        scrap._action_scrap()
+        self.assertEqual(len(self._picking_moves(picking)), 2)
+        scrapped_move = self._picking_moves(picking).filtered(
+            lambda m: m.is_scrap and m.state == "done"
         )
+        self.assertTrue(scrapped_move, "No scrapped move created.")
+        self.assertEqual(scrapped_move.id, scrap.id, "Wrong scrap linked to the move.")
         self.assertEqual(
-            scrap.scrap_qty,
+            scrap.quantity,
             5,
             "Scrap quantity has been modified and is not correct anymore.",
         )
-        moves = scrap.move_ids
-        self.assertEqual(moves.mapped("reason_code_id.id"), [self.reason_code.id])
+        self.assertEqual(scrap.reason_code_id.id, self.reason_code.id)
 
         scrapped_move.quantity = 8
-        self.assertEqual(scrap.scrap_qty, 8, "Scrap quantity is not updated.")
+        self.assertEqual(scrap.quantity, 8, "Scrap quantity is not updated.")
 
     def test_scrap_reason_code_write(self):
         """Scrap the product of a picking2. Then modify the
@@ -144,7 +158,7 @@ class StockScrap(BaseCommon):
                 "location_id": self.stock_location.id,
                 "location_dest_id": self.customer_location.id,
                 "product_id": self.scrap_product.id,
-                "product_uom": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "product_uom_qty": 1.0,
                 "picking_id": picking2.id,
             }
@@ -152,12 +166,16 @@ class StockScrap(BaseCommon):
         move2._action_confirm()
 
         self.assertEqual(move2.state, "assigned")
-        scrap2 = self.env["stock.scrap"].create(
+        scrap2 = self.env["stock.move"].create(
             {
+                "is_scrap": True,
                 "product_id": self.scrap_product.id,
-                "product_uom_id": self.scrap_product.uom_id.id,
-                "scrap_qty": 5,
+                "uom_id": self.scrap_product.uom_id.id,
+                "quantity": 5,
                 "picking_id": picking2.id,
+                "location_id": self.stock_location.id,
+                "location_dest_id": self.scrapped_location.id,
+                "company_id": self.env.company.id,
             }
         )
         scrap2.write(
@@ -166,50 +184,61 @@ class StockScrap(BaseCommon):
             }
         )
         scrap2._onchange_reason_code_id()
-        scrap2.do_scrap()
-        self.assertEqual(len(picking2.move_ids), 2)
-        scrapped_move = picking2.move_ids.filtered(lambda m: m.state == "done")
-        self.assertTrue(scrapped_move, "No scrapped move created.")
-        self.assertEqual(
-            scrapped_move.scrap_id.id, scrap2.id, "Wrong scrap linked to the move."
+        scrap2._action_scrap()
+        self.assertEqual(len(self._picking_moves(picking2)), 2)
+        scrapped_move = self._picking_moves(picking2).filtered(
+            lambda m: m.is_scrap and m.state == "done"
         )
+        self.assertTrue(scrapped_move, "No scrapped move created.")
+        self.assertEqual(scrapped_move.id, scrap2.id, "Wrong scrap linked to the move.")
         self.assertEqual(
-            scrap2.scrap_qty,
+            scrap2.quantity,
             5,
             "Scrap quantity has been modified and is not correct anymore.",
         )
-        moves = scrap2.move_ids
-        self.assertEqual(moves.mapped("reason_code_id.id"), [self.reason_code.id])
+        self.assertEqual(scrap2.reason_code_id.id, self.reason_code.id)
 
         scrapped_move.quantity = 8
-        self.assertEqual(scrap2.scrap_qty, 8, "Scrap quantity is not updated.")
+        self.assertEqual(scrap2.quantity, 8, "Scrap quantity is not updated.")
 
     def test_allowed_reason_codes(self):
         with self.assertRaises(ValidationError):
-            self.env["stock.scrap"].create(
+            self.env["stock.move"].create(
                 {
+                    "is_scrap": True,
                     "product_id": self.scrap_product.id,
-                    "product_uom_id": self.scrap_product_2.uom_id.id,
-                    "scrap_qty": 5,
+                    "uom_id": self.scrap_product_2.uom_id.id,
+                    "quantity": 5,
+                    "location_id": self.stock_location.id,
+                    "location_dest_id": self.scrapped_location.id,
+                    "company_id": self.env.company.id,
                     "reason_code_id": self.reason_code_only_categ_2.id,
                 }
             )
-        scrap = self.env["stock.scrap"].create(
+        scrap = self.env["stock.move"].create(
             {
+                "is_scrap": True,
                 "product_id": self.scrap_product.id,
-                "product_uom_id": self.scrap_product.uom_id.id,
-                "scrap_qty": 5,
+                "uom_id": self.scrap_product.uom_id.id,
+                "quantity": 5,
+                "location_id": self.stock_location.id,
+                "location_dest_id": self.scrapped_location.id,
+                "company_id": self.env.company.id,
                 "reason_code_id": self.reason_code.id,
             }
         )
         self.assertEqual(scrap.allowed_reason_code_ids, self.reason_code)
         with self.assertRaises(ValidationError):
             scrap.write({"reason_code_id": self.reason_code_only_categ_2.id})
-        scrap = self.env["stock.scrap"].create(
+        scrap = self.env["stock.move"].create(
             {
+                "is_scrap": True,
                 "product_id": self.scrap_product_2.id,
-                "product_uom_id": self.scrap_product_2.uom_id.id,
-                "scrap_qty": 5,
+                "uom_id": self.scrap_product_2.uom_id.id,
+                "quantity": 5,
+                "location_id": self.stock_location.id,
+                "location_dest_id": self.scrapped_location.id,
+                "company_id": self.env.company.id,
                 "reason_code_id": self.reason_code_only_categ_2.id,
             }
         )
@@ -220,3 +249,76 @@ class StockScrap(BaseCommon):
             (self.reason_code + self.reason_code_only_categ_2),
         )
         scrap.write({"reason_code_id": self.reason_code.id})
+
+    def _create_scrap(self, **vals):
+        return self.env["stock.move"].create(
+            {
+                "is_scrap": True,
+                "product_id": self.scrap_product.id,
+                "quantity": 5,
+                "location_id": self.stock_location.id,
+                "reason_code_id": self.reason_code.id,
+                **vals,
+            }
+        )
+
+    def test_reason_code_location_from_picking(self):
+        """The scrap location is readonly in the form, so it is not sent: the
+        default of the picking must not win over the reason code.
+        """
+        self.env.user.group_ids += self.env.ref("stock.group_stock_multi_locations")
+        self.env["stock.quant"]._update_available_quantity(
+            self.scrap_product, self.stock_location, 10
+        )
+        picking = self.env["stock.picking"].create(
+            {
+                "location_id": self.stock_location.id,
+                "location_dest_id": self.customer_location.id,
+                "picking_type_id": self.env.ref("stock.picking_type_out").id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.scrap_product.id,
+                            "product_uom_qty": 1.0,
+                            "location_id": self.stock_location.id,
+                            "location_dest_id": self.customer_location.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        action = picking.action_scrap()
+        scrap_form = Form(
+            self.env["stock.move"].with_context(**action["context"]),
+            view="stock.view_scrap_move_form",
+        )
+        scrap_form.product_id = self.scrap_product
+        scrap_form.quantity = 2
+        scrap_form.reason_code_id = self.reason_code
+        self.assertEqual(scrap_form.location_dest_id, self.scrapped_location)
+        scrap = scrap_form.save()
+        self.assertEqual(scrap.location_dest_id, self.scrapped_location)
+        scrap.action_scrap()
+        self.assertEqual(scrap.state, "done")
+        self.assertEqual(scrap.move_line_ids.location_dest_id, self.scrapped_location)
+
+    def test_reason_code_location_not_scrap(self):
+        """A reason code does not change the destination of other moves."""
+        move = self._create_scrap(
+            is_scrap=False, location_dest_id=self.customer_location.id
+        )
+        self.assertEqual(move.location_dest_id, self.customer_location)
+
+    def test_reason_code_location_done(self):
+        """The reason of a done scrap can change, not where it went."""
+        other_location = self.scrapped_location.sudo().copy({"name": "Other scrap"})
+        other_reason = self.reason_code.sudo().copy({"location_id": other_location.id})
+        self.env["stock.quant"]._update_available_quantity(
+            self.scrap_product, self.stock_location, 10
+        )
+        scrap = self._create_scrap()
+        scrap.action_scrap()
+        scrap.reason_code_id = other_reason
+        self.assertEqual(scrap.reason_code_id, other_reason)
+        self.assertEqual(scrap.location_dest_id, self.scrapped_location)
