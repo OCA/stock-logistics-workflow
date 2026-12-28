@@ -53,7 +53,8 @@ documents on the user, with no create, write or unlink right.
 Users holding the group get:
 
 - read access to transfers, moves, lots, scraps, reordering rules,
-  package types and the traceability report;
+  package types and the traceability report (this actually needs
+  creation rights too, see the roadmap);
 - the *Operations* menus of the Inventory application: *Transfers*
   (*Receipts* and *Deliveries*) and *Adjustments* (*Physical Inventory*
   and *Scrap*).
@@ -67,6 +68,12 @@ Notes:
   corresponding option).
 - Action buttons on the documents (e.g. validating a picking) are still
   displayed but raise an access error for users holding only this group.
+
+Known issues / Roadmap
+======================
+
+The traceability report needs creation rights too in order to run
+because a record is created (like a wizard) when it runs.
 
 Bug Tracker
 ===========

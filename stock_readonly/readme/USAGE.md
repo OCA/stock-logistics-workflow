@@ -7,7 +7,7 @@ documents on the user, with no create, write or unlink right.
 Users holding the group get:
 
 * read access to transfers, moves, lots, scraps, reordering rules,
-  package types and the traceability report;
+  package types and the traceability report (this actually needs creation rights too, see the roadmap);
 * the *Operations* menus of the Inventory application: *Transfers*
   (*Receipts* and *Deliveries*) and *Adjustments* (*Physical Inventory*
   and *Scrap*).
