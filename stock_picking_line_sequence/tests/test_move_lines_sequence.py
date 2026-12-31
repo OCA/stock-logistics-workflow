@@ -3,6 +3,7 @@
 # Copyright 2017 Serpent Consulting Services Pvt. Ltd.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from odoo import Command
 from odoo.tests import Form, common
 
 
@@ -66,6 +67,57 @@ class TestStockMove(common.TransactionCase):
             }
         )
         return picking
+
+    def test_sale_delivery_normalizes_move_sequences(self):
+        customer = self.env["res.partner"].create({"name": "Sequence Test Customer"})
+        products = self.product_id_1 | self.product_id_2
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": customer.id,
+                "warehouse_id": self.picking_type_in.warehouse_id.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "product_uom_qty": 1,
+                            "sequence": 10,
+                        }
+                    )
+                    for product in products
+                ],
+            }
+        )
+
+        order.action_confirm()
+
+        self.assertEqual(len(order.picking_ids), 1)
+        self.assertEqual(
+            {move.product_id: move.sequence for move in order.picking_ids.move_ids},
+            {self.product_id_1: 1, self.product_id_2: 2},
+        )
+
+    def _create_picking_with_reordered_moves(self):
+        picking = self._create_picking()
+        picking.move_ids._action_confirm()
+        first, second, third = picking.move_ids_without_package
+        first.sequence = 10
+        second.sequence = 5
+        third.sequence = 15
+        return picking, first, second, third
+
+    def test_picking_confirmation_preserves_move_order(self):
+        picking, first, second, third = self._create_picking_with_reordered_moves()
+
+        picking.action_confirm()
+
+        self.assertEqual((first.sequence, second.sequence, third.sequence), (2, 1, 3))
+
+    def test_picking_confirmation_can_keep_move_sequences(self):
+        picking, first, second, third = self._create_picking_with_reordered_moves()
+
+        picking.with_context(keep_line_sequence=True).action_confirm()
+
+        self.assertEqual((first.sequence, second.sequence, third.sequence), (10, 5, 15))
 
     def test_move_lines_sequence(self):
         self.picking = self._create_picking()
