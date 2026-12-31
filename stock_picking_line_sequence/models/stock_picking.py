@@ -28,19 +28,26 @@ class StockPicking(models.Model):
     )
 
     def _reset_sequence(self):
-        for rec in self:
-            current_sequence = 1
-            for line in rec.move_ids_without_package:
-                # Check if the record ID is an integer (real ID)
-                # not NewId
-                if isinstance(line.id, int):
-                    line.sequence = current_sequence
-                    current_sequence += 1
+        for picking in self:
+            # Skip virtual records and preserve the current order of saved moves.
+            moves = picking.move_ids_without_package.filtered(
+                lambda move: isinstance(move.id, int)
+            )
+            ordered_moves = moves.sorted(lambda move: (move.sequence, move.id))
+            for sequence, move in enumerate(ordered_moves, start=1):
+                if move.sequence != sequence:
+                    move.sequence = sequence
 
     def copy(self, default=None):
         return super(StockPicking, self.with_context(keep_line_sequence=True)).copy(
             default
         )
+
+    def action_confirm(self):
+        result = super().action_confirm()
+        if not self.env.context.get("keep_line_sequence"):
+            self._reset_sequence()
+        return result
 
     def button_validate(self):
         return super(
