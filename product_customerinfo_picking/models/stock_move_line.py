@@ -9,6 +9,6 @@ class StockMoveLine(models.Model):
     def _get_aggregated_properties(self, move_line=False, move=False):
         res = super()._get_aggregated_properties(move_line=move_line, move=move)
         move = move or move_line.move_id
-        if move.product_customer_code:
+        if move._has_report_product_customerinfo():
             res["name"] = move._get_report_product_display_name()
         return res

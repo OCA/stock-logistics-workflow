@@ -1,7 +1,9 @@
 # Copyright 2023 ForgeFlow <http://www.forgeflow.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import fields
+from lxml import html
+
+from odoo import Command, fields
 from odoo.tests.common import TransactionCase
 
 
@@ -38,7 +40,8 @@ class TestProductCustomerinfoPicking(TransactionCase):
         )
 
     @classmethod
-    def _create_delivery_picking(cls, partner, **kwargs):
+    def _create_delivery_picking(cls, partner, product=None, **kwargs):
+        product = product or cls.computer_SC234
         delivery_picking = cls.env["stock.picking"].new(
             {
                 "partner_id": partner.id,
@@ -56,9 +59,9 @@ class TestProductCustomerinfoPicking(TransactionCase):
                     0,
                     0,
                     {
-                        "name": cls.computer_SC234.partner_ref,
-                        "product_id": cls.computer_SC234.id,
-                        "product_uom": cls.computer_SC234.uom_id.id,
+                        "name": product.partner_ref,
+                        "product_id": product.id,
+                        "product_uom": product.uom_id.id,
                         "product_uom_qty": 1.0,
                         "location_id": cls.src_location.id,
                         "location_dest_id": cls.dest_location.id,
@@ -143,3 +146,113 @@ class TestProductCustomerinfoPicking(TransactionCase):
         )[0]
         self.assertIn("[test_agrolait]", report.decode())
         self.assertNotIn(self.computer_SC234.default_code, report.decode())
+
+    def _report_product_labels(self, picking, table="stock_move_table"):
+        report, _ = self.env["ir.actions.report"]._render_qweb_html(
+            "stock.report_deliveryslip", picking.ids
+        )
+        return [
+            label.text_content().strip()
+            for label in html.fromstring(report).xpath(
+                f"//table[@name='{table}']/tbody/tr/td[1]/span[1]"
+            )
+        ]
+
+    def test_delivery_slip_customer_name_is_opt_in(self):
+        customerinfo = self.computer_SC234.customer_ids.filtered(
+            lambda info: info.partner_id == self.agrolait
+        )
+        customerinfo.product_name = "Customer Widget"
+        picking = self._create_delivery_picking(self.agrolait)
+        picking.action_confirm()
+        catalog_name = self.computer_SC234.with_context(
+            display_default_code=False
+        ).display_name
+
+        self.assertFalse(picking.company_id.use_customer_product_name_on_delivery_slip)
+        self.assertEqual(
+            self._report_product_labels(picking), [f"[test_agrolait] {catalog_name}"]
+        )
+
+        settings = self.env["res.config.settings"].create(
+            {
+                "company_id": picking.company_id.id,
+                "use_customer_product_name_on_delivery_slip": True,
+            }
+        )
+        self.assertTrue(settings.company_id.use_customer_product_name_on_delivery_slip)
+        self.assertEqual(
+            self._report_product_labels(picking), ["[test_agrolait] Customer Widget"]
+        )
+
+    def test_delivery_slip_customer_name_falls_back_to_catalog(self):
+        picking = self._create_delivery_picking(self.agrolait)
+        unmatched = self._create_delivery_picking(self.agrolait, partner_id=False)
+        picking.company_id.use_customer_product_name_on_delivery_slip = True
+        (picking | unmatched).action_confirm()
+        catalog_name = self.computer_SC234.with_context(
+            display_default_code=False
+        ).display_name
+
+        self.assertEqual(
+            self._report_product_labels(picking), [f"[test_agrolait] {catalog_name}"]
+        )
+        self.assertEqual(
+            self._report_product_labels(unmatched), [self.computer_SC234.display_name]
+        )
+
+    def _complete_one_unit(self, picking, lot=None):
+        picking.action_confirm()
+        self.env["stock.quant"]._update_available_quantity(
+            picking.move_ids.product_id, self.src_location, 1.0, lot_id=lot
+        )
+        picking.action_assign()
+        picking.move_ids.picked = True
+        picking._action_done()
+        self.assertEqual(picking.state, "done")
+
+    def test_delivery_slip_done_customer_name_without_code(self):
+        customerinfo = self.computer_SC234.customer_ids.filtered(
+            lambda info: info.partner_id == self.agrolait
+        )
+        customerinfo.write({"product_code": False, "product_name": "Customer Widget"})
+        picking = self._create_delivery_picking(self.agrolait)
+        picking.company_id.use_customer_product_name_on_delivery_slip = True
+        self._complete_one_unit(picking)
+
+        self.assertEqual(
+            self._report_product_labels(picking, "stock_move_line_table"),
+            ["Customer Widget"],
+        )
+
+    def test_delivery_slip_customer_name_on_lot_and_backorder(self):
+        product = self.env["product.product"].create(
+            {"name": "Catalog Lot Widget", "is_storable": True, "tracking": "lot"}
+        )
+        self.env["product.customerinfo"].create(
+            {
+                "product_tmpl_id": product.product_tmpl_id.id,
+                "partner_id": self.agrolait.id,
+                "product_code": "C-L",
+                "product_name": "Customer Lot Widget",
+            }
+        )
+        picking = self._create_delivery_picking(self.agrolait, product=product)
+        picking.move_ids.product_uom_qty = 2.0
+        picking.company_id.use_customer_product_name_on_delivery_slip = True
+        lot = self.env["stock.lot"].create(
+            {"name": "LOT-2364", "product_id": product.id}
+        )
+        self.env.user.groups_id = [
+            Command.link(self.env.ref("stock.group_lot_on_delivery_slip").id)
+        ]
+        self._complete_one_unit(picking, lot=lot)
+
+        self.assertEqual(picking.move_line_ids.lot_id, lot)
+        self.assertEqual(len(picking.backorder_ids), 1)
+        for table in ("stock_move_line_table", "stock_backorder_table"):
+            with self.subTest(table=table):
+                self.assertEqual(
+                    self._report_product_labels(picking, table),
+                    ["[C-L] Customer Lot Widget"],
+                )

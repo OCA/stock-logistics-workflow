@@ -6,26 +6,26 @@
         <xpath expr="//span[@t-field='move.product_id']" position="attributes">
             <attribute
                 name="t-if"
-                add="not move.product_customer_code"
+                add="not move._has_report_product_customerinfo()"
                 separator="and"
             />
         </xpath>
         <xpath expr="//span[@t-field='move.product_id']" position="after">
             <span
-                t-if="move.product_customer_code"
+                t-if="move._has_report_product_customerinfo()"
                 t-out="move._get_report_product_display_name()"
             />
         </xpath>
         <xpath expr="//span[@t-field='bo_line.product_id']" position="attributes">
             <attribute
                 name="t-if"
-                add="not bo_line.product_customer_code"
+                add="not bo_line._has_report_product_customerinfo()"
                 separator="and"
             />
         </xpath>
         <xpath expr="//span[@t-field='bo_line.product_id']" position="after">
             <span
-                t-if="bo_line.product_customer_code"
+                t-if="bo_line._has_report_product_customerinfo()"
                 t-out="bo_line._get_report_product_display_name()"
             />
         </xpath>
@@ -37,13 +37,13 @@
         <xpath expr="//span[@t-field='move_line.product_id']" position="attributes">
             <attribute
                 name="t-if"
-                add="not move_line.move_id.product_customer_code"
+                add="not move_line.move_id._has_report_product_customerinfo()"
                 separator="and"
             />
         </xpath>
         <xpath expr="//span[@t-field='move_line.product_id']" position="after">
             <span
-                t-if="move_line.move_id.product_customer_code"
+                t-if="move_line.move_id._has_report_product_customerinfo()"
                 t-out="move_line.move_id._get_report_product_display_name()"
             />
         </xpath>
