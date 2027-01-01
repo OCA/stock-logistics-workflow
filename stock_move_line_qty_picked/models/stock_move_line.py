@@ -1,7 +1,7 @@
 # Copyright 2025 Camptocamp SA
 # Copyright 2025 Jacques-Etienne Baudoux (BCIM) <je@bcim.be>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class StockMoveLine(models.Model):
@@ -15,6 +15,18 @@ class StockMoveLine(models.Model):
     qty_picked = fields.Float(
         inverse="_inverse_qty_picked", copy=False, digits="Product Unit of Measure"
     )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Pick once the line is created. Otherwise, the quantity set when picking is
+        # reserved twice: when it is written and at the end of the creation.
+        vals_list = [dict(vals) for vals in vals_list]
+        picked_qties = [vals.pop("qty_picked", 0) for vals in vals_list]
+        lines = super().create(vals_list)
+        for line, qty in zip(lines, picked_qties, strict=True):
+            if qty:
+                line.qty_picked = qty
+        return lines
 
     def _inverse_picked(self):
         if self.env.context.get("move_line_pick_qty"):

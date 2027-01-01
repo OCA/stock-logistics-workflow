@@ -153,7 +153,10 @@ class TestStockMoveLineQtyPicked(TransactionCase):
         self._pick_new_line(move, 4)
         self.assertEqual(move.quantity, 4)
         self.assertEqual(self._get_reserved_quantity(product), 4)
-        self._pick_new_line(move, 2)
+        # Modules like stock_weighing create the line already picked
+        self.env["stock.move.line"].create(
+            dict(move._prepare_move_line_vals(), qty_picked=2)
+        )
         self.assertEqual(move.quantity, 5)
         self.assertEqual(move.qty_picked, 6)
         self.assertEqual(self._get_reserved_quantity(product), 5)
@@ -189,6 +192,18 @@ class TestStockMoveLineQtyPicked(TransactionCase):
         move.picking_id.button_validate()
         self.assertEqual(move.state, "done")
         self.assertEqual(move.quantity, 4)
+
+    def test_create_picked_line_without_move(self):
+        picking = self._create_transfer(self.stock_location, self.stock_location_2)
+        product = self._create_product_without_stock()
+        line = self.env["stock.move.line"].create(
+            {"picking_id": picking.id, "product_id": product.id, "qty_picked": 4}
+        )
+        self.assertEqual(line.move_id.quantity, 4)
+        self.assertEqual(self._get_reserved_quantity(product), 4)
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(line.quantity, 4)
 
     def test_move_pick_in_another_uom_without_stock(self):
         self.env.user.groups_id += self.env.ref("uom.group_uom")
