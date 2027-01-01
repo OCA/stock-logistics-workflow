@@ -12,6 +12,7 @@
     "depends": ["stock", "product_customerinfo"],
     "data": [
         "report/report_deliveryslip.xml",
+        "views/res_config_settings_views.xml",
         "views/stock_picking_view.xml",
     ],
     "installable": True,
