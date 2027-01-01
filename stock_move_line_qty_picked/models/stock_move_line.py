@@ -1,8 +1,7 @@
 # Copyright 2025 Camptocamp SA
 # Copyright 2025 Jacques-Etienne Baudoux (BCIM) <je@bcim.be>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
-from odoo import fields, models
-from odoo.tools import float_compare
+from odoo import api, fields, models
 
 
 class StockMoveLine(models.Model):
@@ -16,6 +15,18 @@ class StockMoveLine(models.Model):
     qty_picked = fields.Float(
         inverse="_inverse_qty_picked", copy=False, digits="Product Unit of Measure"
     )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Pick once the line is created. Otherwise, the quantity set when picking is
+        # reserved twice: when it is written and at the end of the creation.
+        vals_list = [dict(vals) for vals in vals_list]
+        picked_qties = [vals.pop("qty_picked", 0) for vals in vals_list]
+        lines = super().create(vals_list)
+        for line, qty in zip(lines, picked_qties, strict=True):
+            if qty:
+                line.qty_picked = qty
+        return lines
 
     def _inverse_picked(self):
         if self.env.context.get("move_line_pick_qty"):
@@ -48,14 +59,23 @@ class StockMoveLine(models.Model):
             "qty_picked": qty,
             "picked": bool(qty),
         }
-        total_demand = self.move_id.product_uom_qty
-        total_reserved = sum(self.move_id.move_line_ids.mapped("quantity"))
-        prec = self.env["decimal.precision"].precision_get("Product Unit of Measure")
-        if (
-            float_compare(qty, self.quantity, precision_digits=prec) > 0
-            and float_compare(total_reserved + qty, total_demand, precision_digits=prec)
-            <= 0
-        ):
-            values["quantity"] = qty
+        # Odoo takes a line without quantity as not processed: it is not possible to
+        # validate it alone or to put it in a pack, and its picking is removed from
+        # the batch. Any existing reservation is kept as is.
+        if qty and not self.quantity:
+            values["quantity"] = min(qty, self._get_max_quantity_to_reserve(qty))
         self.with_context(move_line_pick_qty=True).update(values)
         return True
+
+    def _get_max_quantity_to_reserve(self, qty):
+        """Demand not covered by the other lines, in the unit of this line"""
+        self.ensure_one()
+        move = self.move_id
+        if not move.product_uom_qty:
+            # Without demand there is nothing to reserve up to
+            return qty
+        other_lines = move.move_line_ids - self
+        pending_qty = move.product_qty - sum(other_lines.mapped("quantity_product_uom"))
+        return self.product_id.uom_id._compute_quantity(
+            max(pending_qty, 0), self.product_uom_id, rounding_method="HALF-UP"
+        )
